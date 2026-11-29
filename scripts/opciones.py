@@ -107,8 +107,13 @@ def snapshot(sym, now):
     if not strikes or first is None:
         return None
 
-    above = [(v["c"], k) for k, v in strikes.items() if k >= spot]
-    below = [(v["p"], k) for k, v in strikes.items() if k <= spot]
+    # muros ponderados por gamma (lo que de verdad obliga a cubrirse cerca del precio)
+    gk = {}
+    for k, oi, iv, T, sgn in gex_opts:
+        g = gk.setdefault(k, {"c": 0.0, "p": 0.0})
+        g["c" if sgn > 0 else "p"] += gamma(spot, k, T, iv) * oi
+    above = [(v["c"], k) for k, v in gk.items() if k >= spot]
+    below = [(v["p"], k) for k, v in gk.items() if k <= spot]
     call_wall = max(above)[1] if above else None
     put_wall = max(below)[1] if below else None
 
