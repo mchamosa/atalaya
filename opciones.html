@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atalaya · Opciones</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0b0f17;--panel:#121826;--panel2:#182032;--line:#253049;--txt:#e6ebf5;--mut:#8a96ad;
+  --acc:#f0b429;--up:#22c55e;--dn:#ef4444;--blue:#3b82f6;--vio:#a78bfa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#111827,#0b0f17)}
+header h1{margin:0;font-size:22px;letter-spacing:.5px}
+header h1 span{color:var(--acc)}
+header .by{color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.tabs a{font-weight:600;font-size:14px;text-decoration:none;color:var(--mut);padding:5px 14px;border-radius:999px;border:1px solid var(--line)}
+.tabs a[aria-current="page"]{background:var(--acc);color:#1a1405;border-color:var(--acc)}
+.tabs a:hover:not([aria-current]){color:var(--txt);border-color:var(--mut)}
+@media (max-width:600px){.tabs{margin-left:0}}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-size:15px;color:var(--acc);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel .sub{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+.panel h2 .count{background:var(--panel2);border:1px solid var(--line);color:var(--txt);font-size:12px;border-radius:999px;padding:1px 9px;font-weight:600}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.jump a{font-size:13px;text-decoration:none;color:var(--txt);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+.jump a b{color:var(--acc);margin-left:4px}
+.note{color:var(--mut);font-size:12.5px;background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.note strong{color:var(--txt)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;user-select:none}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#1a1405;font-weight:600}
+.chip b{font-weight:700;margin-left:3px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input[type=search]{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:7px 9px;font-size:14px;min-width:200px}
+label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--txt)}
+.wrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--mut);font-weight:600;font-size:12px;position:sticky;top:0;cursor:pointer}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+th[data-dir="asc"]::after{content:" ▲";font-size:9px}
+th[data-dir="desc"]::after{content:" ▼";font-size:9px}
+tbody tr:hover{background:#151d2e}
+td.wrapcell{white-space:normal;min-width:220px}
+.tk{font-weight:700;color:var(--txt);text-decoration:none;cursor:pointer;border-bottom:1px dotted var(--mut)}
+.tk:hover{color:var(--acc)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);margin:1px 3px 1px 0;color:var(--txt);background:var(--panel2)}
+.tag.breakout_20d,.tag.orb,.tag.high_52w,.tag.ath{border-color:#1f6f43;color:#86efac}
+.tag.bull_flag{border-color:#1e4f8f;color:#93c5fd}
+.tag.reclaim_ma20{border-color:#5b4a9e;color:#c4b5fd}
+.tag.oversold,.tag.oversold_bounce{border-color:#8f3a3a;color:#fca5a5}
+.tag.cong{border-color:#8a6a10;color:var(--acc)}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+.empty{color:var(--mut);padding:16px;text-align:center}
+.news{list-style:none;margin:0;padding:0 4px 0 0;max-height:620px;overflow-y:auto}
+.news li{padding:9px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.news li:last-child{border-bottom:0}
+.news .meta{color:var(--mut);font-size:12px;grid-column:2}
+.news a.t{color:var(--txt);text-decoration:none;font-weight:500}
+.news a.t:hover{color:var(--acc)}
+.news .imp{color:var(--acc);font-weight:700}
+.moves{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.moves span{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--mut);font-size:13px}
+details ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:12.5px;columns:2;column-gap:24px}
+@media (max-width:700px){details ul{columns:1}}
+details a{color:var(--blue)}
+.status{color:var(--mut);font-size:13px}
+.status.err{color:var(--dn)}
+.btn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.rules{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-size:13px}
+.rules label{display:flex;gap:6px;align-items:center;color:var(--txt)}
+.rules input[type=number]{width:64px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:5px 6px;font-size:13px}
+.sem{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.sem.g{background:var(--up)}.sem.a{background:var(--acc)}.sem.r{background:var(--dn)}.sem.x{background:var(--line)}
+.lv{font-size:12px;color:var(--mut)}
+.lv b{color:var(--txt);font-weight:600}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:50}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--line);overflow-y:auto;z-index:51;transform:translateX(100%);transition:transform .2s;padding:0 0 30px}
+.drawer.open{transform:none}.drawer-bg.open{display:block}
+.drawer .dh{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px;z-index:2}
+.drawer .dh h3{margin:0;font-size:20px}
+.drawer .dh .x{margin-left:auto;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px}
+.drawer .blk{margin:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.drawer .blk h4{margin:0 0 8px;font-size:13px;color:var(--acc);font-weight:600}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px}
+.kv span:nth-child(odd){color:var(--mut)}.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 10px;margin-bottom:10px}
+.calc label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mut)}
+.calc input{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 7px;font-size:13px;width:100%}
+.chk{list-style:none;margin:8px 0 0;padding:0;font-size:13px}
+.chk li{padding:3px 0}
+.pass{color:var(--up);font-weight:700}.block{color:var(--dn);font-weight:700}
+.big{font-size:18px;font-weight:700;margin:6px 0}
+.bar3{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0 4px}
+.bar3 i{display:block}
+.dnews{list-style:none;margin:0;padding:0;font-size:13px}
+.dnews li{padding:6px 0;border-bottom:1px solid var(--line)}.dnews li:last-child{border:0}
+.dnews a{color:var(--txt);text-decoration:none}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 16px 28px}
+footer a{color:var(--mut)}
+</style>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h3{margin:0 0 6px;font-size:14px;color:var(--txt)}
+.card .st{font-size:18px;font-weight:700;margin:4px 0}
+.card p{margin:4px 0;color:var(--mut);font-size:12.5px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.on{background:#123d24;color:#86efac}.pill.off{background:#3a1717;color:#fca5a5}.pill.wait{background:#3a2f0e;color:var(--acc)}
+</style>
+<style>
+.lvl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;margin-top:6px}
+.lvl span:nth-child(odd){color:var(--mut)}.lvl span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lvl .fut{color:var(--mut);font-weight:400;font-size:11.5px}
+svg text{fill:var(--mut);font-size:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ATALAYA <span>· Opciones</span></h1>
+  <div class="by">Por Marcos Chamosa</div>
+  <nav class="tabs" aria-label="Secciones"><a href="index.html">Mercados</a><a href="crypto.html">Cripto</a><a href="backtester.html">Backtester</a><a href="apertura.html">Apertura</a><a href="soldados.html">Soldados</a><a href="patrones.html">Patrones</a><a href="valoracion.html">Valoración</a><a href="escaner.html">Escáner</a><a href="escaner.html?m=cripto">Escáner cripto</a><a href="estrategias.html">Estrategias</a><a href="opciones.html" aria-current="page">Opciones</a></nav>
+</header>
+<main>
+  <div class="note">
+    <strong>Niveles de opciones calculados gratis</strong> con las cadenas de opciones de Yahoo, vencimientos de los próximos 35 días.
+    <strong>Muro de calls</strong>: strike con más calls abiertas por encima del precio (posible techo). <strong>Muro de puts</strong>: el de más puts por debajo (posible suelo).
+    <strong>Giro gamma</strong>: por encima los creadores de mercado frenan el movimiento; por debajo lo aceleran. <strong>Imán</strong>: precio donde más opciones del próximo vencimiento caducan sin valor.
+    <strong>Movimiento esperado</strong>: lo que el mercado de opciones descuenta hasta el próximo vencimiento.
+    Se toma una foto cada día antes de la apertura y, al cierre, se apunta si el precio respetó los niveles. No hay histórico gratuito de opciones: el seguimiento empieza desde la puesta en marcha. Información, no asesoramiento financiero.
+    <div class="status" id="status" style="margin-top:6px">Cargando datos…</div>
+  </div>
+
+  <section class="panel">
+    <h2>¿Funcionan? <span class="count" id="days"></span></h2>
+    <p class="sub">Un nivel «aguanta» si el precio llega a él y cierra la sesión sin cruzarlo. Se compara con cualquier strike a menos del 3 % del precio: si los muros no aguantan claramente más, no aportan nada.</p>
+    <div class="wrap"><table><thead><tr><th>Prueba</th><th class="num">Casos</th><th class="num">Resultado</th><th>Qué significa</th></tr></thead><tbody id="t-st"></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Niveles de hoy</h2>
+    <div class="chips" id="syms"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="panel">
+    <h2 id="ch-t">Interés abierto por strike</h2>
+    <p class="sub">Verde: calls. Rojo: puts. Línea amarilla: precio. Líneas discontinuas: muros y giro gamma.</p>
+    <div id="chart"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Registro diario</h2>
+    <div class="chips" id="lsyms"></div>
+    <div class="wrap"><table><thead><tr><th>Día</th><th>Símbolo</th><th class="num">Precio</th><th class="num">Puts</th><th class="num">Calls</th><th class="num">Giro</th><th class="num">Gamma</th><th class="num">Mínimo</th><th class="num">Máximo</th><th class="num">Cierre</th><th>Muros</th></tr></thead><tbody id="t-log"></tbody></table></div>
+  </section>
+</main>
+<footer>Datos: Yahoo Finance (cadenas de opciones con el interés abierto del cierre anterior). <span id="upd"></span></footer>
+<script>
+let D=null, SEL='QQQ', LSEL='Todos';
+const $=id=>document.getElementById(id);
+const f2=v=>v==null?'':Number(v).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0=v=>v==null?'':Number(v).toLocaleString('es-ES',{maximumFractionDigits:0});
+const pc=o=>o&&o.pct!=null?f0(o.pct)+' %':'sin datos';
+function render(){
+  const S=D.stats||{}, O=D.offlit;
+  $('days').textContent=(S.days||0)+' sesiones evaluadas';
+  $('status').textContent='Desde '+new Date(D.go_live).toLocaleDateString('es-ES')+'.';
+  const rows=[
+    ['Muros (calls y puts)',S.walls?.n,pc(S.walls),'De las veces que el precio tocó un muro, cuántas cerró sin cruzarlo'],
+    ['Strike cualquiera (comparación)',S.base?.n,pc(S.base),'Lo mismo con cualquier strike cercano: es la referencia a batir'],
+    ['Muro de calls como techo',S.cw?.n,pc(S.cw),''],
+    ['Muro de puts como suelo',S.pw?.n,pc(S.pw),''],
+    ['Sesión entre los dos muros',S.inside?.n,pc(S.inside),'Días en que ni el máximo ni el mínimo salieron del rango'],
+    ['Dentro del movimiento esperado',S.in_em?.n,pc(S.in_em),'Cierre dentro de lo que descontaban las opciones'],
+    ['Rango con gamma positiva',S.range_pos?.n,S.range_pos?.avg!=null?f2(S.range_pos.avg)+' %':'sin datos','Si la teoría vale, este rango debe ser menor…'],
+    ['Rango con gamma negativa',S.range_neg?.n,S.range_neg?.avg!=null?f2(S.range_neg.avg)+' %':'sin datos','…y este mayor'],
+    ['Imán el día del vencimiento',S.pin?.n,S.pin?.n?`${S.pin.closer} de ${S.pin.n} se acercaron`:'sin datos','Si el cierre queda más cerca del imán que la apertura'],
+  ];
+  if(O) rows.push(['Indicador offlit (tus capturas)',O.touch,O.pct!=null?f0(O.pct)+' %':'sin datos',`Mismo examen con sus niveles: ${O.levels} niveles en ${O.days} sesiones`]);
+  $('t-st').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]??0}</td><td class="num">${r[2]}</td><td class="wrapcell mut">${r[3]}</td></tr>`).join('');
+  const syms=Object.keys(D.now||{});
+  if(!syms.includes(SEL)) SEL=syms[0];
+  $('syms').innerHTML=syms.map(s=>`<span class="chip ${s===SEL?'on':''}" data-s="${s}">${s}</span>`).join('');
+  $('syms').onclick=e=>{const s=e.target.dataset.s; if(s){SEL=s; render();}};
+  const n=D.now[SEL]; if(!n){$('cards').innerHTML='<div class="empty">Sin foto todavía.</div>';return;}
+  const fu=v=>n.fut_ratio&&v?` <span class="fut">${n.fut} ${f0(v*n.fut_ratio)}</span>`:'';
+  const g=n.gex>0;
+  $('cards').innerHTML=`<div class="card"><h3>${SEL} · ${f2(n.spot)}${fu(n.spot)}</h3>
+    <span class="pill ${g?'on':'off'}">${g?'Gamma positiva: tiende a frenar':'Gamma negativa: tiende a acelerar'}</span>
+    <div class="lvl"><span>Muro de calls</span><span>${f2(n.call_wall)}${fu(n.call_wall)}</span>
+    <span>Giro gamma</span><span>${f2(n.flip)}${fu(n.flip)}</span>
+    <span>Muro de puts</span><span>${f2(n.put_wall)}${fu(n.put_wall)}</span>
+    <span>Imán (${new Date(n.max_pain_exp).toLocaleDateString('es-ES')})</span><span>${f2(n.max_pain)}${fu(n.max_pain)}</span>
+    <span>Movimiento esperado</span><span>± ${f2(n.em)} (${f2(100*n.em/n.spot)} %)</span>
+    <span>Gamma neta</span><span>${f0(n.gex)} M$ por 1 %</span></div>
+    <p>Foto: ${new Date(n.ts).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})}</p></div>`;
+  chart(n);
+  const L=(D.log||[]).filter(x=>LSEL==='Todos'||x.sym===LSEL).slice().reverse();
+  $('lsyms').innerHTML=['Todos',...syms].map(s=>`<span class="chip ${s===LSEL?'on':''}" data-s="${s}">${s}</span>`).join('');
+  $('lsyms').onclick=e=>{const s=e.target.dataset.s; if(s){LSEL=s; render();}};
+  $('t-log').innerHTML=L.length?L.map(x=>{const o=x.out; let w='<span class="mut">pendiente</span>';
+    if(o){const p=[]; if(o.cw_touch)p.push(o.cw_hold?'<span class="up">techo aguantó</span>':'<span class="dn">techo roto</span>'); if(o.pw_touch)p.push(o.pw_hold?'<span class="up">suelo aguantó</span>':'<span class="dn">suelo roto</span>'); w=p.join(' · ')||'<span class="mut">no tocó</span>';}
+    return `<tr><td>${new Date(x.date).toLocaleDateString('es-ES')}</td><td>${x.sym}</td><td class="num">${f2(x.spot)}</td><td class="num">${f2(x.put_wall)}</td><td class="num">${f2(x.call_wall)}</td><td class="num">${f2(x.flip)}</td><td class="num ${x.gex>0?'up':'dn'}">${f0(x.gex)}</td><td class="num">${o?f2(o.l):''}</td><td class="num">${o?f2(o.h):''}</td><td class="num">${o?f2(o.c):''}</td><td>${w}</td></tr>`}).join(''):'<tr><td colspan="11" class="empty">Aún no hay fotos.</td></tr>';
+  $('upd').textContent='Actualizado '+new Date(D.updated).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})+'.';
+}
+function chart(n){
+  const C=(n.chart||[]).filter(r=>r.c||r.p); if(!C.length){$('chart').innerHTML='';return;}
+  $('ch-t').textContent='Interés abierto por strike · '+SEL;
+  const W=Math.max(600,C.length*9), H=240, pad=30, mx=Math.max(...C.map(r=>Math.max(r.c,r.p)));
+  const kmin=C[0].k, kmax=C[C.length-1].k, X=k=>pad+(W-2*pad)*(k-kmin)/((kmax-kmin)||1), bw=Math.max(2,(W-2*pad)/C.length/2-1), Y=v=>(H-30)*v/mx;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:${W}px">`;
+  C.forEach(r=>{s+=`<rect x="${X(r.k)-bw}" y="${H-20-Y(r.c)}" width="${bw}" height="${Y(r.c)}" fill="#22c55e"/><rect x="${X(r.k)}" y="${H-20-Y(r.p)}" width="${bw}" height="${Y(r.p)}" fill="#ef4444"/>`;});
+  const ln=(k,c,d)=>k?`<line x1="${X(k)}" x2="${X(k)}" y1="0" y2="${H-20}" stroke="${c}" stroke-width="1.5" ${d?'stroke-dasharray="4 3"':''}/>`:'';
+  s+=ln(n.spot,'#f0b429')+ln(n.call_wall,'#22c55e',1)+ln(n.put_wall,'#ef4444',1)+ln(n.flip,'#a78bfa',1);
+  const step=Math.ceil(C.length/12); C.forEach((r,i)=>{if(i%step===0)s+=`<text x="${X(r.k)}" y="${H-5}" text-anchor="middle">${f0(r.k)}</text>`;});
+  $('chart').innerHTML='<div class="wrap" style="max-height:none">'+s+'</svg></div>';
+}
+(async()=>{
+  try{const r=await fetch('data/opciones.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw 0; D=await r.json(); render();}
+  catch(e){const s=$('status'); s.textContent='Todavía no hay datos: se generan en la primera ejecución del flujo «Opciones».'; s.classList.add('err');}
+})();
+</script>
+</body>
+</html>
