@@ -627,6 +627,19 @@ def portfolio_update(data, mode):
                 p["entry_type"] = "apertura"
                 p["shares"] = round(STAKE / op, 4)
                 break
+    # Sin duplicados: una señal registrada un día sin bolsa (festivo) pasa a la sesión siguiente
+    # y puede coincidir con la del día siguiente; se queda la primera
+    seen, dedup = set(), []
+    for p in pos:
+        k = (p["symbol"], p["kind"], p["date"])
+        if k in seen and p.get("status") != "anulada":
+            continue
+        seen.add(k)
+        dedup.append(p)
+    if len(dedup) != len(pos):
+        log("registro: %d duplicados quitados" % (len(pos) - len(dedup)))
+        pos[:] = dedup
+        live = [p for p in pos if p.get("status") not in ("terminada", "anulada")]
     # Seguimiento: cierres diarios por lotes de 20 acciones
     syms = sorted({p["symbol"] for p in live})
     series_by, _ = sm.fetch_spark(syms, "3mo", "1d", 0.3) if syms else ({}, {})
