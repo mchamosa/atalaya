@@ -309,7 +309,9 @@ def main():
         res = []
         for lv in x["levels"]:
             k = lv["price"] / (x.get("ratio") or 1)          # si vienen en NQ/ES, pasarlos al ETF
-            if k > pc:
+            ty = lv.get("type", "")
+            up = ty.startswith("techo") if ty.startswith(("techo", "suelo", "proteccion")) else k > pc
+            if up:
                 t = b["h"] >= k; hold = t and b["c"] < k
             else:
                 t = b["l"] <= k; hold = t and b["c"] > k
