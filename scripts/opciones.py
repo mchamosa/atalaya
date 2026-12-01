@@ -29,6 +29,7 @@ FUT = {"SPY": "ES=F", "QQQ": "NQ=F"}          # para pasar los niveles al futuro
 MAX_DAYS = 35                                   # vencimientos que cuentan para los muros
 RATE = 0.04
 KEEP_DAYS = 400
+FLUJO = os.path.join(os.path.dirname(__file__), "..", "data", "offlit_flujo.json")
 OFF = os.path.join(os.path.dirname(__file__), "..", "data", "offlit_niveles.json")
 
 
@@ -352,6 +353,30 @@ def main():
         data["offlit"] = {"days": len({x["date"] for x in off["log"] if x.get("out")}), "levels": len(ev),
                           "touch": len(tt), "hold": sum(r["hold"] for r in tt),
                           "pct": round(100 * sum(r["hold"] for r in tt) / len(tt), 1) if tt else None}
+    # flujo del informe diario: ¿suben más los de «más dinero comprador» que los de «vendedor»?
+    try:
+        with open(FLUJO) as f:
+            fl = json.load(f)
+    except Exception:  # noqa: BLE001
+        fl = {"log": []}
+    res = []
+    for x in fl.get("log", []):
+        row = {"date": x["date"], "compra": {}, "venta": {}}
+        for side in ("compra", "venta"):
+            for sym in x.get(side, {}):
+                try:
+                    h = yf.Ticker(sym).history(period="1mo", interval="1d", auto_adjust=False)
+                    h = h[h.index.date >= datetime.fromisoformat(x["date"]).date()].dropna()
+                    if h.empty:
+                        continue
+                    o = float(h["Open"].iloc[0])
+                    r1 = 100 * (float(h["Close"].iloc[0]) / o - 1) if (x["date"] < today or now.hour >= 16) else None
+                    r5 = 100 * (float(h["Close"].iloc[4]) / o - 1) if len(h) >= 5 else None
+                    row[side][sym] = {"d1": round(r1, 2) if r1 is not None else None, "d5": round(r5, 2) if r5 is not None else None}
+                except Exception:  # noqa: BLE001
+                    pass
+        res.append(row)
+    data["flujo"] = res
     data["updated"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
     data["syms"] = SYMS
     with open(OUT, "w") as f:
