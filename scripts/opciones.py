@@ -163,11 +163,31 @@ def snapshot(sym, now):
     return res
 
 
+def valid(s):
+    """Yahoo a veces da cadenas sin interés abierto (de madrugada): muros absurdos y gamma cero."""
+    sp, cw, pw = s.get("spot"), s.get("call_wall"), s.get("put_wall")
+    if not sp or not cw or not pw or not s.get("gex"):
+        return False
+    return abs(cw / sp - 1) < 0.15 and abs(pw / sp - 1) < 0.15
+
+
+def clean(o):
+    if isinstance(o, float) and (math.isnan(o) or math.isinf(o)):
+        return None
+    if isinstance(o, dict):
+        return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [clean(v) for v in o]
+    return o
+
+
 def daily_bars(sym, days=60):
     h = yf.Ticker(sym).history(period=f"{days}d", interval="1d", auto_adjust=False)
     out = {}
     prev = None
     for idx, r in h.iterrows():
+        if any(math.isnan(float(r[c])) for c in ("Open", "High", "Low", "Close")):
+            continue
         d = idx.date().isoformat()
         out[d] = {"o": float(r["Open"]), "h": float(r["High"]), "l": float(r["Low"]), "c": float(r["Close"]), "pc": prev}
         prev = float(r["Close"])
@@ -246,7 +266,7 @@ def main():
         data = {"go_live": now.date().isoformat(), "log": []}
     log = data.setdefault("log", [])
     today = now.date().isoformat()
-    window = now.weekday() < 5 and 4 <= now.hour < 16
+    window = now.weekday() < 5 and (8, 30) <= (now.hour, now.minute) and now.hour < 16
     force = os.environ.get("FORZAR") == "1"        # foto fuera de horario: solo se muestra, no se registra
     have = {(x["date"], x["sym"]) for x in log}
     current = data.get("now", {})
@@ -260,7 +280,14 @@ def main():
                 s = None
             if not s:
                 continue
+            if not valid(s):
+                print(f"  {sym}: foto no válida (Yahoo sin interés abierto todavía)")
+                continue
             current[sym] = dict(s, ts=now.isoformat(timespec="minutes"))
+            bad = [x for x in log if x["date"] == today and x["sym"] == sym and not x.get("out") and not valid(x)]
+            for x in bad:
+                log.remove(x)
+                have.discard((today, sym))
             if window and (today, sym) not in have:
                 log.append({"date": today, "sym": sym, **{k: s[k] for k in
                             ("spot", "call_wall", "put_wall", "flip", "gex", "max_pain", "max_pain_exp", "em", "strikes_near")}})
@@ -319,7 +346,7 @@ def main():
         x["out"] = {"levels": res, "h": round(b["h"], 2), "l": round(b["l"], 2), "c": round(b["c"], 2)}
     if off.get("log"):
         with open(OFF, "w") as f:
-            json.dump(off, f, separators=(",", ":"), ensure_ascii=False)
+            json.dump(clean(off), f, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
         ev = [r for x in off["log"] if x.get("out") for r in x["out"]["levels"]]
         tt = [r for r in ev if r["touch"]]
         data["offlit"] = {"days": len({x["date"] for x in off["log"] if x.get("out")}), "levels": len(ev),
@@ -328,7 +355,7 @@ def main():
     data["updated"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
     data["syms"] = SYMS
     with open(OUT, "w") as f:
-        json.dump(data, f, separators=(",", ":"))
+        json.dump(clean(data), f, separators=(",", ":"), allow_nan=False)
     print("ok", len(data["log"]), "fotos", data["stats"]["obs"], "evaluadas")
 
 
