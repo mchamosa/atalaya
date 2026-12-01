@@ -29,6 +29,8 @@ FUT = {"SPY": "ES=F", "QQQ": "NQ=F"}          # para pasar los niveles al futuro
 MAX_DAYS = 35                                   # vencimientos que cuentan para los muros
 RATE = 0.04
 KEEP_DAYS = 400
+IDX = {"US500": "ES=F", "USTECH": "NQ=F", "US30": "YM=F", "GER40": "^GDAXI", "XAUUSD": "GC=F", "XAGUSD": "SI=F",
+       "USOIL": "CL=F", "UKOIL": "BZ=F", "BTCUSD": "BTC-USD", "COPPER": "HG=F"}
 FLUJO = os.path.join(os.path.dirname(__file__), "..", "data", "offlit_flujo.json")
 OFF = os.path.join(os.path.dirname(__file__), "..", "data", "offlit_niveles.json")
 
@@ -375,8 +377,25 @@ def main():
                     row[side][sym] = {"d1": round(r1, 2) if r1 is not None else None, "d5": round(r5, 2) if r5 is not None else None}
                 except Exception:  # noqa: BLE001
                     pass
+        row["indices"] = {}
+        for name, bias in (x.get("sesgo_indices") or {}).items():
+            tk = IDX.get(name)
+            if not tk or not (x["date"] < today or now.hour >= 16):
+                continue
+            try:
+                h = yf.Ticker(tk).history(period="1mo", interval="1d", auto_adjust=False).dropna()
+                h = h[h.index.date >= datetime.fromisoformat(x["date"]).date()]
+                if h.empty:
+                    continue
+                r = 100 * (float(h["Close"].iloc[0]) / float(h["Open"].iloc[0]) - 1)
+                ok = (r > 0) == (bias == "comprador") if bias in ("comprador", "vendedor") else None
+                row["indices"][name] = {"sesgo": bias, "d1": round(r, 2), "acierta": ok}
+            except Exception:  # noqa: BLE001
+                pass
         res.append(row)
     data["flujo"] = res
+    hits = [v["acierta"] for r in res for v in r["indices"].values() if v["acierta"] is not None]
+    data["sesgo_indices"] = {"n": len(hits), "aciertos": sum(hits), "pct": round(100 * sum(hits) / len(hits), 1) if hits else None}
     data["updated"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
     data["syms"] = SYMS
     with open(OUT, "w") as f:
