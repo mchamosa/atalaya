@@ -1,5 +1,5 @@
 """Robot de niveles: vigila velas de 5 minutos durante la sesión de Nueva York y apunta
-operaciones simuladas de rebote en niveles de opciones (gratis) y en los de OFFLIT (capturas).
+operaciones simuladas de rebote en niveles de opciones calculados gratis. OFFLIT va aparte.
 
 Regla (la misma que se explicó a Marcos):
   - Compra en suelo: una vela de 5 min cuyo mínimo toca el nivel y cierra por encima,
@@ -94,16 +94,6 @@ def load_levels(today):
             lv.setdefault(sym, {})["libre"] = {"sup": s, "res": r}
         except Exception as ex:  # noqa: BLE001
             print("niveles", sym, ex)
-    try:
-        off = json.load(open(OFF))
-    except Exception:  # noqa: BLE001
-        off = {"log": []}
-    for x in off.get("log", []):
-        if x["date"] != today or x["sym"].startswith("^"):
-            continue
-        sup = sorted({l["price"] for l in x["levels"] if l["type"].startswith(("suelo", "proteccion"))})
-        res = sorted({l["price"] for l in x["levels"] if l["type"].startswith("techo")})
-        lv.setdefault(x["sym"], {})["offlit"] = {"sup": sup, "res": res}
     return lv
 
 
@@ -129,7 +119,7 @@ def save(data):
 
 def stats(trades):
     out = {}
-    for src in ("libre", "offlit"):
+    for src in ("libre",):
         cl = [t for t in trades if t["src"] == src and t.get("r") is not None]
         w = [t for t in cl if t["r"] > 0]
         out[src] = {"n": len(cl), "wins": len(w), "pct": round(100 * len(w) / len(cl), 1) if cl else None,
@@ -235,8 +225,7 @@ def open_trade(data, used, sym, src, side, k, bar, today):
          "stop": round(stop, 2), "target": round(target, 2), "r": None}
     data["trades"].append(t)
     used.add((sym, src, k, today))
-    tag = "OFFLIT" if src == "offlit" else "gratis"
-    ntfy(f"Robot: {side} {sym}", f"Nivel {k} ({tag}). Entrada {t['entry']}, stop {t['stop']}, objetivo {t['target']} (velas de 5 min, simulado)")
+    ntfy(f"Robot: {side} {sym}", f"Nivel {k}. Entrada {t['entry']}, stop {t['stop']}, objetivo {t['target']} (velas de 5 min, simulado)")
     print("ENTRA", t)
 
 
