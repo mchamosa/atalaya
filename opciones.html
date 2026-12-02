@@ -158,6 +158,14 @@ svg text{fill:var(--mut);font-size:10px}
   </section>
 
   <section class="panel">
+    <h2>Robot de niveles <span class="count" id="rb-n"></span></h2>
+    <p class="sub">Vigila velas de 5 minutos toda la sesión. Compra cuando una vela toca un suelo y cierra por encima; vende cuando toca un techo y cierra por debajo. Stop al 0,35 % del precio, objetivo 2 veces lo arriesgado, y si no llega a ninguno cierra al final del día. 10 € de riesgo por operación, comisiones descontadas. Simulado: no toca ninguna cuenta.</p>
+    <div class="wrap" style="margin-bottom:10px"><table><thead><tr><th>Niveles</th><th class="num">Cerradas</th><th class="num">Aciertos</th><th class="num">R total</th><th class="num">€</th></tr></thead><tbody id="t-rbs"></tbody></table></div>
+    <div class="chips" id="rb-src"></div>
+    <div class="wrap"><table><thead><tr><th>Día</th><th>Hora (Nueva York)</th><th>Símbolo</th><th>Niveles</th><th>Lado</th><th class="num">Nivel</th><th class="num">Entrada</th><th class="num">Stop</th><th class="num">Objetivo</th><th class="num">Salida</th><th>Motivo</th><th class="num">R</th><th class="num">€</th></tr></thead><tbody id="t-rb"></tbody></table></div>
+  </section>
+
+  <section class="panel">
     <h2>Registro diario</h2>
     <div class="chips" id="lsyms"></div>
     <div class="wrap"><table><thead><tr><th>Día</th><th>Símbolo</th><th class="num">Precio</th><th class="num">Puts</th><th class="num">Calls</th><th class="num">Giro</th><th class="num">Gamma</th><th class="num">Mínimo</th><th class="num">Máximo</th><th class="num">Cierre</th><th>Muros</th></tr></thead><tbody id="t-log"></tbody></table></div>
@@ -228,6 +236,19 @@ function chart(n){
   try{const r=await fetch('data/opciones.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw 0; D=await r.json(); render();}
   catch(e){const s=$('status'); s.textContent='Todavía no hay datos: se generan en la primera ejecución del flujo «Opciones».'; s.classList.add('err');}
 })();
+
+let RB=null, RBS='Todas';
+function renderRobot(){
+  if(!RB){document.getElementById('t-rb').innerHTML='<tr><td colspan="13" class="empty">El robot aún no ha apuntado operaciones.</td></tr>';return;}
+  const N={libre:'Gratis (opciones)',offlit:'OFFLIT'}, S=RB.stats||{};
+  document.getElementById('t-rbs').innerHTML=Object.keys(N).map(k=>{const x=S[k]||{};return `<tr><td>${N[k]}</td><td class="num">${x.n||0}</td><td class="num">${x.pct!=null?f0(x.pct)+' %':''}</td><td class="num ${x.r>0?'up':x.r<0?'dn':''}">${x.n?f2(x.r):''}</td><td class="num ${x.eur>0?'up':x.eur<0?'dn':''}">${x.n?f2(x.eur):''}</td></tr>`}).join('');
+  const T=(RB.trades||[]).filter(t=>RBS==='Todas'||N[t.src]===RBS).slice().reverse();
+  document.getElementById('rb-n').textContent=((RB.trades||[]).length===1?'1 operación':(RB.trades||[]).length+' operaciones');
+  document.getElementById('rb-src').innerHTML=['Todas',...Object.values(N)].map(s=>`<span class="chip ${s===RBS?'on':''}" data-s="${s}">${s}</span>`).join('');
+  document.getElementById('rb-src').onclick=e=>{const s=e.target.dataset.s; if(s){RBS=s; renderRobot();}};
+  document.getElementById('t-rb').innerHTML=T.length?T.map(t=>`<tr><td>${new Date(t.date).toLocaleDateString('es-ES')}</td><td>${t.t_in||''}</td><td>${t.sym}</td><td>${N[t.src]}</td><td>${t.side}</td><td class="num">${f2(t.level)}</td><td class="num">${f2(t.entry)}</td><td class="num">${f2(t.stop)}</td><td class="num">${f2(t.target)}</td><td class="num">${t.exit!=null?f2(t.exit):'<span class="mut">abierta</span>'}</td><td>${t.why||''}</td><td class="num ${t.r>0?'up':t.r<0?'dn':''}">${t.r!=null?f2(t.r):''}</td><td class="num ${t.eur>0?'up':t.eur<0?'dn':''}">${t.eur!=null?f2(t.eur):''}</td></tr>`).join(''):'<tr><td colspan="13" class="empty">Sin operaciones con este filtro.</td></tr>';
+}
+(async()=>{try{const r=await fetch('data/robot.json?t='+Date.now(),{cache:'no-store'}); if(r.ok) RB=await r.json();}catch(e){} renderRobot();})();
 </script>
 </body>
 </html>
