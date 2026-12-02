@@ -201,10 +201,11 @@ def evaluate(snap, bar):
     s, o = snap, {}
     hi, lo, cl, pc = bar["h"], bar["l"], bar["c"], bar["pc"] or snap["spot"]
     o.update(h=round(hi, 2), l=round(lo, 2), c=round(cl, 2))
-    if s.get("call_wall"):
+    op = bar["o"]
+    if s.get("call_wall") and op < s["call_wall"]:
         o["cw_touch"] = hi >= s["call_wall"]
         o["cw_hold"] = o["cw_touch"] and cl < s["call_wall"]
-    if s.get("put_wall"):
+    if s.get("put_wall") and op > s["put_wall"]:
         o["pw_touch"] = lo <= s["put_wall"]
         o["pw_hold"] = o["pw_touch"] and cl > s["put_wall"]
     if s.get("call_wall") and s.get("put_wall"):
@@ -216,10 +217,10 @@ def evaluate(snap, bar):
     # comparación: cualquier strike a menos del 3 % del precio
     bt = bh = 0
     for k in s.get("strikes_near") or []:
-        if k > pc and hi >= k:
+        if k > op and hi >= k:
             bt += 1
             bh += cl < k
-        elif k < pc and lo <= k:
+        elif k < op and lo <= k:
             bt += 1
             bh += cl > k
     o["base_touch"], o["base_hold"] = bt, bh
@@ -341,6 +342,9 @@ def main():
             k = lv["price"] / (x.get("ratio") or 1)          # si vienen en NQ/ES, pasarlos al ETF
             ty = lv.get("type", "")
             up = ty.startswith("techo") if ty.startswith(("techo", "suelo", "proteccion")) else k > pc
+            if up and b["o"] >= k or (not up) and b["o"] <= k:
+                res.append({"touch": False, "hold": False, "skip": True})   # abrió ya al otro lado: no se juzga
+                continue
             if up:
                 t = b["h"] >= k; hold = t and b["c"] < k
             else:
