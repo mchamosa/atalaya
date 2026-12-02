@@ -1,0 +1,45 @@
+name: Robot de niveles
+
+on:
+  schedule:
+    - cron: "20 14 * * 1-5"     # respaldo: 9:20 en Nueva York (invierno)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robot
+  cancel-in-progress: false
+
+jobs:
+  manana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas
+      - name: Vigilar hasta las 12:50 de Nueva York
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ROBOT_HASTA: "12:50"
+        run: python scripts/robot_niveles.py
+  tarde:
+    needs: manana
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas
+      - name: Vigilar hasta el cierre
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ROBOT_HASTA: "16:05"
+        run: python scripts/robot_niveles.py
