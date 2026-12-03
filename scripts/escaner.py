@@ -33,7 +33,12 @@ NEWS_ITEMS = 150         # titulares que se guardan como mucho
 PTR_DAYS = 45            # declaraciones del Congreso de los últimos N días
 PTR_FETCH_MAX = 40       # PDF nuevos que se leen como mucho en cada pasada
 GRADE_DAILY = 40         # acciones de pre-apertura con histórico calculado
-GRADE_ORB = 40           # rupturas de apertura con máquina del tiempo
+GRADE_ORB = 120          # rupturas de apertura con máquina del tiempo (antes 40: dejaba sin valorar
+                         # las rupturas más recientes, que salen al final de la lista)
+GRADE_ORB_SECONDS = 600  # tope de tiempo para valorar rupturas, para no llegar tarde al registro
+PLAN_MAX = 3             # operaciones como máximo por día en el plan automático
+PLAN_WINDOW = 30         # operaciones cerradas del plan que se miran para el freno de seguridad
+PLAN_MIN_N = 20          # mínimo de operaciones cerradas para que el freno pueda actuar
 HOLD_DAYS = 5            # sesiones que se mantiene una señal diaria en el histórico
 PORTFOLIO = os.path.join(ROOT, "data", "cartera.json")
 STAKE = 1000.0           # euros simulados por cada verde
@@ -265,7 +270,11 @@ def grade_orb(orb):
     day = (orb.get("as_of") or "").split(" ")[0]
     pooled = []
     done = 0
+    t0 = time.time()
     for h in orb.get("hits", [])[:GRADE_ORB]:
+        if time.time() - t0 > GRADE_ORB_SECONDS:
+            log("máquina del tiempo: tope de %d s alcanzado" % GRADE_ORB_SECONDS)
+            break
         entry = h["price"]
         stop = int((h["or_high"] + h["or_low"]) / 2 * 100) / 100.0
         if stop >= entry:
@@ -700,6 +709,80 @@ def portfolio_update(data, mode):
     return greens
 
 
+def _plan_rule(p):
+    """Operación de ruptura de apertura que cumple la regla validada en el registro:
+    el plan a 2R compensa (cuota de objetivo >= 1/3) y sin resultados cerca."""
+    return p.get("kind") == "orb" and (p.get("ts") or 0) >= 1 / 3 and not p.get("earn") \
+        and p.get("status") != "anulada"
+
+
+def plan_health(pos):
+    """Freno de seguridad: resultado de las últimas PLAN_WINDOW operaciones cerradas con la regla.
+    Si con al menos PLAN_MIN_N la media en R es negativa, el plan se pone en pausa (no propone
+    operaciones) hasta que el registro vuelva a positivo; las señales se siguen registrando."""
+    done = [p for p in pos if _plan_rule(p) and (p.get("plan") or {}).get("R") is not None
+            and p["plan"].get("outcome") != "anulada"]
+    done.sort(key=lambda p: (p["date"], p.get("opened_at") or ""))
+    last = done[-PLAN_WINDOW:]
+    rs = [p["plan"]["R"] for p in last]
+    n = len(rs)
+    avg = round(sum(rs) / n, 3) if n else None
+    days = {}
+    for p in last:
+        days.setdefault(p["date"], []).append(p["plan"]["R"])
+    pos_days = sum(1 for v in days.values() if sum(v) > 0)
+    paused = n >= PLAN_MIN_N and avg < 0
+    return {"n": n, "avg_R": avg, "win_pct": round(100.0 * sum(r > 0 for r in rs) / n, 1) if n else None,
+            "days": len(days), "positive_days": pos_days, "total_R": round(sum(rs), 2),
+            "paused": paused, "window": PLAN_WINDOW, "min_n": PLAN_MIN_N}
+
+
+def build_plan(data):
+    """Plan automático del día para la ruptura de apertura: hasta PLAN_MAX operaciones que cumplen la
+    regla, las de mayor cuota de objetivo primero, compradas al precio de cuando las detecta el
+    escáner. Marca las elegidas en el registro (pick=True) para poder medir el plan por separado."""
+    pf = load(PORTFOLIO, {"positions": []})
+    pos = pf["positions"]
+    block = data.get("orb") or {}
+    day = (block.get("as_of") or "").split(" ")[0]
+    health = plan_health(pos)
+    today = [p for p in pos if p.get("date") == day and _plan_rule(p)]
+    today.sort(key=lambda p: -(p.get("ts") or 0))
+    already = [p for p in today if p.get("pick")]
+    picks = already or ([] if health["paused"] else today[:PLAN_MAX])
+    for p in picks:
+        p["pick"] = True
+    if picks and not already:
+        save(PORTFOLIO, pf)
+    reg = (data.get("regime") or {}).get("name")
+    plan = {
+        "date": day, "at": now_utc(), "regime": reg, "health": health,
+        "rule": "Ruptura del rango de apertura de 15 min, stop en la mitad del rango, objetivo 2R, "
+                "solo si la cuota de objetivo de la máquina del tiempo es >= 1/3 y sin resultados "
+                "entre ayer y mañana; como mucho %d al día, las de mayor cuota primero." % PLAN_MAX,
+        "trades": [{"symbol": p["symbol"], "entry": p["entry"], "stop": p["stop"], "target": p["target"],
+                    "ts": p.get("ts"), "bar": p.get("entry_bar"),
+                    "risk_pct": round((p["entry"] - p["stop"]) / p["entry"] * 100, 2) if p.get("stop") else None}
+                   for p in picks],
+        "candidates": len(today),
+    }
+    if health["paused"]:
+        plan["status"] = "pausa"
+        plan["why"] = ("En pausa: las últimas %d operaciones de la regla dan %+.2f R de media. "
+                       "Se sigue registrando todo y se reactiva solo cuando vuelva a positivo."
+                       % (health["n"], health["avg_R"]))
+    elif picks:
+        plan["status"] = "operar"
+        plan["why"] = ("%d rupturas cumplen la regla; se eligen las %d de mayor cuota de objetivo." % (len(today), len(picks))
+                       if len(today) > len(picks) else "%d rupturas cumplen la regla." % len(picks))
+    else:
+        plan["status"] = "nada"
+        plan["why"] = "Ninguna ruptura cumple la regla hoy: no se opera."
+    block["plan"] = plan
+    log("plan: %s (%s)" % (plan["status"], ", ".join(t["symbol"] for t in plan["trades"]) or "-"))
+    return plan
+
+
 def notify(data, mode, added):
     """Aviso al móvil con ntfy si hay tema configurado (secreto NTFY_TOPIC)."""
     topic = os.environ.get("NTFY_TOPIC", "").strip()
@@ -710,6 +793,31 @@ def notify(data, mode, added):
         return
     earn = set(block.get("earnings") or [])
     kind = "daily" if mode == "premarket" else "orb"
+    plan = block.get("plan") if kind == "orb" else None
+    if plan:
+        hl = plan.get("health") or {}
+        lines = ["%s  entrada %.2f  stop %.2f  objetivo %.2f  (riesgo %.1f %%)" % (
+            t["symbol"], t["entry"], t["stop"], t["target"], t.get("risk_pct") or 0) for t in plan["trades"]]
+        if hl.get("n"):
+            lines.append("Regla en el registro: %d operaciones, %+.2f R de media, %.0f %% ganadoras." % (
+                hl["n"], hl["avg_R"], hl["win_pct"]))
+        if plan.get("regime"):
+            lines.append("Mercado: %s." % plan["regime"])
+        title = {"operar": "Apertura: operar %s" % ", ".join(t["symbol"] for t in plan["trades"]),
+                 "pausa": "Apertura: plan en pausa", "nada": "Apertura: hoy no se opera"}[plan["status"]]
+        msg = "\n".join([plan["why"]] + lines)
+        body = json.dumps({"topic": topic, "title": title, "message": msg,
+                           "tags": ["chart_with_upwards_trend"],
+                           "click": os.environ.get("ATALAYA_URL", "https://mchamosa.github.io/atalaya/escaner.html")}).encode("utf-8")
+        try:
+            import urllib.request
+            req = urllib.request.Request("https://ntfy.sh/", data=body, method="POST",
+                                         headers={"Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=20).read()
+            log("aviso del plan enviado a ntfy")
+        except Exception as exc:
+            log("ntfy: %s" % exc)
+        return
     greens = [h for h in block.get("hits", []) if is_green(h, kind, earn)]
     lines = []
     for h in greens[:15]:
@@ -927,6 +1035,11 @@ def main():
     if blk and blk.get("run_at", "")[:10] == now_utc()[:10]:
         fundamentals(data, [h["symbol"] for h in blk.get("hits", [])[:GRADE_DAILY]])
     added = portfolio_update(data, mode)
+    if mode == "orb" and blk and blk.get("run_at", "")[:10] == now_utc()[:10]:
+        try:
+            build_plan(data)
+        except Exception as exc:          # el plan nunca debe tumbar el escáner
+            log("plan: %s" % exc)
     notify(data, mode, added)
     data["updated"] = now_utc()
     save(OUT, data)

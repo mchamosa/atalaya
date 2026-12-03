@@ -23,6 +23,7 @@ header .by{color:var(--mut);font-size:13px}
 .tabs a:hover:not([aria-current]){color:var(--txt);border-color:var(--mut)}
 @media (max-width:600px){.tabs{margin-left:0}}
 main{max-width:1280px;margin:0 auto;padding:16px}
+.plan{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;margin:8px 0 12px;font-size:13px}.plan.op{border-left-color:var(--up)}.plan.pa{border-left-color:var(--dn)}.plan h3{margin:0 0 4px;font-size:14px}.plan ul{margin:6px 0;padding-left:18px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
 .panel h2{margin:0 0 4px;font-size:15px;color:var(--acc);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .panel .sub{color:var(--mut);font-size:12.5px;margin:0 0 10px}
@@ -177,6 +178,7 @@ footer a{color:var(--mut)}
   <section class="panel" id="s-orb">
     <h2>Ruptura del rango de apertura <span class="count" id="c-orb">0</span></h2>
     <p class="sub" id="m-orb"></p>
+    <div id="plan-orb"></div>
     <div class="wrap"><table id="t-orb"><thead><tr>
       <th data-k="sem">Semáforo</th><th data-k="symbol">Ticker</th><th class="num" data-k="win">Aciertos hist.</th>
       <th class="num" data-k="exp">Media R hist.</th><th class="num" data-k="ts">Objetivo antes que stop</th><th data-k="entry">Entrada / stop / objetivo</th><th data-k="bar_index">Hora ruptura</th><th class="num" data-k="price">Cierre $</th>
@@ -436,6 +438,15 @@ function initOrb(){
     `rango de los primeros ${d.or_minutes||15} minutos con velas de 5 minutos · ${fmtN(d.scanned,0)} gráficos completos`+
     (d.unconfirmed?` · <span class="dn">parcial: ${fmtN(d.unconfirmed,0)} candidatos sin confirmar</span>`:'')+
     ` · una ruptura es la primera vela de 5 minutos que cierra por encima del máximo del rango`;
+  const pl=d.plan, pe=document.getElementById('plan-orb');
+  if(pe&&pl&&!CRIPTO){
+    const hl=pl.health||{}, cls=pl.status==='operar'?'op':pl.status==='pausa'?'pa':'';
+    const tit={operar:'Plan automático: operar',pausa:'Plan automático: en pausa',nada:'Plan automático: hoy no se opera'}[pl.status]||'Plan automático';
+    pe.innerHTML=`<div class="plan ${cls}"><h3>${tit}</h3><div>${esc(pl.why||'')}</div>`+
+      (pl.trades?.length?'<ul>'+pl.trades.map(t=>`<li><b>${esc(t.symbol)}</b> · entrada ${fmtP(t.entry)} · stop ${fmtP(t.stop)} · objetivo ${fmtP(t.target)} <span class="mut">(riesgo ${fmtN(t.risk_pct)} %, cuota de objetivo ${fmtN((t.ts||0)*100,0)} %)</span></li>`).join('')+'</ul>':'')+
+      (hl.n?`<div class="mut">Freno de seguridad: últimas ${hl.n} operaciones de la regla ${hl.avg_R>0?'+':''}${fmtN(hl.avg_R)} R de media, ${fmtN(hl.win_pct,0)} % ganadoras, ${hl.positive_days} de ${hl.days} días en positivo. Se pausa solo si la media baja de 0 con al menos ${hl.min_n} operaciones.</div>`:'')+
+      `<div class="mut" style="margin-top:4px">${esc(pl.rule||'')}${pl.regime?' Mercado: '+esc(pl.regime)+'.':''} Es un sistema simulado, no un consejo de inversión.</div></div>`;
+  }
   const draw=sortable(document.getElementById('t-orb'), ()=>{ regrade(); return RULES.green? hits.filter(h=>h.sem===2) : hits; }, r=>{
     document.getElementById('c-orb').textContent=r.length;
     tb.innerHTML = r.length ? r.map(h=>`<tr>
