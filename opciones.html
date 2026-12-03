@@ -159,9 +159,9 @@ svg text{fill:var(--mut);font-size:10px}
 
   <section class="panel">
     <h2>Robot de niveles <span class="count" id="rb-n"></span></h2>
-    <p class="sub">Vigila velas de 5 minutos toda la sesión. Compra cuando una vela toca un suelo y cierra por encima; vende cuando toca un techo y cierra por debajo. Stop al 0,35 % del precio, objetivo 2 veces lo arriesgado, y si no llega a ninguno cierra al final del día. 10 € de riesgo por operación, comisiones descontadas. Usa solo los niveles de opciones calculados gratis; la prueba de OFFLIT va aparte, en la tabla «¿Funcionan?». Simulado: no toca ninguna cuenta.</p>
-    <div class="wrap" style="margin-bottom:10px"><table><thead><tr><th>Niveles</th><th class="num">Cerradas</th><th class="num">Aciertos</th><th class="num">R total</th><th class="num">€</th></tr></thead><tbody id="t-rbs"></tbody></table></div>
-        <div class="wrap"><table><thead><tr><th>Día</th><th>Hora (Nueva York)</th><th>Símbolo</th><th>Lado</th><th class="num">Nivel</th><th class="num">Entrada</th><th class="num">Stop</th><th class="num">Objetivo</th><th class="num">Salida</th><th>Motivo</th><th class="num">R</th><th class="num">€</th></tr></thead><tbody id="t-rb"></tbody></table></div>
+    <p class="sub">Vigila velas de 5 minutos toda la sesión. Compra cuando una vela toca un suelo y cierra por encima; vende cuando toca un techo y cierra por debajo. Cada operación se mide con varias salidas a la vez (tabla de variantes); la tabla de abajo muestra la base: stop al 0,35 % del precio y objetivo 2 veces lo arriesgado, o cierre al final del día. 10 € de riesgo por operación, comisiones descontadas. Usa solo los niveles de opciones calculados gratis; la prueba de OFFLIT va aparte, en la tabla «¿Funcionan?». Simulado: no toca ninguna cuenta.</p>
+    <div class="wrap" style="margin-bottom:10px"><table><thead><tr><th>Variante</th><th class="num">Cerradas</th><th class="num">Aciertos</th><th class="num">R total</th><th class="num">€</th></tr></thead><tbody id="t-rbs"></tbody></table></div>
+        <div class="wrap"><table><thead><tr><th>Día</th><th>Hora (Nueva York)</th><th>Símbolo</th><th>Muro</th><th>Lado</th><th class="num">Nivel</th><th class="num">Entrada</th><th class="num">Stop</th><th class="num">Objetivo</th><th class="num">Salida</th><th>Motivo</th><th class="num">R</th><th class="num">€</th></tr></thead><tbody id="t-rb"></tbody></table></div>
   </section>
 
   <section class="panel">
@@ -238,12 +238,15 @@ function chart(n){
 
 let RB=null, RBS='Todas';
 function renderRobot(){
-  if(!RB){document.getElementById('t-rb').innerHTML='<tr><td colspan="12" class="empty">El robot aún no ha apuntado operaciones.</td></tr>';return;}
+  if(!RB){document.getElementById('t-rb').innerHTML='<tr><td colspan="13" class="empty">El robot aún no ha apuntado operaciones.</td></tr>';return;}
   const N={libre:'Gratis (opciones)'}, S=RB.stats||{};
-  document.getElementById('t-rbs').innerHTML=Object.keys(N).map(k=>{const x=S[k]||{};return `<tr><td>${N[k]}</td><td class="num">${x.n||0}</td><td class="num">${x.pct!=null?f0(x.pct)+' %':''}</td><td class="num ${x.r>0?'up':x.r<0?'dn':''}">${x.n?f2(x.r):''}</td><td class="num ${x.eur>0?'up':x.eur<0?'dn':''}">${x.n?f2(x.eur):''}</td></tr>`}).join('');
+  const V={base:'Base: stop 0,35 %, objetivo 2R',stop06:'Stop amplio 0,6 %, objetivo 2R',nivel:'Objetivo en el siguiente nivel',muros:'Solo muros (base)',muros_stop06:'Solo muros, stop 0,6 %'};
+  if(!S.base) S.base=S.libre;
+  document.getElementById('t-rbs').innerHTML=Object.keys(V).map(k=>{const x=S[k]||{};return `<tr><td>${V[k]}</td><td class="num">${x.n||0}</td><td class="num">${x.pct!=null?f0(x.pct)+' %':''}</td><td class="num ${x.r>0?'up':x.r<0?'dn':''}">${x.n?f2(x.r):''}</td><td class="num ${x.eur>0?'up':x.eur<0?'dn':''}">${x.n?f2(x.eur):''}</td></tr>`}).join('');
+  if(false) document.getElementById('t-rbs').innerHTML=Object.keys(N).map(k=>{const x=S[k]||{};return `<tr><td>${N[k]}</td><td class="num">${x.n||0}</td><td class="num">${x.pct!=null?f0(x.pct)+' %':''}</td><td class="num ${x.r>0?'up':x.r<0?'dn':''}">${x.n?f2(x.r):''}</td><td class="num ${x.eur>0?'up':x.eur<0?'dn':''}">${x.n?f2(x.eur):''}</td></tr>`}).join('');
   const T=(RB.trades||[]).filter(t=>RBS==='Todas'||N[t.src]===RBS).slice().reverse();
   document.getElementById('rb-n').textContent=((RB.trades||[]).length===1?'1 operación':(RB.trades||[]).length+' operaciones');
-  document.getElementById('t-rb').innerHTML=T.length?T.map(t=>`<tr><td>${new Date(t.date).toLocaleDateString('es-ES')}</td><td>${t.t_in||''}</td><td>${t.sym}</td><td>${t.side}</td><td class="num">${f2(t.level)}</td><td class="num">${f2(t.entry)}</td><td class="num">${f2(t.stop)}</td><td class="num">${f2(t.target)}</td><td class="num">${t.exit!=null?f2(t.exit):'<span class="mut">abierta</span>'}</td><td>${t.why||''}</td><td class="num ${t.r>0?'up':t.r<0?'dn':''}">${t.r!=null?f2(t.r):''}</td><td class="num ${t.eur>0?'up':t.eur<0?'dn':''}">${t.eur!=null?f2(t.eur):''}</td></tr>`).join(''):'<tr><td colspan="12" class="empty">Aún no hay operaciones: el robot empieza a apuntarlas en la próxima sesión.</td></tr>';
+  document.getElementById('t-rb').innerHTML=T.length?T.map(t=>`<tr><td>${new Date(t.date).toLocaleDateString('es-ES')}</td><td>${t.t_in||''}</td><td>${t.sym}</td><td>${t.muro?'sí':''}</td><td>${t.side}</td><td class="num">${f2(t.level)}</td><td class="num">${f2(t.entry)}</td><td class="num">${f2(t.stop)}</td><td class="num">${f2(t.target)}</td><td class="num">${t.exit!=null?f2(t.exit):'<span class="mut">abierta</span>'}</td><td>${t.why||''}</td><td class="num ${t.r>0?'up':t.r<0?'dn':''}">${t.r!=null?f2(t.r):''}</td><td class="num ${t.eur>0?'up':t.eur<0?'dn':''}">${t.eur!=null?f2(t.eur):''}</td></tr>`).join(''):'<tr><td colspan="13" class="empty">Aún no hay operaciones: el robot empieza a apuntarlas en la próxima sesión.</td></tr>';
 }
 (async()=>{try{const r=await fetch('data/robot.json?t='+Date.now(),{cache:'no-store'}); if(r.ok) RB=await r.json();}catch(e){} renderRobot();})();
 </script>

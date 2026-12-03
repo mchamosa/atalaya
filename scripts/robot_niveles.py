@@ -87,11 +87,12 @@ def load_levels(today):
         opc = {"now": {}}
     for sym, n in opc.get("now", {}).items():
         s, r = free_levels(sym, n)
-        lv.setdefault(sym, {})["libre"] = {"sup": s, "res": r}
+        lv.setdefault(sym, {})["libre"] = {"sup": s, "res": r, "walls": [n.get("put_wall"), n.get("call_wall")]}
     for sym in EXTRA:
         try:
-            s, r = free_levels(sym, chart_for(sym))
-            lv.setdefault(sym, {})["libre"] = {"sup": s, "res": r}
+            ch = chart_for(sym)
+            s, r = free_levels(sym, ch)
+            lv.setdefault(sym, {})["libre"] = {"sup": s, "res": r, "walls": [ch.get("put_wall"), ch.get("call_wall")]}
         except Exception as ex:  # noqa: BLE001
             print("niveles", sym, ex)
     return lv
@@ -118,13 +119,17 @@ def save(data):
 
 
 def stats(trades):
-    out = {}
-    for src in ("libre",):
-        cl = [t for t in trades if t["src"] == src and t.get("r") is not None]
-        w = [t for t in cl if t["r"] > 0]
-        out[src] = {"n": len(cl), "wins": len(w), "pct": round(100 * len(w) / len(cl), 1) if cl else None,
-                    "r": round(sum(t["r"] for t in cl), 2), "eur": round(sum(t["eur"] for t in cl), 2)}
-    return out
+    def agg(rs):
+        rs = [x for x in rs if x is not None]
+        w = [x for x in rs if x["r"] > 0]
+        return {"n": len(rs), "wins": len(w), "pct": round(100 * len(w) / len(rs), 1) if rs else None,
+                "r": round(sum(x["r"] for x in rs), 2), "eur": round(sum(x["eur"] for x in rs), 2)}
+    base = [t for t in trades if t.get("r") is not None]
+    var = lambda name, sel=lambda t: True: [t["vars"][name] for t in trades if sel(t) and t.get("vars") and t["vars"].get(name) and t["vars"][name].get("r") is not None]
+    return {"libre": agg(base),
+            "base": agg(base), "stop06": agg(var("stop06")), "nivel": agg(var("nivel")),
+            "muros": agg([t for t in base if t.get("muro")]),
+            "muros_stop06": agg(var("stop06", lambda t: t.get("muro")))}
 
 
 def push():
@@ -173,6 +178,8 @@ def main():
             seen[sym] = b[-1]["t"]
             prev, bar = b[-2], b[-1]
             for src, lv in srcs.items():
+                for t in [t for t in data["trades"] if t["sym"] == sym and t["src"] == src and t["date"] == today]:
+                    manage_vars(t, bar)
                 # gestionar abiertas
                 for t in [t for t in data["trades"] if t["sym"] == sym and t["src"] == src and t.get("r") is None]:
                     long = t["side"] == "compra"
@@ -188,14 +195,14 @@ def main():
                     if (sym, src, k, today) in used:
                         continue
                     if prev["c"] > k and bar["l"] <= k < bar["c"]:
-                        open_trade(data, used, sym, src, "compra", k, bar, today)
+                        open_trade(data, used, sym, src, "compra", k, bar, today, lv)
                         break
                 else:
                     for k in lv["res"]:
                         if (sym, src, k, today) in used:
                             continue
                         if prev["c"] < k and bar["h"] >= k > bar["c"]:
-                            open_trade(data, used, sym, src, "venta", k, bar, today)
+                            open_trade(data, used, sym, src, "venta", k, bar, today, lv)
                             break
             time.sleep(0.5)
         save(data)
@@ -211,22 +218,61 @@ def main():
                 close_trade(t, b[-1]["c"], b[-1]["t"], "cierre de sesión")
             except Exception:  # noqa: BLE001
                 pass
+        for t in [t for t in data["trades"] if t["date"] == today and t.get("vars")]:
+            try:
+                manage_vars(t, bars5(t["sym"])[-1], final=True)
+            except Exception:  # noqa: BLE001
+                pass
     save(data)
     push()
 
 
-def open_trade(data, used, sym, src, side, k, bar, today):
+def open_trade(data, used, sym, src, side, k, bar, today, lv=None):
     entry = bar["c"]
-    risk = entry * STOP_PCT
-    stop = k - risk if side == "compra" else k + risk
-    dist = abs(entry - stop)
-    target = entry + R_TARGET * dist if side == "compra" else entry - R_TARGET * dist
+    long = side == "compra"
+    sgn = 1 if long else -1
+
+    def bracket(stop_pct, target=None):
+        stop = k - sgn * entry * stop_pct
+        dist = abs(entry - stop)
+        tgt = target if target is not None else entry + sgn * R_TARGET * dist
+        return {"stop": round(stop, 2), "target": round(tgt, 2), "r": None}
+
+    nxt = None
+    if lv:
+        lvls = sorted(set(lv["sup"]) | set(lv["res"]))
+        cand = [x for x in lvls if (x > entry if long else x < entry)]
+        if cand:
+            nxt = min(cand) if long else max(cand)
+    base = bracket(STOP_PCT)
     t = {"date": today, "sym": sym, "src": src, "side": side, "level": k, "t_in": bar["t"], "entry": round(entry, 2),
-         "stop": round(stop, 2), "target": round(target, 2), "r": None}
+         "stop": base["stop"], "target": base["target"], "r": None,
+         "muro": bool(lv and k in (lv.get("walls") or [])),
+         "vars": {"stop06": bracket(0.006), "nivel": bracket(STOP_PCT, nxt) if nxt else None}}
     data["trades"].append(t)
     used.add((sym, src, k, today))
-    ntfy(f"Robot: {side} {sym}", f"Nivel {k}. Entrada {t['entry']}, stop {t['stop']}, objetivo {t['target']} (velas de 5 min, simulado)")
+    ntfy(f"Robot: {side} {sym}", f"Nivel {k}{' (muro)' if t['muro'] else ''}. Entrada {t['entry']}, stop {t['stop']}, objetivo {t['target']} (velas de 5 min, simulado)")
     print("ENTRA", t)
+
+
+def manage_vars(t, bar, final=False):
+    long = t["side"] == "compra"
+    for name, v in (t.get("vars") or {}).items():
+        if not v or v.get("r") is not None:
+            continue
+        dist = abs(t["entry"] - v["stop"])
+        if final:
+            px, why = bar["c"], "cierre de sesión"
+        else:
+            hs = bar["l"] <= v["stop"] if long else bar["h"] >= v["stop"]
+            ht = bar["h"] >= v["target"] if long else bar["l"] <= v["target"]
+            if not (hs or ht):
+                continue
+            px, why = (v["stop"], "stop") if hs else (v["target"], "objetivo")
+        move = (px - t["entry"]) if long else (t["entry"] - px)
+        v["exit"], v["why"] = round(px, 2), why
+        v["r"] = round(move / dist, 2) if dist else 0
+        v["eur"] = round(v["r"] * RISK_EUR - FEES_EUR, 2)
 
 
 def close_trade(t, px, when, why):
