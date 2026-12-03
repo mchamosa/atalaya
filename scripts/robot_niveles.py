@@ -146,6 +146,40 @@ def push():
         subprocess.run(c, shell=True, cwd=BASE)
 
 
+def backfill(data):
+    """Rellena variantes y marca de muro en operaciones de días anteriores que no las tienen."""
+    todo = [t for t in data["trades"] if "vars" not in t and t.get("r") is not None]
+    if not todo:
+        return
+    try:
+        opc = json.load(open(OPC))
+    except Exception:  # noqa: BLE001
+        opc = {"log": []}
+    walls = {(x["date"], x["sym"]): [x.get("put_wall"), x.get("call_wall")] for x in opc.get("log", [])}
+    cache = {}
+    for t in todo:
+        w = walls.get((t["date"], t["sym"]))
+        t["muro"] = bool(w and t["level"] in w)
+        if t["sym"] not in cache:
+            try:
+                h = yf.Ticker(t["sym"]).history(period="5d", interval="5m", auto_adjust=False).dropna()
+                cache[t["sym"]] = [(i.tz_convert(NY), r) for i, r in h.iterrows()]
+            except Exception:  # noqa: BLE001
+                cache[t["sym"]] = []
+        bars = [{"t": i.strftime("%H:%M"), "o": float(r["Open"]), "h": float(r["High"]), "l": float(r["Low"]), "c": float(r["Close"])}
+                for i, r in cache[t["sym"]] if i.date().isoformat() == t["date"] and i.strftime("%H:%M") > t["t_in"]]
+        if not bars:
+            continue
+        long = t["side"] == "compra"
+        sgn = 1 if long else -1
+        dist06 = abs(t["entry"] - (t["level"] - sgn * t["entry"] * 0.006))
+        st06 = t["level"] - sgn * t["entry"] * 0.006
+        t["vars"] = {"stop06": {"stop": round(st06, 2), "target": round(t["entry"] + sgn * R_TARGET * dist06, 2), "r": None}, "nivel": None}
+        for b in bars:
+            manage_vars(t, b)
+        manage_vars(t, bars[-1], final=True)
+
+
 def main():
     now = datetime.now(NY)
     today = now.date().isoformat()
@@ -155,6 +189,7 @@ def main():
     except Exception:  # noqa: BLE001
         data = {"go_live": today, "trades": []}
     data.setdefault("trades", [])
+    backfill(data)
     levels = load_levels(today)
     data["levels"] = {"date": today, **levels}
     used = {(t["sym"], t["src"], t["level"], t["date"]) for t in data["trades"]}
