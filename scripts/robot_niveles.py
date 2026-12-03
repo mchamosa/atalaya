@@ -129,7 +129,8 @@ def stats(trades):
     return {"libre": agg(base),
             "base": agg(base), "stop06": agg(var("stop06")), "nivel": agg(var("nivel")),
             "muros": agg([t for t in base if t.get("muro")]),
-            "muros_stop06": agg(var("stop06", lambda t: t.get("muro")))}
+            "muros_stop06": agg(var("stop06", lambda t: t.get("muro"))),
+            "puts_stop06": agg(var("stop06", lambda t: t.get("muro_puts")))}
 
 
 def push():
@@ -160,6 +161,7 @@ def backfill(data):
     for t in todo:
         w = walls.get((t["date"], t["sym"]))
         t["muro"] = bool(w and t["level"] in w)
+        t["muro_puts"] = bool(w and w[0] == t["level"] and t["side"] == "compra")
         if t["sym"] not in cache:
             try:
                 h = yf.Ticker(t["sym"]).history(period="5d", interval="5m", auto_adjust=False).dropna()
@@ -283,6 +285,7 @@ def open_trade(data, used, sym, src, side, k, bar, today, lv=None):
     t = {"date": today, "sym": sym, "src": src, "side": side, "level": k, "t_in": bar["t"], "entry": round(entry, 2),
          "stop": base["stop"], "target": base["target"], "r": None,
          "muro": bool(lv and k in (lv.get("walls") or [])),
+         "muro_puts": bool(lv and (lv.get("walls") or [None])[0] == k and side == "compra"),
          "vars": {"stop06": bracket(0.006), "nivel": bracket(STOP_PCT, nxt) if nxt else None}}
     data["trades"].append(t)
     used.add((sym, src, k, today))

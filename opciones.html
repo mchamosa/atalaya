@@ -240,7 +240,7 @@ let RB=null, RBS='Todas';
 function renderRobot(){
   if(!RB){document.getElementById('t-rb').innerHTML='<tr><td colspan="13" class="empty">El robot aún no ha apuntado operaciones.</td></tr>';return;}
   const N={libre:'Gratis (opciones)'}, S=RB.stats||{};
-  const V={base:'Base: stop 0,35 %, objetivo 2R',stop06:'Stop amplio 0,6 %, objetivo 2R',nivel:'Objetivo en el siguiente nivel',muros:'Solo muros (base)',muros_stop06:'Solo muros, stop 0,6 %'};
+  const V={base:'Base: stop 0,35 %, objetivo 2R',stop06:'Stop amplio 0,6 %, objetivo 2R',nivel:'Objetivo en el siguiente nivel',muros:'Solo muros (base)',muros_stop06:'Solo muros, stop 0,6 %',puts_stop06:'Solo compras en muro de puts, stop 0,6 %'};
   if(!S.base) S.base=S.libre;
   document.getElementById('t-rbs').innerHTML=Object.keys(V).map(k=>{const x=S[k]||{};return `<tr><td>${V[k]}</td><td class="num">${x.n||0}</td><td class="num">${x.pct!=null?f0(x.pct)+' %':''}</td><td class="num ${x.r>0?'up':x.r<0?'dn':''}">${x.n?f2(x.r):''}</td><td class="num ${x.eur>0?'up':x.eur<0?'dn':''}">${x.n?f2(x.eur):''}</td></tr>`}).join('');
   if(false) document.getElementById('t-rbs').innerHTML=Object.keys(N).map(k=>{const x=S[k]||{};return `<tr><td>${N[k]}</td><td class="num">${x.n||0}</td><td class="num">${x.pct!=null?f0(x.pct)+' %':''}</td><td class="num ${x.r>0?'up':x.r<0?'dn':''}">${x.n?f2(x.r):''}</td><td class="num ${x.eur>0?'up':x.eur<0?'dn':''}">${x.n?f2(x.eur):''}</td></tr>`}).join('');
