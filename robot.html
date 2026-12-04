@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atalaya · Robot</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0b0f17;--panel:#121826;--panel2:#182032;--line:#253049;--txt:#e6ebf5;--mut:#8a96ad;
+  --acc:#f0b429;--up:#22c55e;--dn:#ef4444;--blue:#3b82f6;--vio:#a78bfa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#111827,#0b0f17)}
+header h1{margin:0;font-size:22px;letter-spacing:.5px}
+header h1 span{color:var(--acc)}
+header .by{color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.tabs a{font-weight:600;font-size:14px;text-decoration:none;color:var(--mut);padding:5px 14px;border-radius:999px;border:1px solid var(--line)}
+.tabs a[aria-current="page"]{background:var(--acc);color:#1a1405;border-color:var(--acc)}
+.tabs a:hover:not([aria-current]){color:var(--txt);border-color:var(--mut)}
+@media (max-width:600px){.tabs{margin-left:0}}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-size:15px;color:var(--acc);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel .sub{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+.panel h2 .count{background:var(--panel2);border:1px solid var(--line);color:var(--txt);font-size:12px;border-radius:999px;padding:1px 9px;font-weight:600}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.jump a{font-size:13px;text-decoration:none;color:var(--txt);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+.jump a b{color:var(--acc);margin-left:4px}
+.note{color:var(--mut);font-size:12.5px;background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.note strong{color:var(--txt)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;user-select:none}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#1a1405;font-weight:600}
+.chip b{font-weight:700;margin-left:3px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input[type=search]{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:7px 9px;font-size:14px;min-width:200px}
+label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--txt)}
+.wrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--mut);font-weight:600;font-size:12px;position:sticky;top:0;cursor:pointer}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+th[data-dir="asc"]::after{content:" ▲";font-size:9px}
+th[data-dir="desc"]::after{content:" ▼";font-size:9px}
+tbody tr:hover{background:#151d2e}
+td.wrapcell{white-space:normal;min-width:220px}
+.tk{font-weight:700;color:var(--txt);text-decoration:none;cursor:pointer;border-bottom:1px dotted var(--mut)}
+.tk:hover{color:var(--acc)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);margin:1px 3px 1px 0;color:var(--txt);background:var(--panel2)}
+.tag.breakout_20d,.tag.orb,.tag.high_52w,.tag.ath{border-color:#1f6f43;color:#86efac}
+.tag.bull_flag{border-color:#1e4f8f;color:#93c5fd}
+.tag.reclaim_ma20{border-color:#5b4a9e;color:#c4b5fd}
+.tag.oversold,.tag.oversold_bounce{border-color:#8f3a3a;color:#fca5a5}
+.tag.cong{border-color:#8a6a10;color:var(--acc)}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+.empty{color:var(--mut);padding:16px;text-align:center}
+.news{list-style:none;margin:0;padding:0 4px 0 0;max-height:620px;overflow-y:auto}
+.news li{padding:9px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.news li:last-child{border-bottom:0}
+.news .meta{color:var(--mut);font-size:12px;grid-column:2}
+.news a.t{color:var(--txt);text-decoration:none;font-weight:500}
+.news a.t:hover{color:var(--acc)}
+.news .imp{color:var(--acc);font-weight:700}
+.moves{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.moves span{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--mut);font-size:13px}
+details ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:12.5px;columns:2;column-gap:24px}
+@media (max-width:700px){details ul{columns:1}}
+details a{color:var(--blue)}
+.status{color:var(--mut);font-size:13px}
+.status.err{color:var(--dn)}
+.btn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.rules{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-size:13px}
+.rules label{display:flex;gap:6px;align-items:center;color:var(--txt)}
+.rules input[type=number]{width:64px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:5px 6px;font-size:13px}
+.sem{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.sem.g{background:var(--up)}.sem.a{background:var(--acc)}.sem.r{background:var(--dn)}.sem.x{background:var(--line)}
+.lv{font-size:12px;color:var(--mut)}
+.lv b{color:var(--txt);font-weight:600}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:50}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--line);overflow-y:auto;z-index:51;transform:translateX(100%);transition:transform .2s;padding:0 0 30px}
+.drawer.open{transform:none}.drawer-bg.open{display:block}
+.drawer .dh{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px;z-index:2}
+.drawer .dh h3{margin:0;font-size:20px}
+.drawer .dh .x{margin-left:auto;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px}
+.drawer .blk{margin:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.drawer .blk h4{margin:0 0 8px;font-size:13px;color:var(--acc);font-weight:600}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px}
+.kv span:nth-child(odd){color:var(--mut)}.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 10px;margin-bottom:10px}
+.calc label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mut)}
+.calc input{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 7px;font-size:13px;width:100%}
+.chk{list-style:none;margin:8px 0 0;padding:0;font-size:13px}
+.chk li{padding:3px 0}
+.pass{color:var(--up);font-weight:700}.block{color:var(--dn);font-weight:700}
+.big{font-size:18px;font-weight:700;margin:6px 0}
+.bar3{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0 4px}
+.bar3 i{display:block}
+.dnews{list-style:none;margin:0;padding:0;font-size:13px}
+.dnews li{padding:6px 0;border-bottom:1px solid var(--line)}.dnews li:last-child{border:0}
+.dnews a{color:var(--txt);text-decoration:none}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 16px 28px}
+footer a{color:var(--mut)}
+</style>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h3{margin:0 0 6px;font-size:14px;color:var(--txt)}
+.card .st{font-size:18px;font-weight:700;margin:4px 0}
+.card p{margin:4px 0;color:var(--mut);font-size:12.5px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.on{background:#123d24;color:#86efac}.pill.off{background:#3a1717;color:#fca5a5}.pill.wait{background:#3a2f0e;color:var(--acc)}
+</style>
+<style>
+.lvl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;margin-top:6px}
+.lvl span:nth-child(odd){color:var(--mut)}.lvl span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lvl .fut{color:var(--mut);font-weight:400;font-size:11.5px}
+svg text{fill:var(--mut);font-size:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ATALAYA <span>· Robot</span></h1>
+  <div class="by">Por Marcos Chamosa</div>
+  <nav class="tabs" aria-label="Secciones"><a href="index.html">Mercados</a><a href="crypto.html">Cripto</a><a href="backtester.html">Backtester</a><a href="apertura.html">Apertura</a><a href="soldados.html">Soldados</a><a href="patrones.html">Patrones</a><a href="valoracion.html">Valoración</a><a href="escaner.html">Escáner</a><a href="escaner.html?m=cripto">Escáner cripto</a><a href="estrategias.html">Estrategias</a><a href="opciones.html">Opciones</a><a href="robot.html" aria-current="page">Robot</a></nav>
+</header>
+<main>
+  <div class="note"><strong>Robot de niveles de opciones.</strong> Se pone en marcha solo cada día laborable antes de la apertura de Nueva York y vigila 18 valores con velas de 5 minutos hasta el cierre. Te avisa por ntfy de cada entrada y salida. Todo simulado. Actualizado cada 15 minutos durante la sesión. <span id="upd"></span></div>
+  <section class="panel">
+    <h2>Robot de niveles <span class="count" id="rb-n"></span></h2>
+    <p class="sub">Vigila velas de 5 minutos toda la sesión. Compra cuando una vela toca un suelo y cierra por encima; vende cuando toca un techo y cierra por debajo. Cada operación se mide con varias salidas a la vez (tabla de variantes); la tabla de abajo muestra la base: stop al 0,35 % del precio y objetivo 2 veces lo arriesgado, o cierre al final del día. 10 € de riesgo por operación, comisiones descontadas. Usa solo los niveles de opciones calculados gratis; la prueba de OFFLIT va aparte, en la tabla «¿Funcionan?». Simulado: no toca ninguna cuenta.</p>
+    <div class="wrap" style="margin-bottom:10px"><table><thead><tr><th>Variante</th><th class="num">Cerradas</th><th class="num">Aciertos</th><th class="num">R total</th><th class="num">€</th></tr></thead><tbody id="t-rbs"></tbody></table></div>
+        <div class="wrap"><table><thead><tr><th>Día</th><th>Hora (Nueva York)</th><th>Símbolo</th><th>Muro</th><th>Lado</th><th class="num">Nivel</th><th class="num">Entrada</th><th class="num">Stop</th><th class="num">Objetivo</th><th class="num">Salida</th><th>Motivo</th><th class="num">R</th><th class="num">€</th></tr></thead><tbody id="t-rb"></tbody></table></div>
+  </section>
+
+</main>
+<script>
+const f2=v=>v==null?'':Number(v).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0=v=>v==null?'':Number(v).toLocaleString('es-ES',{maximumFractionDigits:0});
+let RB=null, RBS='Todas';
+function renderRobot(){
+  if(!RB){document.getElementById('t-rb').innerHTML='<tr><td colspan="13" class="empty">El robot aún no ha apuntado operaciones.</td></tr>';return;}
+  const N={libre:'Gratis (opciones)'}, S=RB.stats||{};
+  const V={base:'Base (stop 0,35 %)',stop06:'Stop 0,6 %',nivel:'Objetivo: siguiente nivel',muros:'Solo muros',muros_stop06:'Muros, stop 0,6 %',puts_stop06:'Muro de puts, stop 0,6 %'};
+  if(!S.base) S.base=S.libre;
+  document.getElementById('t-rbs').innerHTML=Object.keys(V).map(k=>{const x=S[k]||{};return `<tr><td>${V[k]}</td><td class="num">${x.n||0}</td><td class="num">${x.pct!=null?f0(x.pct)+' %':''}</td><td class="num ${x.r>0?'up':x.r<0?'dn':''}">${x.n?f2(x.r):''}</td><td class="num ${x.eur>0?'up':x.eur<0?'dn':''}">${x.n?f2(x.eur):''}</td></tr>`}).join('');
+  if(false) document.getElementById('t-rbs').innerHTML=Object.keys(N).map(k=>{const x=S[k]||{};return `<tr><td>${N[k]}</td><td class="num">${x.n||0}</td><td class="num">${x.pct!=null?f0(x.pct)+' %':''}</td><td class="num ${x.r>0?'up':x.r<0?'dn':''}">${x.n?f2(x.r):''}</td><td class="num ${x.eur>0?'up':x.eur<0?'dn':''}">${x.n?f2(x.eur):''}</td></tr>`}).join('');
+  const T=(RB.trades||[]).filter(t=>RBS==='Todas'||N[t.src]===RBS).slice().reverse();
+  document.getElementById('rb-n').textContent=((RB.trades||[]).length===1?'1 operación':(RB.trades||[]).length+' operaciones');
+  document.getElementById('t-rb').innerHTML=T.length?T.map(t=>`<tr><td>${new Date(t.date).toLocaleDateString('es-ES')}</td><td>${t.t_in||''}</td><td>${t.sym}</td><td>${t.muro?'sí':''}</td><td>${t.side}</td><td class="num">${f2(t.level)}</td><td class="num">${f2(t.entry)}</td><td class="num">${f2(t.stop)}</td><td class="num">${f2(t.target)}</td><td class="num">${t.exit!=null?f2(t.exit):'<span class="mut">abierta</span>'}</td><td>${t.why||''}</td><td class="num ${t.r>0?'up':t.r<0?'dn':''}">${t.r!=null?f2(t.r):''}</td><td class="num ${t.eur>0?'up':t.eur<0?'dn':''}">${t.eur!=null?f2(t.eur):''}</td></tr>`).join(''):'<tr><td colspan="13" class="empty">Aún no hay operaciones: el robot empieza a apuntarlas en la próxima sesión.</td></tr>';
+}
+(async()=>{try{const r=await fetch('data/robot.json?t='+Date.now(),{cache:'no-store'}); if(r.ok) RB=await r.json();}catch(e){} renderRobot();})();
+</script>
+</body>
+</html>
