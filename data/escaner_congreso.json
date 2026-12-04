@@ -924,32 +924,6 @@
    "late": false
   }
  ],
- "20035700": [
-  {
-   "owner_name": "self",
-   "type_name": "purchase",
-   "date": "2026-10-08",
-   "amount": "$5,000,001 - $25,000,000",
-   "ticker": null,
-   "asset": "US Treasury Note 3.375% due 09/15/28 CUSIP 91282CNY3",
-   "asset_type": "GS",
-   "description": "Purchase of US Treasury Bond with $10 million face value",
-   "days_to_disclose": 14,
-   "late": false
-  },
-  {
-   "owner_name": "self",
-   "type_name": "sale",
-   "date": "2026-10-14",
-   "amount": "$5,000,001 - $25,000,000",
-   "ticker": null,
-   "asset": "US Treasury Note 3.375% due 09/15/28 CUSIP 91282CNY3",
-   "asset_type": "GS",
-   "description": "Sale of US Treasury Note before Maturity. Face Value $10 million",
-   "days_to_disclose": 8,
-   "late": false
-  }
- ],
  "20035780": [
   {
    "owner_name": "spouse",
@@ -5826,6 +5800,20 @@
    "asset_type": "CS",
    "description": "Floating Coupon",
    "days_to_disclose": 25,
+   "late": false
+  }
+ ],
+ "20035601": [
+  {
+   "owner_name": "self",
+   "type_name": "sale",
+   "date": "2026-11-23",
+   "amount": "$15,001 - $50,000",
+   "ticker": "KO",
+   "asset": "Coca-Cola Company",
+   "asset_type": "ST",
+   "description": null,
+   "days_to_disclose": 9,
    "late": false
   }
  ]
