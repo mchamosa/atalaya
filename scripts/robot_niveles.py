@@ -149,6 +149,27 @@ def push():
 
 def backfill(data):
     """Rellena variantes y marca de muro en operaciones de días anteriores que no las tienen."""
+    today = datetime.now(NY).date().isoformat()
+    for t in [t for t in data["trades"] if t.get("r") is None and t["date"] < today]:
+        try:
+            h = yf.Ticker(t["sym"]).history(period="5d", interval="5m", auto_adjust=False).dropna()
+            rows = [(i.tz_convert(NY), r) for i, r in h.iterrows() if i.tz_convert(NY).date().isoformat() == t["date"]]
+            later = [{"t": i.strftime("%H:%M"), "o": float(r["Open"]), "h": float(r["High"]), "l": float(r["Low"]), "c": float(r["Close"])}
+                     for i, r in rows if i.strftime("%H:%M") > t["t_in"]]
+            closed = False
+            for b in later:
+                manage_vars(t, b)
+                long = t["side"] == "compra"
+                if (b["l"] <= t["stop"]) if long else (b["h"] >= t["stop"]):
+                    close_trade(t, t["stop"], b["t"], "stop"); closed = True; break
+                if (b["h"] >= t["target"]) if long else (b["l"] <= t["target"]):
+                    close_trade(t, t["target"], b["t"], "objetivo"); closed = True; break
+            if later:
+                if not closed:
+                    close_trade(t, later[-1]["c"], later[-1]["t"], "cierre de sesión")
+                manage_vars(t, later[-1], final=True)
+        except Exception as ex:  # noqa: BLE001
+            print("cerrar atrasada", t["sym"], ex)
     todo = [t for t in data["trades"] if "vars" not in t and t.get("r") is not None]
     if not todo:
         return
@@ -186,6 +207,7 @@ def main():
     now = datetime.now(NY)
     today = now.date().isoformat()
     hasta = os.environ.get("ROBOT_HASTA", "16:05")
+    limite = time.time() + 225 * 60          # cada trabajo de GitHub dura como mucho 4 h
     try:
         data = json.load(open(OUT))
     except Exception:  # noqa: BLE001
@@ -199,7 +221,7 @@ def main():
     seen = {}
     while True:
         now = datetime.now(NY)
-        if now.strftime("%H:%M") >= hasta or now.weekday() >= 5:
+        if now.strftime("%H:%M") >= hasta or now.weekday() >= 5 or time.time() > limite:
             break
         if now.strftime("%H:%M") < "09:35":
             time.sleep(30)

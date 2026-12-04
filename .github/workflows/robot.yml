@@ -1,8 +1,6 @@
 name: Robot de niveles
 
 on:
-  schedule:
-    - cron: "20 14 * * 1-5"     # respaldo: 9:20 en Nueva York (invierno)
   workflow_dispatch:
 
 permissions:
