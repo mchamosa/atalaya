@@ -2,11 +2,11 @@
  "mode": "cripto",
  "source": "Binance (data-api.binance.vision), velas diarias UTC",
  "daily": {
-  "run_at": "2026-12-08T10:51:08Z",
-  "as_of": "2026-12-07 cierre UTC",
-  "close_date": "2026-12-07",
-  "universe": 99,
-  "scanned": 99,
+  "run_at": "2026-12-09T11:06:18Z",
+  "as_of": "2026-12-08 cierre UTC",
+  "close_date": "2026-12-08",
+  "universe": 93,
+  "scanned": 93,
   "failed": 0,
   "filters": {
    "min_quote_volume": 2000000.0
@@ -16,31 +16,30 @@
     "symbol": "BTC",
     "pair": "BTCUSDT",
     "setups": [
-     "oversold",
-     "oversold_bounce"
+     "oversold"
     ],
-    "price": 47400.0,
-    "close": 47428.06,
-    "close_date": "2026-12-07",
-    "rsi": 25.5,
-    "volume": 2260444858.976113,
-    "qv24": 1653842528.0031838,
-    "chg24": -0.591,
-    "vol_ratio": 1.04,
+    "price": 48582.76,
+    "close": 47328.08,
+    "close_date": "2026-12-08",
+    "rsi": 25.4,
+    "volume": 1225439298.4959128,
+    "qv24": 1239997039.7113373,
+    "chg24": 1.887,
+    "vol_ratio": 0.56,
     "grade": {
      "hist": {
-      "n": 60,
-      "win_pct": 46.7,
-      "avg": -2.393,
-      "avg_win": 3.933,
-      "avg_loss": 7.928,
-      "payoff": 0.5
+      "n": 52,
+      "win_pct": 44.2,
+      "avg": -2.969,
+      "avg_win": 4.053,
+      "avg_loss": 8.537,
+      "payoff": 0.47
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 47428.06,
+     "entry": 47328.08,
      "stop": 42863.31645,
-     "target": 56557.547099999996,
+     "target": 56257.60710000001,
      "rr": 2.0
     }
    },
@@ -48,31 +47,30 @@
     "symbol": "ETH",
     "pair": "ETHUSDT",
     "setups": [
-     "oversold",
-     "oversold_bounce"
+     "oversold"
     ],
-    "price": 1443.43,
-    "close": 1442.96,
-    "close_date": "2026-12-07",
-    "rsi": 28.8,
-    "volume": 840371008.599725,
-    "qv24": 663683058.584108,
-    "chg24": -2.917,
-    "vol_ratio": 1.0,
+    "price": 1448.02,
+    "close": 1429.18,
+    "close_date": "2026-12-08",
+    "rsi": 28.2,
+    "volume": 524416545.866048,
+    "qv24": 554727884.407241,
+    "chg24": -0.386,
+    "vol_ratio": 0.62,
     "grade": {
      "hist": {
-      "n": 67,
-      "win_pct": 43.3,
-      "avg": -1.534,
-      "avg_win": 5.464,
-      "avg_loss": 6.875,
-      "payoff": 0.79
+      "n": 58,
+      "win_pct": 39.7,
+      "avg": -1.822,
+      "avg_win": 6.039,
+      "avg_loss": 6.988,
+      "payoff": 0.86
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 1442.96,
+     "entry": 1429.18,
      "stop": 1323.1311,
-     "target": 1682.6178,
+     "target": 1641.2778,
      "rr": 2.0
     }
    },
@@ -80,30 +78,61 @@
     "symbol": "SOL",
     "pair": "SOLUSDT",
     "setups": [
-     "oversold"
+     "oversold_bounce"
     ],
-    "price": 59.78,
-    "close": 59.15,
-    "close_date": "2026-12-07",
-    "rsi": 29.2,
-    "volume": 291946924.83966,
-    "qv24": 230420029.8692,
-    "chg24": -3.798,
-    "vol_ratio": 1.13,
+    "price": 60.55,
+    "close": 59.7,
+    "close_date": "2026-12-08",
+    "rsi": 30.5,
+    "volume": 185364284.52479,
+    "qv24": 194273554.4222,
+    "chg24": 0.732,
+    "vol_ratio": 0.71,
     "grade": {
      "hist": {
-      "n": 49,
-      "win_pct": 40.8,
-      "avg": -2.127,
-      "avg_win": 5.974,
-      "avg_loss": 7.714,
-      "payoff": 0.77
+      "n": 23,
+      "win_pct": 39.1,
+      "avg": -2.334,
+      "avg_win": 5.65,
+      "avg_loss": 7.466,
+      "payoff": 0.76
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 59.15,
+     "entry": 59.7,
      "stop": 56.34685,
-     "target": 64.75629999999998,
+     "target": 66.4063,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "ENA",
+    "pair": "ENAUSDT",
+    "setups": [
+     "reclaim_ma20"
+    ],
+    "price": 0.1029,
+    "close": 0.1098,
+    "close_date": "2026-12-08",
+    "rsi": 48.9,
+    "volume": 81115276.518946,
+    "qv24": 106727583.759937,
+    "chg24": 13.827,
+    "vol_ratio": 3.39,
+    "grade": {
+     "hist": {
+      "n": 51,
+      "win_pct": 41.2,
+      "avg": -0.399,
+      "avg_win": 16.318,
+      "avg_loss": 12.102,
+      "payoff": 1.35
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.1098,
+     "stop": 0.084774,
+     "target": 0.159852,
      "rr": 2.0
     }
    },
@@ -114,28 +143,59 @@
      "oversold",
      "oversold_bounce"
     ],
-    "price": 0.7928,
-    "close": 0.7875,
-    "close_date": "2026-12-07",
-    "rsi": 28.6,
-    "volume": 148742106.18633,
-    "qv24": 105012200.70104,
-    "chg24": -1.454,
-    "vol_ratio": 1.11,
+    "price": 0.8003,
+    "close": 0.7892,
+    "close_date": "2026-12-08",
+    "rsi": 29.0,
+    "volume": 72565016.425,
+    "qv24": 76500715.55495,
+    "chg24": 0.276,
+    "vol_ratio": 0.53,
     "grade": {
      "hist": {
       "n": 39,
-      "win_pct": 33.3,
-      "avg": -2.656,
-      "avg_win": 4.704,
-      "avg_loss": 6.336,
+      "win_pct": 30.8,
+      "avg": -2.968,
+      "avg_win": 4.683,
+      "avg_loss": 6.369,
       "payoff": 0.74
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 0.7875,
+     "entry": 0.7892,
      "stop": 0.7319220000000001,
-     "target": 0.8986559999999998,
+     "target": 0.9037559999999999,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "NEAR",
+    "pair": "NEARUSDT",
+    "setups": [
+     "bull_flag"
+    ],
+    "price": 2.815,
+    "close": 2.937,
+    "close_date": "2026-12-08",
+    "rsi": 42.4,
+    "volume": 66312678.8389,
+    "qv24": 63466140.2211,
+    "chg24": -5.695,
+    "vol_ratio": 0.7,
+    "grade": {
+     "hist": {
+      "n": 15,
+      "win_pct": 53.3,
+      "avg": 1.201,
+      "avg_win": 8.372,
+      "avg_loss": 6.994,
+      "payoff": 1.2
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 2.937,
+     "stop": 2.8059,
+     "target": 3.1992,
      "rr": 2.0
     }
    },
@@ -145,90 +205,60 @@
     "setups": [
      "oversold"
     ],
-    "price": 447.31,
-    "close": 450.27,
-    "close_date": "2026-12-07",
-    "rsi": 26.2,
-    "volume": 97289868.81249,
-    "qv24": 86881248.76686,
-    "chg24": -2.451,
-    "vol_ratio": 0.99,
+    "price": 449.69,
+    "close": 446.55,
+    "close_date": "2026-12-08",
+    "rsi": 25.7,
+    "volume": 64668773.33661,
+    "qv24": 54873428.58222,
+    "chg24": -0.069,
+    "vol_ratio": 0.65,
     "grade": {
      "hist": {
-      "n": 44,
-      "win_pct": 45.5,
-      "avg": -1.563,
+      "n": 45,
+      "win_pct": 44.4,
+      "avg": -1.84,
       "avg_win": 5.178,
-      "avg_loss": 7.181,
-      "payoff": 0.72
+      "avg_loss": 7.453,
+      "payoff": 0.69
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 450.27,
+     "entry": 446.55,
      "stop": 423.00435,
-     "target": 504.80129999999997,
+     "target": 493.64130000000006,
      "rr": 2.0
     }
    },
    {
-    "symbol": "U",
-    "pair": "UUSDT",
+    "symbol": "EDEN",
+    "pair": "EDENUSDT",
     "setups": [
+     "breakout_20d",
      "reclaim_ma20"
     ],
-    "price": 1.0005,
-    "close": 1.0005,
-    "close_date": "2026-12-07",
-    "rsi": 52.1,
-    "volume": 27123969.4726,
-    "qv24": 26707433.3943,
-    "chg24": 0.01,
-    "vol_ratio": 0.7,
+    "price": 0.1237,
+    "close": 0.08555,
+    "close_date": "2026-12-08",
+    "rsi": 81.4,
+    "volume": 34889249.630404,
+    "qv24": 48460733.080387,
+    "chg24": 84.599,
+    "vol_ratio": 121.99,
     "grade": {
      "hist": {
-      "n": 22,
-      "win_pct": 36.4,
-      "avg": -0.005,
-      "avg_win": 0.051,
-      "avg_loss": 0.037,
-      "payoff": 1.38
+      "n": 49,
+      "win_pct": 38.8,
+      "avg": 2.673,
+      "avg_win": 24.057,
+      "avg_loss": 10.871,
+      "payoff": 2.21
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 1.0005,
-     "stop": 0.9656325749999999,
-     "target": 1.07023485,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "LTC",
-    "pair": "LTCUSDT",
-    "setups": [
-     "oversold_bounce"
-    ],
-    "price": 35.97,
-    "close": 35.06,
-    "close_date": "2026-12-07",
-    "rsi": 31.1,
-    "volume": 23013546.87633,
-    "qv24": 22612306.51712,
-    "chg24": 2.948,
-    "vol_ratio": 1.27,
-    "grade": {
-     "hist": {
-      "n": 24,
-      "win_pct": 66.7,
-      "avg": 0.618,
-      "avg_win": 4.276,
-      "avg_loss": 6.697,
-      "payoff": 0.64
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 35.06,
-     "stop": 32.1186,
-     "target": 40.942800000000005,
+     "entry": 0.08555,
+     "stop": 0.0323773,
+     "target": 0.1918954,
      "rr": 2.0
     }
    },
@@ -236,31 +266,30 @@
     "symbol": "TRX",
     "pair": "TRXUSDT",
     "setups": [
-     "oversold",
      "oversold_bounce"
     ],
-    "price": 0.2684,
-    "close": 0.2661,
-    "close_date": "2026-12-07",
-    "rsi": 28.3,
-    "volume": 25926129.6246,
-    "qv24": 19799613.65912,
-    "chg24": 0.751,
-    "vol_ratio": 0.91,
+    "price": 0.2708,
+    "close": 0.2694,
+    "close_date": "2026-12-08",
+    "rsi": 31.8,
+    "volume": 17576082.71361,
+    "qv24": 20467728.33478,
+    "chg24": 0.894,
+    "vol_ratio": 0.61,
     "grade": {
      "hist": {
-      "n": 17,
-      "win_pct": 70.6,
-      "avg": -0.555,
-      "avg_win": 1.909,
-      "avg_loss": 6.466,
-      "payoff": 0.3
+      "n": 7,
+      "win_pct": 71.4,
+      "avg": -0.584,
+      "avg_win": 1.363,
+      "avg_loss": 5.452,
+      "payoff": 0.25
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 0.2661,
+     "entry": 0.2694,
      "stop": 0.2538245,
-     "target": 0.290651,
+     "target": 0.3005509999999999,
      "rr": 2.0
     }
    },
@@ -268,93 +297,124 @@
     "symbol": "FF",
     "pair": "FFUSDT",
     "setups": [
-     "oversold"
+     "oversold",
+     "oversold_bounce"
     ],
-    "price": 0.04872,
-    "close": 0.04866,
-    "close_date": "2026-12-07",
-    "rsi": 15.7,
-    "volume": 12642283.452982,
-    "qv24": 15336786.36351,
-    "chg24": -14.676,
-    "vol_ratio": 8.64,
+    "price": 0.06386,
+    "close": 0.05068,
+    "close_date": "2026-12-08",
+    "rsi": 18.6,
+    "volume": 15340490.861001,
+    "qv24": 18803880.023393,
+    "chg24": 35.641,
+    "vol_ratio": 7.6,
     "grade": {
      "hist": {
-      "n": 1,
+      "n": 2,
       "win_pct": 100.0,
-      "avg": 3.12,
-      "avg_win": 3.12,
+      "avg": 7.725,
+      "avg_win": 7.725,
       "avg_loss": 0.0,
       "payoff": null
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 0.04866,
-     "stop": 0.046964199,
-     "target": 0.05205160200000001,
+     "entry": 0.05068,
+     "stop": 0.0484167,
+     "target": 0.05520660000000001,
      "rr": 2.0
     }
    },
    {
-    "symbol": "XPL",
-    "pair": "XPLUSDT",
-    "setups": [
-     "oversold",
-     "oversold_bounce"
-    ],
-    "price": 0.02606,
-    "close": 0.02622,
-    "close_date": "2026-12-07",
-    "rsi": 23.3,
-    "volume": 13280211.98966,
-    "qv24": 12691671.863412,
-    "chg24": 10.941,
-    "vol_ratio": 2.3,
-    "grade": {
-     "hist": {
-      "n": 34,
-      "win_pct": 47.1,
-      "avg": -1.134,
-      "avg_win": 7.064,
-      "avg_loss": 8.421,
-      "payoff": 0.84
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 0.02622,
-     "stop": 0.023253149999999997,
-     "target": 0.03215370000000001,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "ESP",
-    "pair": "ESPUSDT",
+    "symbol": "INIT",
+    "pair": "INITUSDT",
     "setups": [
      "breakout_20d"
     ],
-    "price": 0.09955,
-    "close": 0.10546,
-    "close_date": "2026-12-07",
-    "rsi": 75.4,
-    "volume": 18109743.31402,
-    "qv24": 12643535.51637,
-    "chg24": -12.414,
-    "vol_ratio": 21.51,
+    "price": 0.14107,
+    "close": 0.14277,
+    "close_date": "2026-12-08",
+    "rsi": 59.2,
+    "volume": 16893570.691296,
+    "qv24": 17476263.671094,
+    "chg24": 5.315,
+    "vol_ratio": 2.96,
     "grade": {
      "hist": {
-      "n": 29,
-      "win_pct": 51.7,
-      "avg": -1.649,
-      "avg_win": 7.674,
-      "avg_loss": 11.639,
-      "payoff": 0.66
+      "n": 47,
+      "win_pct": 46.8,
+      "avg": -1.874,
+      "avg_win": 11.656,
+      "avg_loss": 13.78,
+      "payoff": 0.85
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 0.10546,
-     "stop": 0.07023705,
-     "target": 0.1759059,
+     "entry": 0.14277,
+     "stop": 0.09110220000000001,
+     "target": 0.2461056,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "PORTAL",
+    "pair": "PORTALUSDT",
+    "setups": [
+     "reclaim_ma20"
+    ],
+    "price": 0.01763,
+    "close": 0.01705,
+    "close_date": "2026-12-08",
+    "rsi": 55.2,
+    "volume": 13080696.175743,
+    "qv24": 15971758.383771,
+    "chg24": 43.217,
+    "vol_ratio": 1.69,
+    "grade": {
+     "hist": {
+      "n": 44,
+      "win_pct": 47.7,
+      "avg": 0.036,
+      "avg_win": 13.455,
+      "avg_loss": 12.215,
+      "payoff": 1.1
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.01705,
+     "stop": 0.0082585,
+     "target": 0.034633,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "WIN",
+    "pair": "WINUSDT",
+    "setups": [
+     "reclaim_ma20"
+    ],
+    "price": 5.111e-05,
+    "close": 5.293e-05,
+    "close_date": "2026-12-08",
+    "rsi": 50.8,
+    "volume": 21847934.33071814,
+    "qv24": 12677995.0333423,
+    "chg24": 4.562,
+    "vol_ratio": 59.74,
+    "grade": {
+     "hist": {
+      "n": 54,
+      "win_pct": 40.7,
+      "avg": -1.677,
+      "avg_win": 6.653,
+      "avg_loss": 7.403,
+      "payoff": 0.9
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 5.293e-05,
+     "stop": 3.92627e-05,
+     "target": 8.026460000000002e-05,
      "rr": 2.0
     }
    },
@@ -364,121 +424,28 @@
     "setups": [
      "oversold"
     ],
-    "price": 7.46,
-    "close": 7.421,
-    "close_date": "2026-12-07",
-    "rsi": 28.4,
-    "volume": 13922261.16962,
-    "qv24": 11684642.52578,
-    "chg24": -2.573,
-    "vol_ratio": 0.7,
+    "price": 7.31,
+    "close": 7.271,
+    "close_date": "2026-12-08",
+    "rsi": 27.2,
+    "volume": 11622021.47476,
+    "qv24": 12449081.10044,
+    "chg24": -2.715,
+    "vol_ratio": 0.58,
     "grade": {
      "hist": {
-      "n": 32,
-      "win_pct": 59.4,
-      "avg": 2.622,
-      "avg_win": 8.733,
+      "n": 31,
+      "win_pct": 58.1,
+      "avg": 2.561,
+      "avg_win": 8.968,
       "avg_loss": 6.311,
-      "payoff": 1.38
+      "payoff": 1.42
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 7.421,
-     "stop": 7.162378149999999,
-     "target": 7.938243700000002,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "BB",
-    "pair": "BBUSDT",
-    "setups": [
-     "oversold_bounce"
-    ],
-    "price": 0.00433,
-    "close": 0.00471,
-    "close_date": "2026-12-07",
-    "rsi": 44.2,
-    "volume": 4940544.254841,
-    "qv24": 8702139.323571,
-    "chg24": 14.248,
-    "vol_ratio": 12.03,
-    "grade": {
-     "hist": {
-      "n": 43,
-      "win_pct": 30.2,
-      "avg": -4.753,
-      "avg_win": 5.066,
-      "avg_loss": 9.009,
-      "payoff": 0.56
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 0.00471,
-     "stop": 0.00351235,
-     "target": 0.007105299999999999,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "ZRO",
-    "pair": "ZROUSDT",
-    "setups": [
-     "oversold"
-    ],
-    "price": 0.658,
-    "close": 0.665,
-    "close_date": "2026-12-07",
-    "rsi": 23.1,
-    "volume": 6404297.98243,
-    "qv24": 8005813.67478,
-    "chg24": -6.667,
-    "vol_ratio": 0.83,
-    "grade": {
-     "hist": {
-      "n": 21,
-      "win_pct": 76.2,
-      "avg": 8.466,
-      "avg_win": 13.755,
-      "avg_loss": 8.461,
-      "payoff": 1.63
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 0.665,
-     "stop": 0.64182475,
-     "target": 0.7113505,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "AVAX",
-    "pair": "AVAXUSDT",
-    "setups": [
-     "oversold"
-    ],
-    "price": 5.775,
-    "close": 5.572,
-    "close_date": "2026-12-07",
-    "rsi": 29.2,
-    "volume": 7234622.68679,
-    "qv24": 7849664.14155,
-    "chg24": 0.487,
-    "vol_ratio": 0.6,
-    "grade": {
-     "hist": {
-      "n": 51,
-      "win_pct": 64.7,
-      "avg": 1.717,
-      "avg_win": 6.687,
-      "avg_loss": 7.395,
-      "payoff": 0.9
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 5.572,
-     "stop": 5.330215,
-     "target": 6.05557,
+     "entry": 7.271,
+     "stop": 7.017605649999999,
+     "target": 7.777788700000001,
      "rr": 2.0
     }
    },
@@ -488,14 +455,14 @@
     "setups": [
      "oversold"
     ],
-    "price": 0.0898,
-    "close": 0.0912,
-    "close_date": "2026-12-07",
-    "rsi": 24.8,
-    "volume": 6960856.85587,
-    "qv24": 6507197.60294,
-    "chg24": -5.374,
-    "vol_ratio": 0.85,
+    "price": 0.0817,
+    "close": 0.0889,
+    "close_date": "2026-12-08",
+    "rsi": 23.8,
+    "volume": 6264758.09648,
+    "qv24": 11560535.9345,
+    "chg24": -9.323,
+    "vol_ratio": 0.75,
     "grade": {
      "hist": {
       "n": 62,
@@ -507,9 +474,350 @@
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 0.0912,
-     "stop": 0.08802168,
-     "target": 0.09755664,
+     "entry": 0.0889,
+     "stop": 0.085801835,
+     "target": 0.09509633,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "TAO",
+    "pair": "TAOUSDT",
+    "setups": [
+     "oversold"
+    ],
+    "price": 150.1,
+    "close": 149.7,
+    "close_date": "2026-12-08",
+    "rsi": 29.9,
+    "volume": 10783367.85994,
+    "qv24": 11447088.91606,
+    "chg24": -3.659,
+    "vol_ratio": 0.63,
+    "grade": {
+     "hist": {
+      "n": 22,
+      "win_pct": 63.6,
+      "avg": 7.347,
+      "avg_win": 14.861,
+      "avg_loss": 5.802,
+      "payoff": 2.56
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 149.7,
+     "stop": 142.683,
+     "target": 163.73399999999998,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "NMR",
+    "pair": "NMRUSDT",
+    "setups": [
+     "reclaim_ma20"
+    ],
+    "price": 7.32,
+    "close": 7.39,
+    "close_date": "2026-12-08",
+    "rsi": 49.5,
+    "volume": 9091103.0514,
+    "qv24": 7688178.8898,
+    "chg24": -10.184,
+    "vol_ratio": 25.23,
+    "grade": {
+     "hist": {
+      "n": 58,
+      "win_pct": 34.5,
+      "avg": 0.336,
+      "avg_win": 13.482,
+      "avg_loss": 6.582,
+      "payoff": 2.05
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 7.39,
+     "stop": 5.8307,
+     "target": 10.508599999999998,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "AVAX",
+    "pair": "AVAXUSDT",
+    "setups": [
+     "oversold_bounce"
+    ],
+    "price": 5.717,
+    "close": 5.68,
+    "close_date": "2026-12-08",
+    "rsi": 31.9,
+    "volume": 8323056.37222,
+    "qv24": 7451609.02934,
+    "chg24": -1.854,
+    "vol_ratio": 0.72,
+    "grade": {
+     "hist": {
+      "n": 29,
+      "win_pct": 48.3,
+      "avg": 0.132,
+      "avg_win": 5.983,
+      "avg_loss": 5.328,
+      "payoff": 1.12
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 5.68,
+     "stop": 5.330215,
+     "target": 6.379569999999999,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "SOMI",
+    "pair": "SOMIUSDT",
+    "setups": [
+     "breakout_20d"
+    ],
+    "price": 0.1534,
+    "close": 0.1497,
+    "close_date": "2026-12-08",
+    "rsi": 62.3,
+    "volume": 6608007.73811,
+    "qv24": 6617107.52103,
+    "chg24": -1.223,
+    "vol_ratio": 9.55,
+    "grade": {
+     "hist": {
+      "n": 32,
+      "win_pct": 46.9,
+      "avg": 0.274,
+      "avg_win": 10.554,
+      "avg_loss": 8.797,
+      "payoff": 1.2
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.1497,
+     "stop": 0.11014650000000001,
+     "target": 0.22880699999999998,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "ONDO",
+    "pair": "ONDOUSDT",
+    "setups": [
+     "oversold"
+    ],
+    "price": 0.2306,
+    "close": 0.2251,
+    "close_date": "2026-12-08",
+    "rsi": 23.5,
+    "volume": 3726189.19552,
+    "qv24": 6158538.07285,
+    "chg24": 0.875,
+    "vol_ratio": 0.59,
+    "grade": {
+     "hist": {
+      "n": 19,
+      "win_pct": 73.7,
+      "avg": 1.904,
+      "avg_win": 6.217,
+      "avg_loss": 10.17,
+      "payoff": 0.61
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.2251,
+     "stop": 0.21725526499999998,
+     "target": 0.24078947000000003,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "WLD",
+    "pair": "WLDUSDT",
+    "setups": [
+     "oversold_bounce"
+    ],
+    "price": 0.2038,
+    "close": 0.2054,
+    "close_date": "2026-12-08",
+    "rsi": 31.2,
+    "volume": 5170180.78708,
+    "qv24": 6097915.91825,
+    "chg24": -1.26,
+    "vol_ratio": 0.43,
+    "grade": {
+     "hist": {
+      "n": 26,
+      "win_pct": 46.2,
+      "avg": 0.848,
+      "avg_win": 13.503,
+      "avg_loss": 9.998,
+      "payoff": 1.35
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.2054,
+     "stop": 0.189846,
+     "target": 0.23650800000000002,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "XPL",
+    "pair": "XPLUSDT",
+    "setups": [
+     "oversold"
+    ],
+    "price": 0.02423,
+    "close": 0.02465,
+    "close_date": "2026-12-08",
+    "rsi": 22.2,
+    "volume": 7156274.488173,
+    "qv24": 5975101.047345,
+    "chg24": -6.915,
+    "vol_ratio": 1.14,
+    "grade": {
+     "hist": {
+      "n": 27,
+      "win_pct": 51.9,
+      "avg": -0.247,
+      "avg_win": 7.838,
+      "avg_loss": 8.955,
+      "payoff": 0.88
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.02465,
+     "stop": 0.023253149999999997,
+     "target": 0.0274437,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "SAGA",
+    "pair": "SAGAUSDT",
+    "setups": [
+     "reclaim_ma20"
+    ],
+    "price": 0.01259,
+    "close": 0.01403,
+    "close_date": "2026-12-08",
+    "rsi": 51.5,
+    "volume": 4324636.905132,
+    "qv24": 5601138.557104,
+    "chg24": 5.532,
+    "vol_ratio": 5.32,
+    "grade": {
+     "hist": {
+      "n": 53,
+      "win_pct": 39.6,
+      "avg": -0.267,
+      "avg_win": 16.932,
+      "avg_loss": 11.554,
+      "payoff": 1.47
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.01403,
+     "stop": 0.0101291,
+     "target": 0.021831800000000002,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "ZRO",
+    "pair": "ZROUSDT",
+    "setups": [
+     "oversold"
+    ],
+    "price": 0.659,
+    "close": 0.638,
+    "close_date": "2026-12-08",
+    "rsi": 22.4,
+    "volume": 6259219.12972,
+    "qv24": 5283613.95286,
+    "chg24": -1.347,
+    "vol_ratio": 0.82,
+    "grade": {
+     "hist": {
+      "n": 22,
+      "win_pct": 72.7,
+      "avg": 6.688,
+      "avg_win": 13.755,
+      "avg_loss": 12.159,
+      "payoff": 1.13
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.638,
+     "stop": 0.6157657,
+     "target": 0.6824686000000001,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "MOVR",
+    "pair": "MOVRUSDT",
+    "setups": [
+     "oversold"
+    ],
+    "price": 0.459,
+    "close": 0.456,
+    "close_date": "2026-12-08",
+    "rsi": 23.7,
+    "volume": 7238985.708082,
+    "qv24": 4696908.384496,
+    "chg24": -8.566,
+    "vol_ratio": 16.32,
+    "grade": {
+     "hist": {
+      "n": 82,
+      "win_pct": 53.7,
+      "avg": 2.143,
+      "avg_win": 10.034,
+      "avg_loss": 6.994,
+      "payoff": 1.43
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.456,
+     "stop": 0.4401084,
+     "target": 0.48778320000000003,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "KAT",
+    "pair": "KATUSDT",
+    "setups": [
+     "oversold_bounce"
+    ],
+    "price": 0.00296,
+    "close": 0.00223,
+    "close_date": "2026-12-08",
+    "rsi": 31.7,
+    "volume": 593600.90566,
+    "qv24": 4546699.62908,
+    "chg24": 32.143,
+    "vol_ratio": 0.65,
+    "grade": {
+     "hist": {
+      "n": 4,
+      "win_pct": 75.0,
+      "avg": 9.322,
+      "avg_win": 14.537,
+      "avg_loss": 6.321,
+      "payoff": 2.3
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.00223,
+     "stop": 0.00201985,
+     "target": 0.0026503000000000004,
      "rr": 2.0
     }
    },
@@ -520,184 +828,59 @@
      "oversold",
      "oversold_bounce"
     ],
-    "price": 0.0443,
-    "close": 0.039,
-    "close_date": "2026-12-07",
-    "rsi": 20.9,
-    "volume": 1320012.865819,
-    "qv24": 5533209.842933,
-    "chg24": 21.038,
-    "vol_ratio": 0.91,
+    "price": 0.0421,
+    "close": 0.0403,
+    "close_date": "2026-12-08",
+    "rsi": 22.8,
+    "volume": 7117146.144784,
+    "qv24": 4252869.658334,
+    "chg24": -5.18,
+    "vol_ratio": 4.81,
     "grade": {
      "hist": {
       "n": 113,
-      "win_pct": 40.7,
-      "avg": -2.878,
-      "avg_win": 5.637,
-      "avg_loss": 8.724,
-      "payoff": 0.65
+      "win_pct": 39.8,
+      "avg": -3.169,
+      "avg_win": 5.558,
+      "avg_loss": 8.944,
+      "payoff": 0.62
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 0.039,
+     "entry": 0.0403,
      "stop": 0.033630999999999994,
-     "target": 0.04973800000000001,
+     "target": 0.05363800000000002,
      "rr": 2.0
     }
    },
    {
-    "symbol": "WLD",
-    "pair": "WLDUSDT",
+    "symbol": "BMT",
+    "pair": "BMTUSDT",
     "setups": [
-     "oversold"
+     "oversold_bounce"
     ],
-    "price": 0.2056,
-    "close": 0.2019,
-    "close_date": "2026-12-07",
-    "rsi": 29.4,
-    "volume": 6746751.75642,
-    "qv24": 5301954.60891,
-    "chg24": -1.344,
-    "vol_ratio": 0.56,
-    "grade": {
-     "hist": {
-      "n": 61,
-      "win_pct": 39.3,
-      "avg": -0.24,
-      "avg_win": 16.318,
-      "avg_loss": 10.981,
-      "payoff": 1.49
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 0.2019,
-     "stop": 0.189846,
-     "target": 0.22600800000000001,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "ONDO",
-    "pair": "ONDOUSDT",
-    "setups": [
-     "oversold"
-    ],
-    "price": 0.2268,
-    "close": 0.2258,
-    "close_date": "2026-12-07",
-    "rsi": 23.6,
-    "volume": 5088060.91946,
-    "qv24": 4682974.14547,
-    "chg24": -3.242,
-    "vol_ratio": 0.8,
+    "price": 0.01372,
+    "close": 0.01287,
+    "close_date": "2026-12-08",
+    "rsi": 31.9,
+    "volume": 510893.516186,
+    "qv24": 3889884.814031,
+    "chg24": 5.783,
+    "vol_ratio": 0.23,
     "grade": {
      "hist": {
       "n": 18,
-      "win_pct": 77.8,
-      "avg": 2.88,
-      "avg_win": 6.217,
-      "avg_loss": 8.797,
-      "payoff": 0.71
+      "win_pct": 72.2,
+      "avg": 11.331,
+      "avg_win": 17.228,
+      "avg_loss": 4.001,
+      "payoff": 4.31
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 0.2258,
-     "stop": 0.21793087,
-     "target": 0.24153826,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "DOT",
-    "pair": "DOTUSDT",
-    "setups": [
-     "oversold",
-     "oversold_bounce"
-    ],
-    "price": 0.541,
-    "close": 0.528,
-    "close_date": "2026-12-07",
-    "rsi": 24.7,
-    "volume": 3986141.42419,
-    "qv24": 4039639.75616,
-    "chg24": 3.839,
-    "vol_ratio": 0.86,
-    "grade": {
-     "hist": {
-      "n": 91,
-      "win_pct": 49.5,
-      "avg": -1.088,
-      "avg_win": 5.083,
-      "avg_loss": 7.124,
-      "payoff": 0.71
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 0.528,
-     "stop": 0.50546,
-     "target": 0.57308,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "WLFI",
-    "pair": "WLFIUSDT",
-    "setups": [
-     "oversold"
-    ],
-    "price": 0.0072,
-    "close": 0.0071,
-    "close_date": "2026-12-07",
-    "rsi": 10.1,
-    "volume": 4882055.99488,
-    "qv24": 3823323.32689,
-    "chg24": -2.703,
-    "vol_ratio": 0.26,
-    "grade": {
-     "hist": {
-      "n": 50,
-      "win_pct": 38.0,
-      "avg": -8.476,
-      "avg_win": 9.534,
-      "avg_loss": 19.514,
-      "payoff": 0.49
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 0.0071,
-     "stop": 0.006852565,
-     "target": 0.007594870000000002,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "SAPIEN",
-    "pair": "SAPIENUSDT",
-    "setups": [
-     "oversold_bounce"
-    ],
-    "price": 0.0278,
-    "close": 0.02911,
-    "close_date": "2026-12-07",
-    "rsi": 31.6,
-    "volume": 6884000.758878,
-    "qv24": 3380280.116026,
-    "chg24": -9.269,
-    "vol_ratio": 8.88,
-    "grade": {
-     "hist": {
-      "n": 14,
-      "win_pct": 21.4,
-      "avg": -6.7,
-      "avg_win": 4.724,
-      "avg_loss": 9.815,
-      "payoff": 0.48
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 0.02911,
-     "stop": 0.0252531,
-     "target": 0.036823800000000004,
+     "entry": 0.01287,
+     "stop": 0.01181065,
+     "target": 0.014988699999999997,
      "rr": 2.0
     }
    },
@@ -707,28 +890,28 @@
     "setups": [
      "oversold"
     ],
-    "price": 0.406,
-    "close": 0.403,
-    "close_date": "2026-12-07",
-    "rsi": 22.4,
-    "volume": 3373625.050305,
-    "qv24": 3267638.858349,
-    "chg24": -2.778,
-    "vol_ratio": 0.56,
+    "price": 0.3948,
+    "close": 0.3929,
+    "close_date": "2026-12-08",
+    "rsi": 21.6,
+    "volume": 3733808.682996,
+    "qv24": 3657557.877731,
+    "chg24": -3.235,
+    "vol_ratio": 0.63,
     "grade": {
      "hist": {
-      "n": 57,
-      "win_pct": 45.6,
-      "avg": -2.066,
-      "avg_win": 6.158,
-      "avg_loss": 8.962,
-      "payoff": 0.69
+      "n": 55,
+      "win_pct": 43.6,
+      "avg": -2.804,
+      "avg_win": 6.025,
+      "avg_loss": 9.639,
+      "payoff": 0.63
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 0.403,
-     "stop": 0.38895545000000004,
-     "target": 0.4310891,
+     "entry": 0.3929,
+     "stop": 0.37920743500000004,
+     "target": 0.42028513,
      "rr": 2.0
     }
    },
@@ -736,156 +919,31 @@
     "symbol": "PENDLE",
     "pair": "PENDLEUSDT",
     "setups": [
-     "oversold"
-    ],
-    "price": 0.961,
-    "close": 0.931,
-    "close_date": "2026-12-07",
-    "rsi": 23.3,
-    "volume": 1854204.7415,
-    "qv24": 2969938.0483,
-    "chg24": -2.337,
-    "vol_ratio": 0.73,
-    "grade": {
-     "hist": {
-      "n": 45,
-      "win_pct": 33.3,
-      "avg": -2.332,
-      "avg_win": 8.62,
-      "avg_loss": 7.807,
-      "payoff": 1.1
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 0.931,
-     "stop": 0.89855465,
-     "target": 0.9958907000000001,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "KAITO",
-    "pair": "KAITOUSDT",
-    "setups": [
-     "oversold_bounce"
-    ],
-    "price": 0.1227,
-    "close": 0.1292,
-    "close_date": "2026-12-07",
-    "rsi": 34.5,
-    "volume": 1129539.40207,
-    "qv24": 2855186.51413,
-    "chg24": 10.342,
-    "vol_ratio": 1.53,
-    "grade": {
-     "hist": {
-      "n": 29,
-      "win_pct": 20.7,
-      "avg": -6.383,
-      "avg_win": 3.893,
-      "avg_loss": 9.063,
-      "payoff": 0.43
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 0.1292,
-     "stop": 0.111042,
-     "target": 0.16551600000000002,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "币安人生",
-    "pair": "币安人生USDT",
-    "setups": [
-     "breakout_20d",
-     "reclaim_ma20"
-    ],
-    "price": 0.4837,
-    "close": 0.4823,
-    "close_date": "2026-12-07",
-    "rsi": 54.0,
-    "volume": 7552179.59762,
-    "qv24": 2685412.26673,
-    "chg24": -1.266,
-    "vol_ratio": 4.11,
-    "grade": {
-     "hist": {
-      "n": 45,
-      "win_pct": 51.1,
-      "avg": 22.66,
-      "avg_win": 54.078,
-      "avg_loss": 10.185,
-      "payoff": 5.31
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 0.4823,
-     "stop": 0.42496449999999997,
-     "target": 0.5969710000000001,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "RENDER",
-    "pair": "RENDERUSDT",
-    "setups": [
-     "oversold_bounce"
-    ],
-    "price": 1.102,
-    "close": 1.078,
-    "close_date": "2026-12-07",
-    "rsi": 32.0,
-    "volume": 2929023.79722,
-    "qv24": 2671464.99522,
-    "chg24": 1.287,
-    "vol_ratio": 0.84,
-    "grade": {
-     "hist": {
-      "n": 14,
-      "win_pct": 64.3,
-      "avg": 1.981,
-      "avg_win": 7.665,
-      "avg_loss": 8.249,
-      "payoff": 0.93
-     },
-     "unit": "%",
-     "hold_days": 5,
-     "entry": 1.078,
-     "stop": 1.01092,
-     "target": 1.2121600000000001,
-     "rr": 2.0
-    }
-   },
-   {
-    "symbol": "MORPHO",
-    "pair": "MORPHOUSDT",
-    "setups": [
      "oversold",
      "oversold_bounce"
     ],
-    "price": 1.348,
-    "close": 1.287,
-    "close_date": "2026-12-07",
-    "rsi": 29.8,
-    "volume": 2506606.59324,
-    "qv24": 2189347.82062,
-    "chg24": 13.277,
-    "vol_ratio": 1.75,
+    "price": 0.954,
+    "close": 0.956,
+    "close_date": "2026-12-08",
+    "rsi": 26.2,
+    "volume": 3836877.2499,
+    "qv24": 3238369.4933,
+    "chg24": -1.446,
+    "vol_ratio": 1.49,
     "grade": {
      "hist": {
-      "n": 12,
-      "win_pct": 41.7,
-      "avg": -0.169,
-      "avg_win": 5.2,
-      "avg_loss": 4.004,
-      "payoff": 1.3
+      "n": 57,
+      "win_pct": 31.6,
+      "avg": -3.05,
+      "avg_win": 8.002,
+      "avg_loss": 8.151,
+      "payoff": 0.98
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 1.287,
-     "stop": 1.222855,
-     "target": 1.4152899999999997,
+     "entry": 0.956,
+     "stop": 0.91341,
+     "target": 1.0411799999999998,
      "rr": 2.0
     }
    },
@@ -895,14 +953,14 @@
     "setups": [
      "oversold"
     ],
-    "price": 0.2514,
-    "close": 0.2493,
-    "close_date": "2026-12-07",
-    "rsi": 28.8,
-    "volume": 2100420.212828,
-    "qv24": 2039916.461441,
-    "chg24": -1.605,
-    "vol_ratio": 0.62,
+    "price": 0.2431,
+    "close": 0.2466,
+    "close_date": "2026-12-08",
+    "rsi": 28.5,
+    "volume": 3006182.888182,
+    "qv24": 2929326.206048,
+    "chg24": -3.646,
+    "vol_ratio": 0.88,
     "grade": {
      "hist": {
       "n": 27,
@@ -914,9 +972,71 @@
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 0.2493,
+     "entry": 0.2466,
      "stop": 0.231835,
-     "target": 0.28423,
+     "target": 0.27613,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "DOT",
+    "pair": "DOTUSDT",
+    "setups": [
+     "oversold"
+    ],
+    "price": 0.518,
+    "close": 0.525,
+    "close_date": "2026-12-08",
+    "rsi": 24.4,
+    "volume": 3482667.34437,
+    "qv24": 2899707.06825,
+    "chg24": -4.604,
+    "vol_ratio": 0.74,
+    "grade": {
+     "hist": {
+      "n": 71,
+      "win_pct": 50.7,
+      "avg": -0.807,
+      "avg_win": 5.319,
+      "avg_loss": 7.109,
+      "payoff": 0.75
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.525,
+     "stop": 0.50546,
+     "target": 0.56408,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "1000CHEEMS",
+    "pair": "1000CHEEMSUSDT",
+    "setups": [
+     "breakout_20d"
+    ],
+    "price": 0.000399,
+    "close": 0.000397,
+    "close_date": "2026-12-08",
+    "rsi": 63.6,
+    "volume": 2583007.367389,
+    "qv24": 2810385.97936,
+    "chg24": 1.786,
+    "vol_ratio": 4.19,
+    "grade": {
+     "hist": {
+      "n": 43,
+      "win_pct": 39.5,
+      "avg": -0.334,
+      "avg_win": 9.959,
+      "avg_loss": 7.063,
+      "payoff": 1.41
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.000397,
+     "stop": 0.00026268,
+     "target": 0.00066564,
      "rr": 2.0
     }
    },
@@ -926,69 +1046,203 @@
     "setups": [
      "oversold"
     ],
-    "price": 0.003403,
-    "close": 0.003406,
-    "close_date": "2026-12-07",
-    "rsi": 23.2,
-    "volume": 2291364.331119,
-    "qv24": 2033176.31031,
-    "chg24": -3.598,
-    "vol_ratio": 0.59,
+    "price": 0.00333,
+    "close": 0.003377,
+    "close_date": "2026-12-08",
+    "rsi": 22.9,
+    "volume": 2293584.015011,
+    "qv24": 2506502.78695,
+    "chg24": -2.489,
+    "vol_ratio": 0.65,
     "grade": {
      "hist": {
-      "n": 60,
-      "win_pct": 45.0,
-      "avg": -1.612,
+      "n": 61,
+      "win_pct": 44.3,
+      "avg": -1.867,
       "avg_win": 9.967,
-      "avg_loss": 11.085,
-      "payoff": 0.9
+      "avg_loss": 11.264,
+      "payoff": 0.88
      },
      "unit": "%",
      "hold_days": 5,
-     "entry": 0.003406,
-     "stop": 0.0032873009000000003,
-     "target": 0.0036433982,
+     "entry": 0.003377,
+     "stop": 0.0032593115499999995,
+     "target": 0.0036123769000000003,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "FIDA",
+    "pair": "FIDAUSDT",
+    "setups": [
+     "oversold",
+     "oversold_bounce"
+    ],
+    "price": 0.01164,
+    "close": 0.01071,
+    "close_date": "2026-12-08",
+    "rsi": 29.7,
+    "volume": 172310.763775,
+    "qv24": 2485041.48231,
+    "chg24": 8.481,
+    "vol_ratio": 0.94,
+    "grade": {
+     "hist": {
+      "n": 80,
+      "win_pct": 40.0,
+      "avg": 1.501,
+      "avg_win": 15.583,
+      "avg_loss": 7.886,
+      "payoff": 1.98
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.01071,
+     "stop": 0.0100296,
+     "target": 0.012070800000000003,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "LINEA",
+    "pair": "LINEAUSDT",
+    "setups": [
+     "reclaim_ma20"
+    ],
+    "price": 0.001749,
+    "close": 0.001825,
+    "close_date": "2026-12-08",
+    "rsi": 52.0,
+    "volume": 2227476.352997,
+    "qv24": 2266511.015452,
+    "chg24": -2.291,
+    "vol_ratio": 3.0,
+    "grade": {
+     "hist": {
+      "n": 17,
+      "win_pct": 41.2,
+      "avg": -1.94,
+      "avg_win": 6.697,
+      "avg_loss": 7.986,
+      "payoff": 0.84
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.001825,
+     "stop": 0.0013939949999999999,
+     "target": 0.00268701,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "TREE",
+    "pair": "TREEUSDT",
+    "setups": [
+     "oversold_bounce"
+    ],
+    "price": 0.0226,
+    "close": 0.0209,
+    "close_date": "2026-12-08",
+    "rsi": 31.2,
+    "volume": 247832.96944,
+    "qv24": 2174383.79158,
+    "chg24": 7.619,
+    "vol_ratio": 0.58,
+    "grade": {
+     "hist": {
+      "n": 13,
+      "win_pct": 46.2,
+      "avg": -2.64,
+      "avg_win": 4.535,
+      "avg_loss": 8.79,
+      "payoff": 0.52
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 0.0209,
+     "stop": 0.0190045,
+     "target": 0.024690999999999994,
+     "rr": 2.0
+    }
+   },
+   {
+    "symbol": "AUCTION",
+    "pair": "AUCTIONUSDT",
+    "setups": [
+     "oversold",
+     "oversold_bounce"
+    ],
+    "price": 2.103,
+    "close": 1.971,
+    "close_date": "2026-12-08",
+    "rsi": 29.1,
+    "volume": 114219.73379,
+    "qv24": 2041584.86626,
+    "chg24": 6.373,
+    "vol_ratio": 0.65,
+    "grade": {
+     "hist": {
+      "n": 61,
+      "win_pct": 60.7,
+      "avg": 3.646,
+      "avg_win": 9.23,
+      "avg_loss": 4.962,
+      "payoff": 1.86
+     },
+     "unit": "%",
+     "hold_days": 5,
+     "entry": 1.971,
+     "stop": 1.86662,
+     "target": 2.1797600000000004,
      "rr": 2.0
     }
    }
   ],
   "market": {
    "oversold": {
-    "n": 929,
-    "win_pct": 48.1,
-    "avg": -0.864,
-    "avg_win": 8.236,
-    "avg_loss": 9.303,
-    "payoff": 0.89
+    "n": 904,
+    "win_pct": 49.0,
+    "avg": 0.041,
+    "avg_win": 8.884,
+    "avg_loss": 8.457,
+    "payoff": 1.05
    },
    "oversold_bounce": {
-    "n": 285,
-    "win_pct": 38.2,
-    "avg": -3.244,
-    "avg_win": 4.498,
-    "avg_loss": 8.04,
-    "payoff": 0.56
+    "n": 257,
+    "win_pct": 42.4,
+    "avg": -0.1,
+    "avg_win": 9.876,
+    "avg_loss": 7.447,
+    "payoff": 1.33
    },
    "reclaim_ma20": {
-    "n": 43,
-    "win_pct": 41.9,
-    "avg": -0.079,
-    "avg_win": 3.667,
-    "avg_loss": 2.775,
-    "payoff": 1.32
+    "n": 302,
+    "win_pct": 40.7,
+    "avg": 0.163,
+    "avg_win": 14.278,
+    "avg_loss": 9.535,
+    "payoff": 1.5
+   },
+   "bull_flag": {
+    "n": 15,
+    "win_pct": 53.3,
+    "avg": 1.201,
+    "avg_win": 8.372,
+    "avg_loss": 6.994,
+    "payoff": 1.2
    },
    "breakout_20d": {
-    "n": 55,
-    "win_pct": 50.9,
-    "avg": 17.131,
-    "avg_win": 46.19,
-    "avg_loss": 13.004,
-    "payoff": 3.55
+    "n": 146,
+    "win_pct": 42.5,
+    "avg": -1.02,
+    "avg_win": 11.753,
+    "avg_loss": 10.448,
+    "payoff": 1.12
    }
   },
   "earnings": []
  },
- "updated": "2026-12-09T03:47:27Z",
+ "updated": "2026-12-09T11:12:51Z",
  "orb": {
   "run_at": "2026-12-04T16:29:11Z",
   "as_of": "2026-12-04 10:10 ET",
@@ -1541,82 +1795,79 @@
   "BTC",
   "ETH",
   "SOL",
+  "ENA",
   "ZEC",
   "XRP",
-  "BNB",
   "NEAR",
+  "BNB",
+  "EDEN",
   "STRK",
+  "U",
   "PEPE",
   "DOGE",
-  "U",
-  "LTC",
-  "SUI",
-  "UNI",
   "TRX",
   "FF",
+  "UNI",
+  "INIT",
+  "PORTAL",
+  "LTC",
+  "SUI",
+  "AAVE",
+  "WIN",
+  "LINK",
+  "FET",
   "ALGO",
   "TAO",
-  "WIN",
   "ADA",
-  "XPL",
-  "ESP",
-  "LINK",
-  "XLM",
-  "EDEN",
-  "CKB",
-  "ENA",
-  "BB",
-  "ZRO",
-  "HBAR",
-  "AVAX",
-  "BCH",
-  "AAVE",
-  "TRUMP",
-  "FET",
-  "PUMP",
-  "PORTAL",
-  "APE",
-  "WLD",
-  "ZK",
-  "INJ",
-  "NMR",
-  "ONDO",
-  "QNT",
-  "ARB",
-  "DOT",
-  "ERA",
-  "SOPH",
-  "WLFI",
-  "MOVR",
-  "INIT",
-  "ASTER",
-  "ONE",
-  "JST",
-  "SAPIEN",
-  "FIL",
-  "ATOM",
   "HEI",
-  "ICP",
+  "PUMP",
+  "NMR",
+  "AVAX",
+  "SOMI",
+  "HBAR",
+  "ONDO",
+  "WLD",
+  "TRUMP",
+  "XPL",
+  "SAGA",
+  "CKB",
+  "XLM",
+  "ZRO",
+  "ESP",
+  "MOVR",
+  "BCH",
+  "KAT",
+  "ASTER",
+  "APE",
+  "INJ",
+  "BMT",
+  "FIL",
+  "SAPIEN",
   "PENDLE",
-  "KAITO",
-  "币安人生",
-  "RENDER",
-  "DASH",
-  "MUBARAK",
-  "G",
-  "APT",
-  "MORPHO",
-  "OP",
+  "ARB",
+  "QNT",
   "TIA",
-  "PENGU"
+  "DOT",
+  "1000CHEEMS",
+  "JST",
+  "ICP",
+  "PENGU",
+  "FIDA",
+  "DASH",
+  "MMT",
+  "MUBARAK",
+  "LINEA",
+  "TREE",
+  "AUCTION",
+  "OPG"
  ],
  "regime": {
   "name": "bajista",
   "ref": "BTC",
-  "spy": 47428.06,
-  "ma50": 68531.83,
-  "ma200": 70612.44,
-  "ma50_slope_pct": -13.34,
-  "at": "2026-12-08T10:49:17Z"
+  "spy": 47328.08,
+  "ma50": 67839.62,
+  "ma200": 70471.38,
+  "ma50_slope_pct": -13.77,
+  "at": "2026-12-09T11:04:55Z"
  }
 }
