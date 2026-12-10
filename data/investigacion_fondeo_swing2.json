@@ -1,0 +1,276 @@
+{
+ "run_at": "2026-12-10T16:08:41.771366Z",
+ "tickers": 86,
+ "candidatas": {
+  "ruptura": {
+   "n": 776,
+   "R_medio": 0.364,
+   "aciertos": 47.7
+  },
+  "soporte": {
+   "n": 643,
+   "R_medio": 0.965,
+   "aciertos": 66.3
+  }
+ },
+ "summary": {
+  "soportes | 1-Step | riesgo 0.5% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 104,
+    "sin_terminar": 4
+   },
+   "aprueba_pct": 96.3,
+   "sesiones_mediana": 282.0,
+   "sesiones_p75": 463.5
+  },
+  "soportes | 2-Step | riesgo 0.5% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 89,
+    "sin_terminar": 19
+   },
+   "aprueba_pct": 82.4,
+   "sesiones_mediana": 427.0,
+   "sesiones_p75": 622.0
+  },
+  "soportes | 1-Step | riesgo 1.0% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 66,
+    "falla_diaria": 40,
+    "sin_terminar": 2
+   },
+   "aprueba_pct": 61.1,
+   "sesiones_mediana": 127.5,
+   "sesiones_p75": 252.5
+  },
+  "soportes | 2-Step | riesgo 1.0% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 96,
+    "falla_diaria": 8,
+    "falla_total": 1,
+    "sin_terminar": 3
+   },
+   "aprueba_pct": 88.9,
+   "sesiones_mediana": 215.0,
+   "sesiones_p75": 380.0
+  },
+  "soportes | 1-Step | riesgo 1.0% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "falla_diaria": 50,
+    "aprueba": 58
+   },
+   "aprueba_pct": 53.7,
+   "sesiones_mediana": 88.5,
+   "sesiones_p75": 176.0
+  },
+  "soportes | 2-Step | riesgo 1.0% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 87,
+    "falla_diaria": 18,
+    "falla_total": 3
+   },
+   "aprueba_pct": 80.6,
+   "sesiones_mediana": 150.0,
+   "sesiones_p75": 246.0
+  },
+  "soportes | 1-Step | riesgo 1.5% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "falla_diaria": 68,
+    "aprueba": 40
+   },
+   "aprueba_pct": 37.0,
+   "sesiones_mediana": 45.5,
+   "sesiones_p75": 70.5
+  },
+  "soportes | 2-Step | riesgo 1.5% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 70,
+    "falla_diaria": 38
+   },
+   "aprueba_pct": 64.8,
+   "sesiones_mediana": 95.5,
+   "sesiones_p75": 173.0
+  },
+  "las dos | 1-Step | riesgo 0.5% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 64,
+    "sin_terminar": 44
+   },
+   "aprueba_pct": 59.3,
+   "sesiones_mediana": 469.5,
+   "sesiones_p75": 621.75
+  },
+  "las dos | 2-Step | riesgo 0.5% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "sin_terminar": 100,
+    "aprueba": 8
+   },
+   "aprueba_pct": 7.4,
+   "sesiones_mediana": 538.5,
+   "sesiones_p75": 561.0
+  },
+  "las dos | 1-Step | riesgo 1.0% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 82,
+    "falla_diaria": 23,
+    "sin_terminar": 3
+   },
+   "aprueba_pct": 75.9,
+   "sesiones_mediana": 203.5,
+   "sesiones_p75": 403.25
+  },
+  "las dos | 2-Step | riesgo 1.0% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 82,
+    "sin_terminar": 21,
+    "falla_diaria": 4,
+    "falla_total": 1
+   },
+   "aprueba_pct": 75.9,
+   "sesiones_mediana": 387.5,
+   "sesiones_p75": 566.75
+  },
+  "las dos | 1-Step | riesgo 1.0% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 66,
+    "falla_diaria": 41,
+    "sin_terminar": 1
+   },
+   "aprueba_pct": 61.1,
+   "sesiones_mediana": 161.5,
+   "sesiones_p75": 238.75
+  },
+  "las dos | 2-Step | riesgo 1.0% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 94,
+    "falla_diaria": 9,
+    "sin_terminar": 3,
+    "falla_total": 2
+   },
+   "aprueba_pct": 87.0,
+   "sesiones_mediana": 270.0,
+   "sesiones_p75": 446.5
+  },
+  "las dos | 1-Step | riesgo 1.5% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "falla_diaria": 60,
+    "aprueba": 47,
+    "falla_total": 1
+   },
+   "aprueba_pct": 43.5,
+   "sesiones_mediana": 99.0,
+   "sesiones_p75": 157.0
+  },
+  "las dos | 2-Step | riesgo 1.5% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 66,
+    "falla_diaria": 39,
+    "falla_total": 2,
+    "sin_terminar": 1
+   },
+   "aprueba_pct": 61.1,
+   "sesiones_mediana": 158.5,
+   "sesiones_p75": 237.75
+  },
+  "rupturas | 1-Step | riesgo 0.5% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 4,
+    "sin_terminar": 104
+   },
+   "aprueba_pct": 3.7,
+   "sesiones_mediana": 579.0,
+   "sesiones_p75": 587.5
+  },
+  "rupturas | 2-Step | riesgo 0.5% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "sin_terminar": 108
+   },
+   "aprueba_pct": 0.0,
+   "sesiones_mediana": null,
+   "sesiones_p75": null
+  },
+  "rupturas | 1-Step | riesgo 1.0% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 40,
+    "sin_terminar": 67,
+    "falla_diaria": 1
+   },
+   "aprueba_pct": 37.0,
+   "sesiones_mediana": 329.5,
+   "sesiones_p75": 593.5
+  },
+  "rupturas | 2-Step | riesgo 1.0% | 4 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 9,
+    "sin_terminar": 99
+   },
+   "aprueba_pct": 8.3,
+   "sesiones_mediana": 405.0,
+   "sesiones_p75": 432.0
+  },
+  "rupturas | 1-Step | riesgo 1.0% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 57,
+    "falla_diaria": 6,
+    "sin_terminar": 45
+   },
+   "aprueba_pct": 52.8,
+   "sesiones_mediana": 275.0,
+   "sesiones_p75": 606.0
+  },
+  "rupturas | 2-Step | riesgo 1.0% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 18,
+    "sin_terminar": 90
+   },
+   "aprueba_pct": 16.7,
+   "sesiones_mediana": 320.5,
+   "sesiones_p75": 461.75
+  },
+  "rupturas | 1-Step | riesgo 1.5% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 49,
+    "falla_diaria": 47,
+    "sin_terminar": 10,
+    "falla_total": 2
+   },
+   "aprueba_pct": 45.4,
+   "sesiones_mediana": 181.0,
+   "sesiones_p75": 381.0
+  },
+  "rupturas | 2-Step | riesgo 1.5% | 6 pos": {
+   "examenes": 108,
+   "resultados": {
+    "aprueba": 56,
+    "falla_diaria": 4,
+    "sin_terminar": 44,
+    "falla_total": 4
+   },
+   "aprueba_pct": 51.9,
+   "sesiones_mediana": 284.0,
+   "sesiones_p75": 607.25
+  }
+ }
+}
