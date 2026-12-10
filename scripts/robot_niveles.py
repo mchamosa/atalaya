@@ -32,7 +32,7 @@ EXTRA = ["AMD", "AVGO", "NFLX", "PLTR", "COIN", "JPM", "XOM", "LLY"]   # más ac
 STOP_PCT = 0.0035
 R_TARGET = 2.0
 RISK_EUR = 10.0
-FEES_EUR = 1.5
+FEES_EUR = 0.7          # Interactive Brokers escalonado, ida y vuelta, unas 10 acciones
 
 
 def ntfy(title, msg):
@@ -87,7 +87,7 @@ def load_levels(today):
         opc = {"now": {}}
     for sym, n in opc.get("now", {}).items():
         s, r = free_levels(sym, n)
-        lv.setdefault(sym, {})["libre"] = {"sup": s, "res": r, "walls": [n.get("put_wall"), n.get("call_wall")]}
+        lv.setdefault(sym, {})["libre"] = {"sup": s, "res": r, "walls": [n.get("put_wall"), n.get("call_wall")], "gex": n.get("gex")}
     for sym in EXTRA:
         try:
             ch = chart_for(sym)
@@ -126,11 +126,16 @@ def stats(trades):
                 "r": round(sum(x["r"] for x in rs), 2), "eur": round(sum(x["eur"] for x in rs), 2)}
     base = [t for t in trades if t.get("r") is not None]
     var = lambda name, sel=lambda t: True: [t["vars"][name] for t in trades if sel(t) and t.get("vars") and t["vars"].get(name) and t["vars"][name].get("r") is not None]
+    cerca = lambda t: t.get("dist_pct") is not None and t["dist_pct"] < 0.15
+    gpos = lambda t: (t.get("gex") or 0) > 0
     return {"libre": agg(base),
             "base": agg(base), "stop06": agg(var("stop06")), "nivel": agg(var("nivel")),
             "muros": agg([t for t in base if t.get("muro")]),
             "muros_stop06": agg(var("stop06", lambda t: t.get("muro"))),
-            "puts_stop06": agg(var("stop06", lambda t: t.get("muro_puts")))}
+            "puts_stop06": agg(var("stop06", lambda t: t.get("muro_puts"))),
+            "cerca": agg([t for t in base if cerca(t)]),
+            "gamma_pos": agg([t for t in base if gpos(t)]),
+            "combo": agg([t for t in base if cerca(t) and gpos(t) and t["t_in"] >= "10:00"])}
 
 
 def push():
@@ -308,6 +313,8 @@ def open_trade(data, used, sym, src, side, k, bar, today, lv=None):
          "stop": base["stop"], "target": base["target"], "r": None,
          "muro": bool(lv and k in (lv.get("walls") or [])),
          "muro_puts": bool(lv and (lv.get("walls") or [None])[0] == k and side == "compra"),
+         "dist_pct": round(100 * abs(entry / k - 1), 3),
+         "gex": lv.get("gex") if lv else None,
          "vars": {"stop06": bracket(0.006), "nivel": bracket(STOP_PCT, nxt) if nxt else None}}
     data["trades"].append(t)
     used.add((sym, src, k, today))
