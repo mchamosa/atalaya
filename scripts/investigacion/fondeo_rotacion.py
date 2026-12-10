@@ -7,6 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 src = open(os.path.join(ROOT, "scripts", "investigacion", "fondeo_swing.py")).read()
 g = {"__file__": os.path.join(ROOT, "scripts", "investigacion", "fondeo_swing.py")}
 exec(src[:src.index("cands = []")], g)
+exec(src[src.index("def run("):src.index("starts = [")], g)
 load, TICKERS, START = g["load"], g["TICKERS"], g["START"]
 SECT = {}
 for etf, syms in {
