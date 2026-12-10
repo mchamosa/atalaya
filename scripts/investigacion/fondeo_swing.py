@@ -96,7 +96,9 @@ by_day = {}
 for cnd in cands:
     by_day.setdefault(cnd["t0"], []).append(cnd)
 
-def run(start, rules, kinds):
+def run(start, rules, kinds, risk=None, maxpos=None):
+    global RISK, MAXPOS
+    RISK = risk or 500.0; MAXPOS = maxpos or 4
     target, mdl, maxloss, phase2 = rules
     eq = CAP; held = []; phase = 1; base = CAP; days = 0; best_day = 0; prof_days = 0
     ph_target = target
@@ -142,28 +144,29 @@ def run(start, rules, kinds):
                 phase = 2; base = eq; ph_target = phase2; continue
             return ("aprueba", days, phase)
         if eq >= base + ph_target * CAP and held:
-            # cierra todo al alcanzar el objetivo
-            return ("aprueba", days, phase) if not (phase2 and phase == 1) else ("aprueba_f1", days, phase)
+            if phase2 and phase == 1:
+                phase = 2; base = eq; ph_target = phase2; continue
+            return ("aprueba", days, phase)
         if days > 750:
             return ("sin_terminar", days, phase)
     return ("sin_terminar", days, phase)
 
 starts = [t for t in cal if t.day <= 7 and t.weekday() == 0][:-6]
 summary = {}
-for kname, kinds in (("rupturas", {"ruptura"}), ("soportes", {"soporte"}), ("las dos", {"ruptura", "soporte"})):
-    for rname, rules in (("1-Step", (0.10, 0.03, 0.10, None)), ("2-Step", (0.10, 0.05, 0.10, 0.05))):
-        res = [run(s, rules, kinds) for s in starts]
-        cnt = {}
-        for r in res: cnt[r[0]] = cnt.get(r[0], 0) + 1
-        ok = [r[1] for r in res if r[0] in ("aprueba",)]
-        summary[f"{kname} | {rname}"] = {"examenes": len(res), "resultados": cnt,
-            "aprueba_pct": round(100 * len(ok) / len(res), 1), "sesiones_mediana": float(np.median(ok)) if ok else None,
-            "sesiones_p75": float(np.percentile(ok, 75)) if ok else None,
-            "por_año": {str(y): {k: sum(1 for s, r in zip(starts, res) if s.year == y and r[0] == k) for k in cnt} for y in sorted(set(s.year for s in starts))}}
-        print(kname, rname, summary[f"{kname} | {rname}"]["resultados"], summary[f"{kname} | {rname}"]["aprueba_pct"], flush=True)
+for kname, kinds in (("soportes", {"soporte"}), ("las dos", {"ruptura", "soporte"}), ("rupturas", {"ruptura"})):
+    for risk, mp in ((500.0, 4), (1000.0, 4), (1000.0, 6), (1500.0, 6)):
+        for rname, rules in (("1-Step", (0.10, 0.03, 0.10, None)), ("2-Step", (0.10, 0.05, 0.10, 0.05))):
+            res = [run(s0, rules, kinds, risk, mp) for s0 in starts]
+            cnt = {}
+            for r in res: cnt[r[0]] = cnt.get(r[0], 0) + 1
+            ok = [r[1] for r in res if r[0] == "aprueba"]
+            key = f"{kname} | {rname} | riesgo {risk/1000:.1f}% | {mp} pos"
+            summary[key] = {"examenes": len(res), "resultados": cnt, "aprueba_pct": round(100 * len(ok) / len(res), 1),
+                            "sesiones_mediana": float(np.median(ok)) if ok else None, "sesiones_p75": float(np.percentile(ok, 75)) if ok else None}
+            print(key, cnt, summary[key]["aprueba_pct"], summary[key]["sesiones_mediana"], flush=True)
 stats = {}
 for kind in ("ruptura", "soporte"):
     R = [((c["exit"][1] - c["ent"]) / (c["ent"] - c["stop"])) for c in cands if c["kind"] == kind and c["exit"]]
     stats[kind] = {"n": len(R), "R_medio": round(float(np.mean(R)), 3), "aciertos": round(100 * float(np.mean(np.array(R) > 0)), 1)}
 json.dump({"run_at": dt.datetime.utcnow().isoformat() + "Z", "tickers": len(TICKERS), "candidatas": stats, "summary": summary},
-          open(os.path.join(ROOT, "data", "investigacion_fondeo_swing.json"), "w"), ensure_ascii=False, indent=1)
+          open(os.path.join(ROOT, "data", "investigacion_fondeo_swing2.json"), "w"), ensure_ascii=False, indent=1)
