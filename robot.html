@@ -127,7 +127,7 @@ svg text{fill:var(--mut);font-size:10px}
 <header>
   <h1>ATALAYA <span>· Robot</span></h1>
   <div class="by">Por Marcos Chamosa</div>
-  <nav class="tabs" aria-label="Secciones"><a href="index.html">Mercados</a><a href="crypto.html">Cripto</a><a href="backtester.html">Backtester</a><a href="apertura.html">Apertura</a><a href="soldados.html">Soldados</a><a href="patrones.html">Patrones</a><a href="valoracion.html">Valoración</a><a href="escaner.html">Escáner</a><a href="escaner.html?m=cripto">Escáner cripto</a><a href="estrategias.html">Estrategias</a><a href="opciones.html">Opciones</a><a href="robot.html" aria-current="page">Robot</a></nav>
+  <nav class="tabs" aria-label="Secciones"><a href="index.html">Mercados</a><a href="crypto.html">Cripto</a><a href="backtester.html">Backtester</a><a href="apertura.html">Apertura</a><a href="soldados.html">Soldados</a><a href="patrones.html">Patrones</a><a href="valoracion.html">Valoración</a><a href="escaner.html">Escáner</a><a href="escaner.html?m=cripto">Escáner cripto</a><a href="estrategias.html">Estrategias</a><a href="opciones.html">Opciones</a><a href="robot.html" aria-current="page">Robot</a><a href="generador.html">Generador</a></nav>
 </header>
 <main>
   <div class="note"><strong>Robot de niveles de opciones.</strong> Se pone en marcha solo cada día laborable antes de la apertura de Nueva York y vigila 18 valores con velas de 5 minutos hasta el cierre. Te avisa por ntfy de cada entrada y salida. Todo simulado. Actualizado cada 15 minutos durante la sesión. <span id="upd"></span></div>
@@ -156,5 +156,6 @@ function renderRobot(){
 }
 (async()=>{try{const r=await fetch('data/robot.json?t='+Date.now(),{cache:'no-store'}); if(r.ok) RB=await r.json();}catch(e){} renderRobot();})();
 </script>
+<script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

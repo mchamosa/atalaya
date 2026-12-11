@@ -371,7 +371,7 @@ class Engine:
 
     def describe(self, g):
         lado = "Compra" if g["dir"] == 1 else "Venta"
-        conds = " y ".join(self.names[k][0].lower() + self.names[k][1:] for k in g["c"])
+        conds = " y ".join((n[0].lower() + n[1:]) if n[1:2].islower() else n for n in (self.names[k] for k in g["c"]))
         tp = TP_OPTS[g["tp"]]
         sal = f"stop a {fmt(SL_OPTS[g['sl']])} ATR, " + (f"objetivo a {fmt(tp)} ATR, " if tp > 0 else "sin objetivo, ") \
             + f"cierre tras {MB_OPTS[g['mb']]} velas como máximo"

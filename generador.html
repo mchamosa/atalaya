@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atalaya · Generador</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0b0f17;--panel:#121826;--panel2:#182032;--line:#253049;--txt:#e6ebf5;--mut:#8a96ad;
+  --acc:#f0b429;--up:#22c55e;--dn:#ef4444;--blue:#3b82f6;--vio:#a78bfa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#111827,#0b0f17)}
+header h1{margin:0;font-size:22px;letter-spacing:.5px}
+header h1 span{color:var(--acc)}
+header .by{color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.tabs a{font-weight:600;font-size:14px;text-decoration:none;color:var(--mut);padding:5px 14px;border-radius:999px;border:1px solid var(--line)}
+.tabs a[aria-current="page"]{background:var(--acc);color:#1a1405;border-color:var(--acc)}
+.tabs a:hover:not([aria-current]){color:var(--txt);border-color:var(--mut)}
+@media (max-width:600px){.tabs{margin-left:0}}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-size:15px;color:var(--acc);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel .sub{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+.panel h2 .count{background:var(--panel2);border:1px solid var(--line);color:var(--txt);font-size:12px;border-radius:999px;padding:1px 9px;font-weight:600}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.jump a{font-size:13px;text-decoration:none;color:var(--txt);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+.jump a b{color:var(--acc);margin-left:4px}
+.note{color:var(--mut);font-size:12.5px;background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.note strong{color:var(--txt)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;user-select:none}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#1a1405;font-weight:600}
+.chip b{font-weight:700;margin-left:3px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input[type=search]{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:7px 9px;font-size:14px;min-width:200px}
+label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--txt)}
+.wrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--mut);font-weight:600;font-size:12px;position:sticky;top:0;cursor:pointer}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+th[data-dir="asc"]::after{content:" ▲";font-size:9px}
+th[data-dir="desc"]::after{content:" ▼";font-size:9px}
+tbody tr:hover{background:#151d2e}
+td.wrapcell{white-space:normal;min-width:220px}
+.tk{font-weight:700;color:var(--txt);text-decoration:none;cursor:pointer;border-bottom:1px dotted var(--mut)}
+.tk:hover{color:var(--acc)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);margin:1px 3px 1px 0;color:var(--txt);background:var(--panel2)}
+.tag.breakout_20d,.tag.orb,.tag.high_52w,.tag.ath{border-color:#1f6f43;color:#86efac}
+.tag.bull_flag{border-color:#1e4f8f;color:#93c5fd}
+.tag.reclaim_ma20{border-color:#5b4a9e;color:#c4b5fd}
+.tag.oversold,.tag.oversold_bounce{border-color:#8f3a3a;color:#fca5a5}
+.tag.cong{border-color:#8a6a10;color:var(--acc)}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+.empty{color:var(--mut);padding:16px;text-align:center}
+.news{list-style:none;margin:0;padding:0 4px 0 0;max-height:620px;overflow-y:auto}
+.news li{padding:9px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.news li:last-child{border-bottom:0}
+.news .meta{color:var(--mut);font-size:12px;grid-column:2}
+.news a.t{color:var(--txt);text-decoration:none;font-weight:500}
+.news a.t:hover{color:var(--acc)}
+.news .imp{color:var(--acc);font-weight:700}
+.moves{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.moves span{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--mut);font-size:13px}
+details ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:12.5px;columns:2;column-gap:24px}
+@media (max-width:700px){details ul{columns:1}}
+details a{color:var(--blue)}
+.status{color:var(--mut);font-size:13px}
+.status.err{color:var(--dn)}
+.btn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.rules{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-size:13px}
+.rules label{display:flex;gap:6px;align-items:center;color:var(--txt)}
+.rules input[type=number]{width:64px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:5px 6px;font-size:13px}
+.sem{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.sem.g{background:var(--up)}.sem.a{background:var(--acc)}.sem.r{background:var(--dn)}.sem.x{background:var(--line)}
+.lv{font-size:12px;color:var(--mut)}
+.lv b{color:var(--txt);font-weight:600}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:50}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--line);overflow-y:auto;z-index:51;transform:translateX(100%);transition:transform .2s;padding:0 0 30px}
+.drawer.open{transform:none}.drawer-bg.open{display:block}
+.drawer .dh{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px;z-index:2}
+.drawer .dh h3{margin:0;font-size:20px}
+.drawer .dh .x{margin-left:auto;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px}
+.drawer .blk{margin:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.drawer .blk h4{margin:0 0 8px;font-size:13px;color:var(--acc);font-weight:600}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px}
+.kv span:nth-child(odd){color:var(--mut)}.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 10px;margin-bottom:10px}
+.calc label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mut)}
+.calc input{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 7px;font-size:13px;width:100%}
+.chk{list-style:none;margin:8px 0 0;padding:0;font-size:13px}
+.chk li{padding:3px 0}
+.pass{color:var(--up);font-weight:700}.block{color:var(--dn);font-weight:700}
+.big{font-size:18px;font-weight:700;margin:6px 0}
+.bar3{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0 4px}
+.bar3 i{display:block}
+.dnews{list-style:none;margin:0;padding:0;font-size:13px}
+.dnews li{padding:6px 0;border-bottom:1px solid var(--line)}.dnews li:last-child{border:0}
+.dnews a{color:var(--txt);text-decoration:none}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 16px 28px}
+footer a{color:var(--mut)}
+</style>
+<style>
+.flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:6px 0 4px}
+.node{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:150px}
+.node b{display:block;font-size:14px}.node span{color:var(--mut);font-size:12px}
+.node.run{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.link{width:34px;height:2px;background:var(--mut);position:relative}
+.link::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--mut);border-right:0}
+.loop{margin-top:8px;font-size:12px;color:var(--mut);border:1px dashed var(--line);border-radius:999px;padding:3px 12px;display:inline-block}
+.soon{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.soon span{font-size:12px;color:var(--mut);border:1px dashed var(--line);border-radius:8px;padding:4px 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .l{color:var(--mut);font-size:12px}.kpi .v{font-size:20px;font-weight:700;margin-top:2px}.kpi .s{color:var(--mut);font-size:12px}
+.prog{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc)}
+canvas.spark{width:110px;height:28px;display:block}
+.rule{white-space:normal;min-width:260px;max-width:420px;font-size:12.5px}
+.seg{width:100%;font-size:12.5px}.seg td,.seg th{padding:5px 6px}
+.ok{color:var(--up)}.ko{color:var(--dn)}
+</style>
+</head>
+<body>
+<header>
+  <h1>ATALAYA <span>· Generador</span></h1>
+  <div class="by">Por Marcos Chamosa</div>
+  <nav class="tabs" aria-label="Secciones"><a href="index.html">Mercados</a><a href="crypto.html">Cripto</a><a href="backtester.html">Backtester</a><a href="apertura.html">Apertura</a><a href="soldados.html">Soldados</a><a href="patrones.html">Patrones</a><a href="valoracion.html">Valoración</a><a href="escaner.html">Escáner</a><a href="escaner.html?m=cripto">Escáner cripto</a><a href="estrategias.html">Estrategias</a><a href="opciones.html">Opciones</a><a href="robot.html">Robot</a><a href="generador.html" aria-current="page">Generador</a></nav>
+</header>
+<main>
+  <div class="panel">
+    <h2>Generador de estrategias <span class="count" id="sym">XAUUSD H1</span></h2>
+    <p class="sub" id="upd">Cargando…</p>
+    <div class="flow">
+      <div class="node" id="nC"><b>Construir</b><span id="nCs">reglas al azar</span></div><div class="link"></div>
+      <div class="node" id="nT"><b>Testear</b><span id="nTs">5 pruebas</span></div><div class="link"></div>
+      <div class="node" id="nP"><b>Pool</b><span id="nPs">0</span></div>
+    </div>
+    <div class="loop" id="loop">Repetir hasta 500 en el pool · máximo 1000 h</div>
+    <div class="soon"><span>Próximamente:</span><span>Seleccionar</span><span>Portfolio</span><span>Cuenta demo</span><span>Agente IA</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Estado</h2>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <div class="note" id="explica">
+    <strong>Cómo leerlo.</strong> Los resultados van en R: 1 R es lo que se arriesga hasta el stop, ya descontado el coste
+    (diferencial y comisión). Arriesgando un 1 % por operación, 10 R son más o menos un 10 %.
+    <strong>Muestra</strong> son los años con los que se construye, <strong>fuera de muestra</strong> los que se usan en las pruebas y
+    la <strong>reserva</strong> el último año, que no mira ninguna prueba: es el examen honesto. <strong>Desde el alta</strong> es lo que ha hecho
+    después de entrar en el pool. La tanda de <strong>oro barajado</strong> busca estrategias en las mismas velas desordenadas, donde no hay
+    ningún patrón real: lo que aprueba allí es suerte. Si en el oro de verdad no aprueban bastantes más por millón, desconfía del pool.
+  </div>
+
+  <div class="panel">
+    <h2>Pool <span class="count" id="pc">0</span></h2>
+    <div class="chips" id="fdir">
+      <span class="chip on" data-v="0">Todas</span><span class="chip" data-v="1">Compras</span><span class="chip" data-v="-1">Ventas</span>
+    </div>
+    <div class="tools">
+      <label class="chk"><input type="checkbox" id="fres"> Solo con reserva positiva</label>
+      <input type="search" id="q" placeholder="Buscar en las reglas (RSI, media, Londres…)">
+    </div>
+    <div class="wrap">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="dir">Lado</th><th data-k="rule">Reglas</th>
+          <th class="num" data-k="ops">Ops.</th><th class="num" data-k="pf">FB</th><th class="num" data-k="rano">R/año</th>
+          <th class="num" data-k="dd">Caída R</th><th class="num" data-k="retdd">R / caída</th>
+          <th class="num" data-k="fpf">FB fuera</th><th class="num" data-k="res">Reserva R</th><th class="num" data-k="alta">Desde alta R</th>
+          <th>Curva</th>
+        </tr></thead>
+        <tbody id="tb"><tr><td colspan="11" class="empty">Sin estrategias todavía.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:8px">FB = factor de beneficio (ganado entre perdido). R/año, caída y R / caída son de muestra y fuera de muestra juntos.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Últimas vueltas</h2>
+    <div class="wrap" style="max-height:340px"><table><thead><tr>
+      <th>Fecha</th><th class="num">Tandas</th><th class="num">Intentos</th><th class="num">Construir</th><th class="num">Aprobadas</th>
+      <th class="num">Por millón</th><th class="num">Barajado por millón</th><th class="num">Nuevas</th><th class="num">Horas</th>
+    </tr></thead><tbody id="vl"><tr><td colspan="9" class="empty">Aún no ha terminado ninguna vuelta.</td></tr></tbody></table></div>
+    <p class="sub" style="margin-top:8px">Se lanza sola cada noche desde GitHub Actions (workflow «Generador de estrategias»). Para lanzarla a mano: Actions, Run workflow.</p>
+  </div>
+</main>
+<footer>Atalaya · Generador. Resultados de backtest: no garantizan nada en el futuro.</footer>
+
+<div class="drawer-bg" id="dbg"></div>
+<aside class="drawer" id="dr"><div class="dh"><h3 id="dt">Estrategia</h3><button class="x" id="dx">✕</button></div><div id="dc"></div></aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const nf=(x,d=0)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const cls=x=>x>0?'up':x<0?'dn':'mut';
+let POOL=[],EST={},sortK='retdd',sortD=-1,fdir=0;
+const PTN={fuera_de_muestra:'Fuera de muestra',costes_x2:'Costes al doble',vecinos:'Parámetros vecinos',anos:'Estabilidad por años',monte_carlo:'Monte Carlo'};
+
+async function load(){
+  const bust='?t='+Date.now();
+  try{
+    const [e,p]=await Promise.all([fetch('data/generador/estado.json'+bust).then(r=>r.ok?r.json():{}),
+                                   fetch('data/generador/pool.json'+bust).then(r=>r.ok?r.json():{estrategias:[]})]);
+    EST=e||{}; POOL=(p&&p.estrategias)||[]; window.PDOC=p||{};
+  }catch(err){EST={};POOL=[];}
+  render();
+}
+
+function render(){
+  const t=EST.totales||{}, d=EST.datos||{};
+  $('#upd').textContent=EST.actualizado?('Actualizado '+new Date(EST.actualizado.replace('Z',':00Z')).toLocaleString('es-ES')+
+     (EST.completo?' · completado':' · en marcha')):'La primera vuelta todavía no ha terminado.';
+  const obj=EST.objetivo_pool||500, mh=EST.max_horas||1000;
+  $('#loop').textContent=`Repetir hasta ${obj} en el pool · máximo ${nf(mh)} h`;
+  $('#nPs').textContent=`${d.simbolo||'XAUUSD'} ${d.marco||'H1'} · ${POOL.length}`;
+  const last=(EST.vueltas||[])[0];
+  if(last){$('#nCs').textContent=`última vuelta: ${nf(last.real.intentos)} intentos`;$('#nTs').textContent=`${nf(last.real.construir)} probadas · ${nf(last.real.aprobadas)} aprobadas`;}
+  if(!EST.completo&&EST.actualizado)$('#nT').classList.add('run');
+  const pm=(a,i)=>i?a/i*1e6:null;
+  const real=pm(t.aprobadas||0,t.intentos), ruido=pm(t.ruido_aprobadas||0,t.ruido_intentos);
+  let ventaja='–', vs='';
+  if(real!=null&&ruido!=null){ ventaja = ruido>0? nf(real/ruido,1)+' veces' : (real>0?'sin rival':'–'); vs=`${nf(real,1)} frente a ${nf(ruido,1)} por millón`; }
+  const k=[
+    ['Pool',`${POOL.length} / ${obj}`,'',POOL.length/obj],
+    ['Horas de cálculo',`${nf(t.horas||0,1)} / ${nf(mh)}`,`${nf(t.vueltas||0)} vueltas`,(t.horas||0)/mh],
+    ['Intentos',nf(t.intentos||0),`${nf(t.construir||0)} pasaron a pruebas`],
+    ['Ventaja sobre el azar',ventaja,vs||'aprobadas por millón: oro real frente a barajado'],
+    ['Datos',d.fuente?d.fuente.split(' (')[0]:'–',d.desde?`${d.desde} a ${(d.hasta||'').slice(0,10)} · ${nf(d.velas)} velas`:'' ],
+    ['Cortes',EST.cortes?`fuera ${EST.cortes.fuera_de_muestra.slice(0,4)}`:'–',EST.cortes?`reserva desde ${EST.cortes.reserva}`:''],
+  ];
+  $('#kpis').innerHTML=k.map(([l,v,s,p])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||''}</div>${p!=null?`<div class="prog"><i style="width:${Math.min(100,p*100)}%"></i></div>`:''}</div>`).join('');
+  $('#vl').innerHTML=(EST.vueltas||[]).map(v=>`<tr><td>${v.fecha.replace('T',' ').replace('Z','')}</td><td class="num">${v.tandas}+${v.tandas_ruido}</td>
+     <td class="num">${nf(v.real.intentos)}</td><td class="num">${nf(v.real.construir)}</td><td class="num">${nf(v.real.aprobadas)}</td>
+     <td class="num">${v.real.intentos?nf(v.real.aprobadas/v.real.intentos*1e6,1):'–'}</td>
+     <td class="num">${v.ruido.intentos?nf(v.ruido.aprobadas/v.ruido.intentos*1e6,1):'–'}</td>
+     <td class="num">${nf(v.nuevas_en_pool)}</td><td class="num">${nf(v.horas,2)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Aún no ha terminado ninguna vuelta.</td></tr>';
+  table();
+}
+
+function row(s){return{dir:s.g.dir,rule:s.condiciones.join(' · '),ops:s.conjunto.ops,pf:s.conjunto.pf,rano:s.conjunto.r_ano,dd:s.conjunto.dd,
+  retdd:s.ret_dd,fpf:s.fuera.pf,res:s.reserva.r,alta:s.desde_alta?s.desde_alta.r:null};}
+function table(){
+  const q=$('#q').value.trim().toLowerCase(), fr=$('#fres').checked;
+  let L=POOL.filter(s=>(!fdir||s.g.dir==fdir)&&(!fr||s.reserva.r>0)&&(!q||(s.entrada+' '+s.salida).toLowerCase().includes(q)));
+  L.sort((a,b)=>{const x=row(a)[sortK],y=row(b)[sortK];return (x>y?1:x<y?-1:0)*sortD;});
+  $('#pc').textContent=L.length+(L.length!=POOL.length?' de '+POOL.length:'');
+  document.querySelectorAll('#tbl th').forEach(th=>th.removeAttribute('data-dir'));
+  const th=document.querySelector(`#tbl th[data-k="${sortK}"]`); if(th)th.dataset.dir=sortD>0?'asc':'desc';
+  if(!L.length){$('#tb').innerHTML=`<tr><td colspan="11" class="empty">${POOL.length?'Ninguna cumple el filtro.':'Sin estrategias todavía.'}</td></tr>`;return;}
+  $('#tb').innerHTML=L.slice(0,500).map((s,i)=>{const r=row(s);return `<tr data-id="${s.id}">
+    <td><span class="tag" style="color:${s.g.dir>0?'#86efac':'#fca5a5'}">${s.direccion}</span></td>
+    <td class="rule"><span class="tk">${s.condiciones.join(' · ')}</span><br><span class="mut">${s.salida}</span></td>
+    <td class="num">${r.ops}</td><td class="num">${nf(r.pf,2)}</td><td class="num ${cls(r.rano)}">${nf(r.rano,1)}</td>
+    <td class="num">${nf(r.dd,1)}</td><td class="num">${nf(r.retdd,1)}</td><td class="num">${nf(r.fpf,2)}</td>
+    <td class="num ${cls(r.res)}">${nf(r.res,1)}</td><td class="num ${cls(r.alta)}">${r.alta==null?'–':nf(r.alta,1)}</td>
+    <td><canvas class="spark" width="220" height="56"></canvas></td></tr>`}).join('');
+  document.querySelectorAll('#tb tr').forEach(tr=>{const s=POOL.find(x=>x.id==tr.dataset.id);if(!s)return;
+    drawCurve(tr.querySelector('canvas'),s,true); tr.onclick=()=>open(s);});
+}
+
+function drawCurve(cv,s,mini){
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,v=s.curva||[];if(!v.length)return;
+  c.clearRect(0,0,W,H);
+  const mn=Math.min(0,...v),mx=Math.max(0,...v),pad=mini?3:34,yy=x=>H-pad-(x-mn)/((mx-mn)||1)*(H-2*pad),xx=i=>pad+i/(v.length-1)*(W-2*pad);
+  const P=window.PDOC||{},t0=P.curva_desde,t1=P.curva_hasta;
+  if(t0&&t1&&P.cortes){[['fuera_de_muestra','fuera'],['reserva','reserva']].forEach(([k,lab])=>{
+    const ts=Date.parse(P.cortes[k]+'T00:00:00Z')/1000, x=pad+(ts-t0)/(t1-t0)*(W-2*pad);
+    c.strokeStyle='#3b4a66';c.setLineDash([3,3]);c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();c.setLineDash([]);
+    if(!mini){c.fillStyle='#8a96ad';c.font='22px system-ui';c.fillText(lab,x+5,24);}});}
+  c.strokeStyle='#253049';c.beginPath();c.moveTo(pad,yy(0));c.lineTo(W-pad,yy(0));c.stroke();
+  c.strokeStyle=v[v.length-1]>=0?'#22c55e':'#ef4444';c.lineWidth=mini?1.6:2;c.beginPath();
+  v.forEach((y,i)=>i?c.lineTo(xx(i),yy(y)):c.moveTo(xx(i),yy(y)));c.stroke();
+  if(!mini){c.fillStyle='#8a96ad';c.font='22px system-ui';c.fillText(nf(mx,0)+' R',2,yy(mx)+8);
+    if(t0){c.fillText(new Date(t0*1000).getFullYear(),pad,H-3);c.fillText(new Date(t1*1000).getFullYear(),W-pad-50,H-3);}}
+}
+
+function open(s){
+  $('#dt').textContent=s.direccion+' · oro H1';
+  const segs=[['Muestra',s.muestra],['Fuera de muestra',s.fuera],['Reserva',s.reserva],['Desde el alta',s.desde_alta]];
+  const yrs=Object.entries(s.por_ano||{}), my=Math.max(1,...yrs.map(([,v])=>Math.abs(v)));
+  const pr=s.pruebas||{};
+  $('#dc').innerHTML=`
+   <div class="blk"><h4>Reglas</h4><p style="margin:0 0 6px">${s.entrada}</p><p style="margin:0" class="mut">${s.salida}</p>
+     <p class="mut" style="margin:8px 0 0;font-size:12px">En el pool desde ${s.alta.replace('T',' ').replace('Z','')} UTC${s.abierta?' · operación abierta ahora':''}${s.ultima_entrada?' · última entrada '+new Date(s.ultima_entrada*1000).toLocaleString('es-ES'):''}</p></div>
+   <div class="blk"><h4>Curva en R</h4><canvas id="bigc" width="1000" height="360" style="width:100%;height:auto"></canvas></div>
+   <div class="blk"><h4>Por tramos</h4><table class="seg"><tr><th></th><th class="num">Ops.</th><th class="num">R</th><th class="num">FB</th><th class="num">Aciertos</th><th class="num">Caída</th><th class="num">R/año</th></tr>
+     ${segs.map(([n,x])=>x?`<tr><td>${n}</td><td class="num">${x.ops}</td><td class="num ${cls(x.r)}">${nf(x.r,1)}</td><td class="num">${nf(x.pf,2)}</td><td class="num">${nf(x.aciertos,0)} %</td><td class="num">${nf(x.dd,1)}</td><td class="num">${nf(x.r_ano,1)}</td></tr>`:`<tr><td>${n}</td><td colspan="6" class="mut">sin datos aún</td></tr>`).join('')}</table></div>
+   <div class="blk"><h4>Por años (R)</h4>${yrs.map(([y,v])=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin:2px 0"><span style="width:34px" class="mut">${y}</span>
+     <span style="flex:1;position:relative;height:10px"><i style="position:absolute;top:0;bottom:0;${v>=0?'left:50%':'right:50%'};width:${Math.abs(v)/my*50}%;background:${v>=0?'#22c55e':'#ef4444'};border-radius:2px"></i></span>
+     <span style="width:46px;text-align:right" class="${cls(v)}">${nf(v,1)}</span></div>`).join('')}</div>
+   <div class="blk"><h4>Pruebas al entrar en el pool</h4><ul class="chk">${Object.keys(PTN).map(k=>{const p=pr[k];if(!p)return '';
+     let txt='';if(k=='fuera_de_muestra')txt=`${p.ops} ops., FB ${nf(p.pf,2)}, ${nf(p.r,1)} R${p.t!=null?', t '+nf(p.t,1):''}`;
+     if(k=='costes_x2')txt=`FB ${nf(p.pf,2)}, ${nf(p.r,1)} R`; if(k=='vecinos')txt=`${p.buenos} de ${p.total} variantes siguen ganando`;
+     if(k=='anos')txt=`${p.positivos} de ${p.total} años positivos`; if(k=='monte_carlo')txt=`en el peor 5 %: ${nf(p.r_peor,1)} R, caída ${nf(p.dd_peor,1)} R`;
+     return `<li><span class="${p.ok?'ok':'ko'}">${p.ok?'✔':'✘'}</span> ${PTN[k]}: <span class="mut">${txt}</span></li>`}).join('')}</ul></div>`;
+  drawCurve($('#bigc'),s,false);
+  $('#dr').classList.add('open');$('#dbg').classList.add('open');
+}
+const close=()=>{$('#dr').classList.remove('open');$('#dbg').classList.remove('open');};
+$('#dx').onclick=close;$('#dbg').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+document.querySelectorAll('#tbl th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=(sortK==k)?-sortD:-1;sortK=k;table();});
+document.querySelectorAll('#fdir .chip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('#fdir .chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');fdir=+ch.dataset.v;table();});
+$('#fres').onchange=table;$('#q').oninput=table;
+load();setInterval(load,5*60*1000);
+</script>
+<script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
