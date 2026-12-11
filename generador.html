@@ -114,6 +114,7 @@ footer a{color:var(--mut)}
 .node.run{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
 .link{width:34px;height:2px;background:var(--mut);position:relative}
 .link::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--mut);border-right:0}
+@media (max-width:600px){.flow{flex-direction:column;align-items:stretch;gap:0}.node{min-width:0}.link{width:2px;height:16px;margin-left:24px}.link::after{right:-4px;top:auto;bottom:-4px;border:5px solid transparent;border-top:7px solid var(--mut);border-bottom:0}}
 .loop{margin-top:8px;font-size:12px;color:var(--mut);border:1px dashed var(--line);border-radius:999px;padding:3px 12px;display:inline-block}
 .soon{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .soon span{font-size:12px;color:var(--mut);border:1px dashed var(--line);border-radius:8px;padding:4px 10px}
