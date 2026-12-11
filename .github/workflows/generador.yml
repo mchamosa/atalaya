@@ -53,7 +53,10 @@ jobs:
           mf = Path("data/generador/oro/meta.json")
           meta = json.loads(mf.read_text()) if mf.exists() else {}
           # solo se construye con el histórico completo (si faltan meses, se completan en la próxima vuelta)
-          listo = bool(meta) and not meta.get("huecos") and meta.get("desde", "9999") <= "2016-01-01"
+          # vale con huecos sueltos en medio; hace falta empezar antes de 2016 y llegar hasta esta semana
+          from datetime import datetime, timedelta
+          reciente = (datetime.utcnow() - timedelta(days=5)).strftime("%Y-%m-%d")
+          listo = bool(meta) and meta.get("desde", "9999") <= "2016-01-01" and meta.get("hasta", "") >= reciente
           n = max(1, min(19, int("${{ inputs.tareas }}" or 10)))
           m = max(1, min(330, int(float("${{ inputs.minutos }}" or 30))))
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
