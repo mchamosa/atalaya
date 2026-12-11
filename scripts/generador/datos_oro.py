@@ -34,11 +34,14 @@ S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0 (Atalaya)"
 
 
-def get_bi5(url: str) -> bytes | None:
-    """Devuelve el contenido descomprimido, b'' si el fichero está vacío y None si no existe."""
-    for intento in range(4):
+ERR = "error"
+
+
+def get_bi5(url: str):
+    """Contenido descomprimido; b'' si está vacío; None si no existe (404); ERR si la red falla."""
+    for intento in range(3):
         try:
-            r = S.get(url, timeout=30)
+            r = S.get(url, timeout=(10, 30))
             if r.status_code == 404:
                 return None
             if r.status_code == 200:
@@ -47,8 +50,8 @@ def get_bi5(url: str) -> bytes | None:
                 return lzma.decompress(r.content)
         except Exception as e:  # red o fichero corrupto
             print("  aviso", url, e, file=sys.stderr)
-        time.sleep(1.5 * (intento + 1))
-    return None
+        time.sleep(3 * (intento + 1))
+    return ERR
 
 
 def parse(raw: bytes, t0: int) -> list[tuple]:
@@ -100,14 +103,16 @@ def decode(recs: list[tuple]) -> list[list]:
 def month_hours(y: int, m: int) -> list[list] | None:
     t0 = int(datetime(y, m, 1, tzinfo=UTC).timestamp())
     raw = get_bi5(f"{BASE}/{y}/{m - 1:02d}/BID_candles_hour_1.bi5")
-    if raw is None:
-        return None
+    if raw is None or raw == ERR:
+        return raw
     return decode(parse(raw, t0))
 
 
 def day_to_hours(y: int, m: int, d: int) -> list[list]:
     t0 = int(datetime(y, m, d, tzinfo=UTC).timestamp())
     raw = get_bi5(f"{BASE}/{y}/{m - 1:02d}/{d:02d}/BID_candles_min_1.bi5")
+    if raw == ERR:
+        return ERR
     if not raw:
         return []
     mins = decode(parse(raw, t0))
@@ -170,8 +175,14 @@ def main() -> int:
 
     years: dict[int, dict[int, list]] = {}
     fetched = 0
+    huecos: list[str] = []
+    deadline = time.time() + 20 * 60          # no bloquear la vuelta: lo que falte, en la siguiente
     y, m = y0, m0
     while (y, m) <= (now.year, now.month):
+        if time.time() > deadline:
+            huecos.append(f"{y}-{m:02d}")
+            print(f"{y}-{m:02d} y siguientes: sin tiempo, quedan para la próxima vuelta", flush=True)
+            break
         bars = None
         if (y, m) != (now.year, now.month):
             bars = month_hours(y, m)
@@ -179,21 +190,28 @@ def main() -> int:
             bars = []
             d = datetime(y, m, 1, tzinfo=UTC)
             while d.month == m and d.date() <= now.date():
-                bars += day_to_hours(d.year, d.month, d.day)
+                b = day_to_hours(d.year, d.month, d.day)
+                if b == ERR:
+                    bars = ERR
+                    break
+                bars += b
                 d += timedelta(days=1)
                 time.sleep(0.15)
-        if bars:
+        if bars == ERR:
+            huecos.append(f"{y}-{m:02d}")
+            print(f"{y}-{m:02d}: la red falla, queda para la próxima vuelta", flush=True)
+        elif bars:
             fetched += len(bars)
             yb = years.setdefault(y, load_year(y))
             for b in bars:
                 yb[b[0]] = b
-            print(f"{y}-{m:02d}: {len(bars)} velas")
+            print(f"{y}-{m:02d}: {len(bars)} velas", flush=True)
         else:
-            print(f"{y}-{m:02d}: sin datos")
+            print(f"{y}-{m:02d}: sin datos", flush=True)
         m += 1
         if m == 13:
             y, m = y + 1, 1
-        time.sleep(0.2)
+        time.sleep(0.3)
 
     source = "Dukascopy (XAUUSD, BID)"
     if fetched == 0 and not existing:
@@ -218,7 +236,9 @@ def main() -> int:
         "desde": datetime.fromtimestamp(min(first), UTC).strftime("%Y-%m-%d"),
         "hasta": datetime.fromtimestamp(t_last, UTC).strftime("%Y-%m-%d %H:%M"),
         "velas": total,
-        "ultimo_mes": datetime.fromtimestamp(t_last, UTC).strftime("%Y-%m"),
+        # la próxima vuelta empieza en el primer hueco (o en el último mes con datos)
+        "ultimo_mes": huecos[0] if huecos else datetime.fromtimestamp(t_last, UTC).strftime("%Y-%m"),
+        "huecos": huecos,
         "actualizado": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     meta_f.write_text(json.dumps(meta, ensure_ascii=False, indent=1))

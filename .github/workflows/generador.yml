@@ -29,6 +29,7 @@ jobs:
     timeout-minutes: 30
     outputs:
       completo: ${{ steps.estado.outputs.completo }}
+      listo: ${{ steps.estado.outputs.listo }}
       matriz: ${{ steps.estado.outputs.matriz }}
       tareas: ${{ steps.estado.outputs.tareas }}
       minutos: ${{ steps.estado.outputs.minutos }}
@@ -41,7 +42,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -q requests yfinance pandas
       - name: Descargar oro H1
-        run: python scripts/generador/datos_oro.py
+        run: python -u scripts/generador/datos_oro.py
       - name: Estado y reparto
         id: estado
         run: |
@@ -49,18 +50,24 @@ jobs:
           import json, os
           from pathlib import Path
           e = json.loads(Path("data/generador/estado.json").read_text()) if Path("data/generador/estado.json").exists() else {}
+          mf = Path("data/generador/oro/meta.json")
+          meta = json.loads(mf.read_text()) if mf.exists() else {}
+          # solo se construye con el histórico completo (si faltan meses, se completan en la próxima vuelta)
+          listo = bool(meta) and not meta.get("huecos") and meta.get("desde", "9999") <= "2016-01-01"
           n = max(1, min(19, int("${{ inputs.tareas }}" or 10)))
           m = max(1, min(330, int(float("${{ inputs.minutos }}" or 30))))
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"completo={'true' if e.get('completo') else 'false'}\n")
+              fh.write(f"listo={'true' if listo else 'false'}\n")
               fh.write("matriz=" + json.dumps(list(range(n + 1))) + "\n")   # la 0 es la de oro barajado
               fh.write(f"tareas={n}\nminutos={m}\n")
-          print("completo:", e.get("completo"), "tareas:", n, "minutos:", m)
+          print("completo:", e.get("completo"), "datos listos:", listo, meta.get("huecos"), "tareas:", n, "minutos:", m)
           EOF
       - name: Guardar datos
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d data/generador/oro ] || exit 0
           rm -rf /tmp/oro && cp -r data/generador/oro /tmp/oro
           for i in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
@@ -79,7 +86,7 @@ jobs:
 
   construir:
     needs: datos
-    if: needs.datos.outputs.completo != 'true'
+    if: needs.datos.outputs.completo != 'true' && needs.datos.outputs.listo == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
@@ -113,7 +120,7 @@ jobs:
 
   pool:
     needs: [datos, construir]
-    if: always() && needs.datos.result == 'success' && needs.datos.outputs.completo != 'true'
+    if: always() && needs.datos.result == 'success' && needs.datos.outputs.completo != 'true' && needs.datos.outputs.listo == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
