@@ -163,57 +163,84 @@ def yahoo_fallback() -> list[list]:
     return out
 
 
+def fetch_month(y: int, m: int, now: datetime):
+    """Velas del mes; [] si no hay datos; ERR si la red falla."""
+    bars = None
+    if (y, m) != (now.year, now.month):
+        bars = month_hours(y, m)
+        if bars == ERR:
+            return ERR
+    if bars is None:   # mes en curso o fichero mensual aún no publicado: por días
+        bars = []
+        d = datetime(y, m, 1, tzinfo=UTC)
+        while d.month == m and d.date() <= now.date():
+            b = day_to_hours(d.year, d.month, d.day)
+            if b == ERR:
+                return ERR
+            bars += b
+            d += timedelta(days=1)
+    return bars
+
+
 def main() -> int:
+    from concurrent.futures import ThreadPoolExecutor, as_completed
     now = datetime.now(UTC)
-    existing = sorted(int(p.stem) for p in OUT.glob("*.csv")) if OUT.exists() else []
     meta_f = OUT / "meta.json"
     meta = json.loads(meta_f.read_text()) if meta_f.exists() else {}
-    if existing and meta.get("ultimo_mes"):
-        y0, m0 = map(int, meta["ultimo_mes"].split("-"))
-    else:
-        y0, m0 = START_YEAR, 1
-
-    years: dict[int, dict[int, list]] = {}
-    fetched = 0
-    huecos: list[str] = []
-    deadline = time.time() + 20 * 60          # no bloquear la vuelta: lo que falte, en la siguiente
-    y, m = y0, m0
+    todos = []
+    y, m = START_YEAR, 1
     while (y, m) <= (now.year, now.month):
-        if time.time() > deadline:
-            huecos.append(f"{y}-{m:02d}")
-            print(f"{y}-{m:02d} y siguientes: sin tiempo, quedan para la próxima vuelta", flush=True)
-            break
-        bars = None
-        if (y, m) != (now.year, now.month):
-            bars = month_hours(y, m)
-        if bars is None:   # mes en curso o fichero mensual aún no publicado: por días
-            bars = []
-            d = datetime(y, m, 1, tzinfo=UTC)
-            while d.month == m and d.date() <= now.date():
-                b = day_to_hours(d.year, d.month, d.day)
-                if b == ERR:
-                    bars = ERR
-                    break
-                bars += b
-                d += timedelta(days=1)
-                time.sleep(0.15)
-        if bars == ERR:
-            huecos.append(f"{y}-{m:02d}")
-            print(f"{y}-{m:02d}: la red falla, queda para la próxima vuelta", flush=True)
-        elif bars:
-            fetched += len(bars)
-            yb = years.setdefault(y, load_year(y))
-            for b in bars:
-                yb[b[0]] = b
-            print(f"{y}-{m:02d}: {len(bars)} velas", flush=True)
-        else:
-            print(f"{y}-{m:02d}: sin datos", flush=True)
+        todos.append(f"{y}-{m:02d}")
         m += 1
         if m == 13:
             y, m = y + 1, 1
-        time.sleep(0.3)
+    if "meses_ok" in meta:
+        ok = set(meta["meses_ok"])
+    else:   # primera vez con este formato: vale lo guardado salvo los huecos anotados
+        ok = set()
+        for f in OUT.glob("*.csv") if OUT.exists() else []:
+            for t in load_year(int(f.stem)):
+                ok.add(datetime.fromtimestamp(t, UTC).strftime("%Y-%m"))
+        ok -= set(meta.get("huecos", []))
+    cur = f"{now.year}-{now.month:02d}"
+    prev = todos[-2] if len(todos) > 1 else cur
+    ok.discard(cur); ok.discard(prev)          # el mes en curso y el anterior se refrescan siempre
+    pend = [k for k in reversed(todos) if k not in ok]   # de lo más reciente a lo más antiguo
+    print(f"Meses pendientes: {len(pend)} de {len(todos)}", flush=True)
+
+    years: dict[int, dict[int, list]] = {}
+    fetched = 0
+    deadline = time.time() + 22 * 60
+    # el formato se detecta con el primer mes (en serie) y luego se baja en paralelo
+    pool = ThreadPoolExecutor(max_workers=6)
+    futs = {}
+    for k in pend:
+        yy, mm = map(int, k.split("-"))
+        futs[pool.submit(lambda a=yy, b=mm: None if time.time() > deadline else fetch_month(a, b, now))] = k
+    for f in as_completed(futs):
+        k = futs[f]
+        try:
+            bars = f.result()
+        except Exception as e:
+            print(k, "error", e, flush=True)
+            continue
+        if bars is None:
+            continue      # sin tiempo
+        if bars == ERR:
+            print(f"{k}: la red falla, queda para la próxima vuelta", flush=True)
+            continue
+        yy = int(k[:4])
+        if bars:
+            fetched += len(bars)
+            yb = years.setdefault(yy, load_year(yy))
+            for b in bars:
+                yb[b[0]] = b
+        ok.add(k)
+        print(f"{k}: {len(bars)} velas", flush=True)
+    pool.shutdown(wait=True)
 
     source = "Dukascopy (XAUUSD, BID)"
+    existing = list(OUT.glob("*.csv")) if OUT.exists() else []
     if fetched == 0 and not existing:
         print("Dukascopy no responde: uso el respaldo de Yahoo (GC=F, 730 días)")
         source = "Yahoo Finance (futuro GC=F, 730 días)"
@@ -230,19 +257,16 @@ def main() -> int:
         return 1
     first = load_year(int(files[0].stem)); last = load_year(int(files[-1].stem))
     total = sum(sum(1 for _ in f.open()) - 1 for f in files)
-    t_last = max(last) if last else 0
+    huecos = [k for k in todos if k not in ok]
     meta = {
-        "simbolo": "XAUUSD", "marco": "H1", "fuente": meta.get("fuente", source) if fetched == 0 else source,
+        "simbolo": "XAUUSD", "marco": "H1", "fuente": source if fetched or not meta.get("fuente") else meta["fuente"],
         "desde": datetime.fromtimestamp(min(first), UTC).strftime("%Y-%m-%d"),
-        "hasta": datetime.fromtimestamp(t_last, UTC).strftime("%Y-%m-%d %H:%M"),
-        "velas": total,
-        # la próxima vuelta empieza en el primer hueco (o en el último mes con datos)
-        "ultimo_mes": huecos[0] if huecos else datetime.fromtimestamp(t_last, UTC).strftime("%Y-%m"),
-        "huecos": huecos,
-        "actualizado": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "hasta": datetime.fromtimestamp(max(last), UTC).strftime("%Y-%m-%d %H:%M"),
+        "velas": total, "huecos": huecos, "meses_ok": sorted(ok),
+        "actualizado": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     meta_f.write_text(json.dumps(meta, ensure_ascii=False, indent=1))
-    print(json.dumps(meta, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in meta.items() if k != "meses_ok"}, ensure_ascii=False))
     return 0
 
 
