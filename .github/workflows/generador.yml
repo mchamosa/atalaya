@@ -1,0 +1,151 @@
+name: Generador de estrategias (oro H1)
+
+# Una vuelta: baja los datos de oro, lanza las tandas en paralelo (Construir + Testear),
+# una tanda extra sobre oro barajado para medir la suerte, y junta lo aprobado en el pool.
+# Se repite cada noche hasta tener el pool lleno o agotar las horas (data/generador/config.json).
+
+on:
+  schedule:
+    - cron: "23 22 * * *"   # 23:23 en Madrid en invierno
+  workflow_dispatch:
+    inputs:
+      tareas:
+        description: "Tandas reales en paralelo (máx. 19)"
+        default: "10"
+      minutos:
+        description: "Minutos máximos por tanda"
+        default: "30"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generador
+  cancel-in-progress: false
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      completo: ${{ steps.estado.outputs.completo }}
+      matriz: ${{ steps.estado.outputs.matriz }}
+      tareas: ${{ steps.estado.outputs.tareas }}
+      minutos: ${{ steps.estado.outputs.minutos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests yfinance pandas
+      - name: Descargar oro H1
+        run: python scripts/generador/datos_oro.py
+      - name: Estado y reparto
+        id: estado
+        run: |
+          python - <<'EOF'
+          import json, os
+          from pathlib import Path
+          e = json.loads(Path("data/generador/estado.json").read_text()) if Path("data/generador/estado.json").exists() else {}
+          n = max(1, min(19, int("${{ inputs.tareas }}" or 10)))
+          m = max(1, min(330, int(float("${{ inputs.minutos }}" or 30))))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"completo={'true' if e.get('completo') else 'false'}\n")
+              fh.write("matriz=" + json.dumps(list(range(n + 1))) + "\n")   # la 0 es la de oro barajado
+              fh.write(f"tareas={n}\nminutos={m}\n")
+          print("completo:", e.get("completo"), "tareas:", n, "minutos:", m)
+          EOF
+      - name: Guardar datos
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/oro && cp -r data/generador/oro /tmp/oro
+          for i in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            mkdir -p data/generador && rm -rf data/generador/oro && cp -r /tmp/oro data/generador/oro
+            git add data/generador/oro
+            git diff --cached --quiet && break
+            git commit -m "Generador: datos de oro $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push && break
+            sleep 10
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oro
+          path: data/generador/oro
+          retention-days: 2
+
+  construir:
+    needs: datos
+    if: needs.datos.outputs.completo != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 12        # deja sitio a los demás workflows de Atalaya
+      matrix:
+        tanda: ${{ fromJSON(needs.datos.outputs.matriz) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy numba
+      - uses: actions/download-artifact@v4
+        with:
+          name: oro
+          path: data/generador/oro
+      - name: Construir y testear
+        run: |
+          EXTRA=""
+          if [ "${{ matrix.tanda }}" = "0" ]; then EXTRA="--ruido"; fi
+          python scripts/generador/construir.py --tanda ${{ matrix.tanda }} --de ${{ needs.datos.outputs.tareas }} \
+            --minutos ${{ needs.datos.outputs.minutos }} --salida candidatas-${{ matrix.tanda }}.json $EXTRA
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidatas-${{ matrix.tanda }}
+          path: candidatas-${{ matrix.tanda }}.json
+          retention-days: 2
+
+  pool:
+    needs: [datos, construir]
+    if: always() && needs.datos.result == 'success' && needs.datos.outputs.completo != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy numba
+      - uses: actions/download-artifact@v4
+        with:
+          name: oro
+          path: data/generador/oro
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: candidatas-*
+          path: /tmp/tandas
+          merge-multiple: true
+      - name: Juntar en el pool
+        run: python scripts/generador/fusionar.py --entrada /tmp/tandas
+      - name: Guardar pool
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/salida && cp data/generador/pool.json data/generador/estado.json /tmp/salida/
+          for i in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            cp /tmp/salida/* data/generador/
+            git add data/generador/pool.json data/generador/estado.json
+            git diff --cached --quiet && break
+            git commit -m "Generador: pool $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push && break
+            sleep 10
+          done

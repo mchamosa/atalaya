@@ -1,0 +1,39 @@
+{
+ "simbolo": "XAUUSD",
+ "marco": "H1",
+ "objetivo_pool": 500,
+ "max_horas": 1000,
+ "intentos_por_vuelta": 100000000,
+ "coste_usd_onza": 0.35,
+ "fuera_de_muestra_anos": 4,
+ "reserva_meses": 12,
+ "construir": {
+  "min_ops": 100,
+  "min_pf": 1.25,
+  "min_esperanza_r": 0.08,
+  "min_ret_dd": 4.0,
+  "min_t": 3.0
+ },
+ "pruebas": {
+  "fuera_de_muestra": {
+   "min_ops": 30,
+   "min_pf": 1.2,
+   "min_t": 2.0
+  },
+  "costes_x2": {
+   "min_pf": 1.1
+  },
+  "vecinos": {
+   "min_fraccion": 0.66,
+   "min_pf": 1.05
+  },
+  "anos": {
+   "min_fraccion": 0.6,
+   "min_ops_ano": 5
+  },
+  "monte_carlo": {
+   "simulaciones": 300,
+   "percentil": 5
+  }
+ }
+}

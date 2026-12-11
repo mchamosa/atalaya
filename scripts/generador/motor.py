@@ -1,0 +1,525 @@
+"""
+Atalaya · Generador · motor común: datos, biblioteca de señales, simulación y pruebas.
+
+Una estrategia es un diccionario pequeño (el "genoma"):
+    {"dir": 1 | -1, "c": [índices de señales], "sl": i, "tp": i, "mb": i}
+- Entra en la apertura de la vela siguiente cuando TODAS las señales se cumplen al cierre.
+- Stop y objetivo en múltiplos del ATR(14) de la vela de la señal; cierre forzoso tras "mb" velas.
+- Una sola posición a la vez. Si en la misma vela se tocan stop y objetivo, cuenta el stop.
+Los resultados van en R (1 R = lo que se arriesga hasta el stop) con el coste descontado.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+try:
+    from numba import njit
+except ImportError:  # funciona sin numba, pero muchísimo más lento
+    def njit(*a, **k):
+        if a and callable(a[0]):
+            return a[0]
+        return lambda f: f
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = Path(os.environ.get("GEN_DATA") or ROOT / "data" / "generador")
+UTC = timezone.utc
+
+SL_OPTS = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0]
+TP_OPTS = [1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 0.0]        # 0 = sin objetivo
+MB_OPTS = [6, 12, 24, 48, 96, 240]                   # velas máximas en la operación
+
+
+# ---------------------------------------------------------------- datos
+def load_bars():
+    rows = []
+    for f in sorted((DATA / "oro").glob("*.csv")):
+        with f.open() as fh:
+            rd = csv.reader(fh)
+            next(rd, None)
+            rows += [[float(x) for x in r[:5]] for r in rd]
+    a = np.array(rows, dtype=np.float64)
+    a = a[np.argsort(a[:, 0])]
+    _, keep = np.unique(a[:, 0], return_index=True)
+    a = a[keep]
+    return a[:, 0].astype(np.int64), a[:, 1].copy(), a[:, 2].copy(), a[:, 3].copy(), a[:, 4].copy()
+
+
+# ---------------------------------------------------------------- indicadores
+def sma(x, n):
+    out = np.full_like(x, np.nan)
+    if len(x) >= n:
+        cs = np.cumsum(np.insert(x, 0, 0.0))
+        out[n - 1:] = (cs[n:] - cs[:-n]) / n
+    return out
+
+
+def ema(x, n):
+    out = np.empty_like(x)
+    k = 2.0 / (n + 1)
+    out[0] = x[0]
+    for i in range(1, len(x)):
+        out[i] = out[i - 1] + k * (x[i] - out[i - 1])
+    return out
+
+
+def rsi(c, n):
+    d = np.diff(c, prepend=c[0])
+    up = np.where(d > 0, d, 0.0)
+    dn = np.where(d < 0, -d, 0.0)
+    au = np.empty_like(c); ad = np.empty_like(c)
+    au[0] = up[0]; ad[0] = dn[0]
+    for i in range(1, len(c)):
+        au[i] = (au[i - 1] * (n - 1) + up[i]) / n
+        ad[i] = (ad[i - 1] * (n - 1) + dn[i]) / n
+    rs = au / np.where(ad == 0, 1e-12, ad)
+    return 100 - 100 / (1 + rs)
+
+
+def atr(h, l, c, n=14):
+    pc = np.concatenate(([c[0]], c[:-1]))
+    tr = np.maximum(h - l, np.maximum(np.abs(h - pc), np.abs(l - pc)))
+    out = np.empty_like(c)
+    out[0] = tr[0]
+    for i in range(1, len(c)):
+        out[i] = (out[i - 1] * (n - 1) + tr[i]) / n
+    return out
+
+
+def rolling_max_prev(x, n):
+    """Máximo de las n velas anteriores (sin incluir la actual)."""
+    from numpy.lib.stride_tricks import sliding_window_view
+    out = np.full_like(x, np.nan)
+    if len(x) > n:
+        out[n:] = sliding_window_view(x, n).max(axis=1)[:-1]
+    return out
+
+
+def rolling_min_prev(x, n):
+    from numpy.lib.stride_tricks import sliding_window_view
+    out = np.full_like(x, np.nan)
+    if len(x) > n:
+        out[n:] = sliding_window_view(x, n).min(axis=1)[:-1]
+    return out
+
+
+def cross_up(a, b):
+    prev = np.concatenate(([False], (a[:-1] <= b[:-1])))
+    return prev & (a > b)
+
+
+def cross_dn(a, b):
+    prev = np.concatenate(([False], (a[:-1] >= b[:-1])))
+    return prev & (a < b)
+
+
+# ---------------------------------------------------------------- biblioteca de señales
+def build_signals(t, o, h, l, c):
+    """Devuelve (matriz uint8 [n_señales x n_velas], lista de descripciones)."""
+    S: list[tuple[str, np.ndarray]] = []
+    add = lambda name, cond: S.append((name, np.nan_to_num(cond, nan=0).astype(bool)))
+    a14 = atr(h, l, c, 14)
+    rng = h - l
+
+    for n in (2, 7, 14, 21):
+        r = rsi(c, n)
+        for th in ((5, 10, 20) if n == 2 else (20, 30, 40)):
+            add(f"RSI({n}) por debajo de {th}", r < th)
+        for th in ((80, 90, 95) if n == 2 else (60, 70, 80)):
+            add(f"RSI({n}) por encima de {th}", r > th)
+        if n in (7, 14):
+            add(f"RSI({n}) cruza al alza 50", cross_up(r, np.full_like(r, 50.0)))
+            add(f"RSI({n}) cruza a la baja 50", cross_dn(r, np.full_like(r, 50.0)))
+
+    smas = {p: sma(c, p) for p in (20, 50, 100, 200)}
+    for p, s in smas.items():
+        add(f"Cierre por encima de la media simple {p}", c > s)
+        add(f"Cierre por debajo de la media simple {p}", c < s)
+    add("Cierre más de 3 ATR por encima de la media 200", c > smas[200] + 3 * a14)
+    add("Cierre más de 3 ATR por debajo de la media 200", c < smas[200] - 3 * a14)
+    add("Media 50 subiendo (frente a hace 10 velas)", smas[50] > np.concatenate((np.full(10, np.nan), smas[50][:-10])))
+    add("Media 50 bajando (frente a hace 10 velas)", smas[50] < np.concatenate((np.full(10, np.nan), smas[50][:-10])))
+
+    for f, s in ((9, 21), (20, 50), (50, 200)):
+        ef, es = ema(c, f), ema(c, s)
+        add(f"Exponencial {f} por encima de la {s}", ef > es)
+        add(f"Exponencial {f} por debajo de la {s}", ef < es)
+        add(f"Exponencial {f} cruza al alza la {s}", cross_up(ef, es))
+        add(f"Exponencial {f} cruza a la baja la {s}", cross_dn(ef, es))
+
+    for n in (10, 20, 50, 100):
+        add(f"Cierre rompe el máximo de las {n} velas anteriores", c > rolling_max_prev(h, n))
+        add(f"Cierre rompe el mínimo de las {n} velas anteriores", c < rolling_min_prev(l, n))
+    for n in (3, 5):
+        add(f"Cierre por debajo del menor cierre de las {n} velas anteriores", c < rolling_min_prev(c, n))
+        add(f"Cierre por encima del mayor cierre de las {n} velas anteriores", c > rolling_max_prev(c, n))
+
+    m20 = smas[20]
+    sd = np.full_like(c, np.nan)
+    from numpy.lib.stride_tricks import sliding_window_view
+    sd[19:] = sliding_window_view(c, 20).std(axis=1)
+    add("Cierre por debajo de la banda de Bollinger inferior (20, 2)", c < m20 - 2 * sd)
+    add("Cierre por encima de la banda de Bollinger superior (20, 2)", c > m20 + 2 * sd)
+    bw = 4 * sd / m20
+    add("Bandas de Bollinger estrechas (ancho bajo su media de 100)", bw < sma(np.nan_to_num(bw), 100) * 0.8)
+
+    macd = ema(c, 12) - ema(c, 26)
+    sig = ema(macd, 9)
+    hist = macd - sig
+    add("MACD por encima de su señal", hist > 0)
+    add("MACD por debajo de su señal", hist < 0)
+    add("MACD cruza al alza su señal", cross_up(macd, sig))
+    add("MACD cruza a la baja su señal", cross_dn(macd, sig))
+    add("MACD por encima de cero", macd > 0)
+    add("MACD por debajo de cero", macd < 0)
+
+    lo14 = rolling_min_prev(l, 13); hi14 = rolling_max_prev(h, 13)
+    lo14 = np.minimum(lo14, l); hi14 = np.maximum(hi14, h)
+    k = 100 * (c - lo14) / np.where(hi14 - lo14 == 0, np.nan, hi14 - lo14)
+    k3 = sma(np.nan_to_num(k, nan=50), 3)
+    add("Estocástico (14, 3) por debajo de 20", k3 < 20)
+    add("Estocástico (14, 3) por encima de 80", k3 > 80)
+
+    am = sma(a14, 50)
+    add("Volatilidad alta (ATR 14 más de 1,2 veces su media de 50)", a14 > 1.2 * am)
+    add("Volatilidad baja (ATR 14 menos de 0,8 veces su media de 50)", a14 < 0.8 * am)
+
+    po, ph, pl, pc = (np.concatenate(([np.nan], x[:-1])) for x in (o, h, l, c))
+    add("Vela alcista", c > o)
+    add("Vela bajista", c < o)
+    add("Envolvente alcista", (c > o) & (pc < po) & (c >= po) & (o <= pc))
+    add("Envolvente bajista", (c < o) & (pc > po) & (c <= po) & (o >= pc))
+    add("Vela interior (dentro de la anterior)", (h < ph) & (l > pl))
+    add("Vela exterior (envuelve a la anterior)", (h > ph) & (l < pl))
+    add("Vela grande (rango mayor de 1,5 ATR)", rng > 1.5 * a14)
+    add("Cierre en el 20 % superior de la vela", (c - l) > 0.8 * rng)
+    add("Cierre en el 20 % inferior de la vela", (h - c) > 0.8 * rng)
+    add("Martillo (mecha inferior larga)", ((np.minimum(o, c) - l) > 0.6 * rng) & (rng > 0.5 * a14))
+    add("Estrella fugaz (mecha superior larga)", ((h - np.maximum(o, c)) > 0.6 * rng) & (rng > 0.5 * a14))
+    up = c > pc
+    add("Tres cierres seguidos al alza", up & np.roll(up, 1) & np.roll(up, 2))
+    dn = c < pc
+    add("Tres cierres seguidos a la baja", dn & np.roll(dn, 1) & np.roll(dn, 2))
+
+    # máximo y mínimo del día anterior (día UTC)
+    day = t // 86400
+    uniq, first_idx = np.unique(day, return_index=True)
+    dh = np.maximum.reduceat(h, first_idx); dl = np.minimum.reduceat(l, first_idx)
+    pos = np.searchsorted(uniq, day)
+    pdh = np.where(pos > 0, dh[np.maximum(pos - 1, 0)], np.nan)
+    pdl = np.where(pos > 0, dl[np.maximum(pos - 1, 0)], np.nan)
+    add("Cierre por encima del máximo del día anterior", c > pdh)
+    add("Cierre por debajo del mínimo del día anterior", c < pdl)
+
+    # filtros horarios (hora de cierre de la vela en UTC) y de día
+    hr = ((t % 86400) // 3600 + 1) % 24
+    add("Sesión asiática (00 a 07 UTC)", (hr >= 0) & (hr < 7))
+    add("Sesión de Londres (07 a 12 UTC)", (hr >= 7) & (hr < 12))
+    add("Solape Londres y Nueva York (12 a 16 UTC)", (hr >= 12) & (hr < 16))
+    add("Tarde de Nueva York (16 a 21 UTC)", (hr >= 16) & (hr < 21))
+    add("Fuera de la sesión asiática", (hr >= 7) & (hr < 22))
+    wd = ((t // 86400) + 3) % 7   # 0 = lunes (el 1/1/1970 fue jueves)
+    add("Lunes", wd == 0)
+    add("Viernes", wd == 4)
+    add("De martes a jueves", (wd >= 1) & (wd <= 3))
+
+    names = [s[0] for s in S]
+    mat = np.ascontiguousarray(np.vstack([s[1] for s in S]).astype(np.uint8))
+    # las primeras 210 velas no valen (medias largas sin calentar)
+    mat[:, :210] = 0
+    return mat, names, a14
+
+
+# ---------------------------------------------------------------- simulación
+@njit(cache=True)
+def simulate(mat, conds, direction, o, h, l, c, a14, ksl, ktp, mb, cost, i0, i1,
+             out_e, out_x, out_r):
+    """Recorre las velas [i0, i1). Devuelve el número de operaciones escritas en out_*."""
+    n_tr = 0
+    i = i0
+    nc = conds.shape[0]
+    cap = out_e.shape[0]
+    while i < i1 - 1:
+        ok = True
+        for k in range(nc):
+            if mat[conds[k], i] == 0:
+                ok = False
+                break
+        if not ok:
+            i += 1
+            continue
+        risk = ksl * a14[i]
+        if risk <= 0.0:
+            i += 1
+            continue
+        e = i + 1
+        ent = o[e]
+        if direction == 1:
+            sl = ent - risk
+            tp = ent + ktp * a14[i] if ktp > 0 else 1e18
+        else:
+            sl = ent + risk
+            tp = ent - ktp * a14[i] if ktp > 0 else -1e18
+        j = e
+        px = c[e]
+        while True:
+            if direction == 1:
+                if l[j] <= sl:
+                    px = o[j] if o[j] < sl else sl
+                    break
+                if h[j] >= tp:
+                    px = o[j] if o[j] > tp else tp
+                    break
+            else:
+                if h[j] >= sl:
+                    px = o[j] if o[j] > sl else sl
+                    break
+                if l[j] <= tp:
+                    px = o[j] if o[j] < tp else tp
+                    break
+            if j - e + 1 >= mb or j >= i1 - 1:
+                px = c[j]
+                break
+            j += 1
+        if n_tr < cap:
+            out_e[n_tr] = e
+            out_x[n_tr] = j
+            out_r[n_tr] = ((px - ent) * direction - cost) / risk
+        n_tr += 1
+        i = j   # la vela de salida puede dar una señal nueva
+    return min(n_tr, cap)
+
+
+@njit(cache=True)
+def stats(r, n):
+    """(operaciones, R neto, factor de beneficio, máxima caída en R, % de aciertos)."""
+    if n == 0:
+        return 0, 0.0, 0.0, 0.0, 0.0
+    gp = 0.0; gl = 0.0; eq = 0.0; pk = 0.0; dd = 0.0; w = 0
+    for k in range(n):
+        x = r[k]
+        if x > 0:
+            gp += x; w += 1
+        else:
+            gl -= x
+        eq += x
+        if eq > pk:
+            pk = eq
+        if pk - eq > dd:
+            dd = pk - eq
+    pf = gp / gl if gl > 0 else 99.0
+    return n, eq, pf, dd, w / n
+
+
+def shuffle_bars(t, o, h, l, c, seed):
+    """Oro barajado: mismas velas (rendimiento y forma) en orden aleatorio. Cualquier patrón desaparece,
+    así que lo que el generador "encuentre" aquí es pura suerte. Sirve de vara de medir."""
+    rng = np.random.default_rng(seed)
+    pc = np.concatenate(([o[0]], c[:-1]))
+    rr = np.log(c / pc); ro = np.log(o / pc); rh = np.log(h / c); rl = np.log(l / c)
+    p = rng.permutation(len(c))
+    rr, ro, rh, rl = rr[p], ro[p], rh[p], rl[p]
+    c2 = c[0] * np.exp(np.cumsum(rr))
+    pc2 = np.concatenate(([c[0]], c2[:-1]))
+    o2 = pc2 * np.exp(ro)
+    h2 = np.maximum(c2 * np.exp(rh), np.maximum(o2, c2)); l2 = np.minimum(c2 * np.exp(rl), np.minimum(o2, c2))
+    return t, o2, h2, l2, c2
+
+
+def tstat(r, n):
+    """Estadístico t de la media de R: cuánto se aleja de cero en relación con su ruido."""
+    if n < 3:
+        return 0.0
+    x = r[:n]
+    sd = x.std(ddof=1)
+    return float(x.mean() / sd * math.sqrt(n)) if sd > 0 else 0.0
+
+
+class Engine:
+    def __init__(self, cost=0.35, noise_seed=None):
+        self.t, self.o, self.h, self.l, self.c = load_bars()
+        if noise_seed is not None:
+            self.t, self.o, self.h, self.l, self.c = shuffle_bars(self.t, self.o, self.h, self.l, self.c, noise_seed)
+        self.mat, self.names, self.a14 = build_signals(self.t, self.o, self.h, self.l, self.c)
+        self.n = len(self.t)
+        self.cost = cost
+        cap = self.n // 2 + 10
+        self.e = np.zeros(cap, np.int64); self.x = np.zeros(cap, np.int64); self.r = np.zeros(cap, np.float64)
+
+    def idx_of(self, date_str):
+        ts = int(datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=UTC).timestamp())
+        return int(np.searchsorted(self.t, ts))
+
+    def run(self, g, i0, i1, cost=None, copy=False):
+        conds = np.asarray(g["c"], dtype=np.int64)
+        m = simulate(self.mat, conds, int(g["dir"]), self.o, self.h, self.l, self.c, self.a14,
+                     SL_OPTS[g["sl"]], TP_OPTS[g["tp"]], MB_OPTS[g["mb"]],
+                     self.cost if cost is None else cost, i0, i1, self.e, self.x, self.r)
+        if copy:
+            return self.e[:m].copy(), self.x[:m].copy(), self.r[:m].copy()
+        return m
+
+    def stats(self, g, i0, i1, cost=None):
+        m = self.run(g, i0, i1, cost)
+        return stats(self.r, m)
+
+    def describe(self, g):
+        lado = "Compra" if g["dir"] == 1 else "Venta"
+        conds = " y ".join(self.names[k][0].lower() + self.names[k][1:] for k in g["c"])
+        tp = TP_OPTS[g["tp"]]
+        sal = f"stop a {fmt(SL_OPTS[g['sl']])} ATR, " + (f"objetivo a {fmt(tp)} ATR, " if tp > 0 else "sin objetivo, ") \
+            + f"cierre tras {MB_OPTS[g['mb']]} velas como máximo"
+        return {"entrada": f"{lado} en la apertura de la vela siguiente cuando al cierre: {conds}.",
+                "salida": sal[0].upper() + sal[1:] + ".",
+                "condiciones": [self.names[k] for k in g["c"]]}
+
+
+def fmt(x):
+    return (f"{x:.1f}".rstrip("0").rstrip(".")).replace(".", ",")
+
+
+def key(g):
+    return f"{g['dir']}|{'-'.join(map(str, sorted(g['c'])))}|{g['sl']}|{g['tp']}|{g['mb']}"
+
+
+def load_json(p, default):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+# ---------------------------------------------------------------- cortes y pruebas
+def default_config():
+    return {
+        "simbolo": "XAUUSD", "marco": "H1",
+        "objetivo_pool": 500, "max_horas": 1000, "intentos_por_vuelta": 10_000_000,
+        "coste_usd_onza": 0.35,
+        "fuera_de_muestra_anos": 4, "reserva_meses": 12,
+        "construir": {"min_ops": 100, "min_pf": 1.25, "min_esperanza_r": 0.08, "min_ret_dd": 4.0, "min_t": 3.0},
+        "pruebas": {
+            "fuera_de_muestra": {"min_ops": 30, "min_pf": 1.20, "min_t": 2.0},
+            "costes_x2": {"min_pf": 1.10},
+            "vecinos": {"min_fraccion": 0.66, "min_pf": 1.05},
+            "anos": {"min_fraccion": 0.6, "min_ops_ano": 5},
+            "monte_carlo": {"simulaciones": 300, "percentil": 5},
+        },
+    }
+
+
+def load_config():
+    cfg = default_config()
+    user = load_json(DATA / "config.json", {})
+    for k, v in user.items():
+        if isinstance(v, dict) and isinstance(cfg.get(k), dict):
+            for k2, v2 in v.items():
+                if isinstance(v2, dict) and isinstance(cfg[k].get(k2), dict):
+                    cfg[k][k2].update(v2)
+                else:
+                    cfg[k][k2] = v2
+        else:
+            cfg[k] = v
+    return cfg
+
+
+def default_cuts(eng, cfg):
+    """Fechas fijas: reserva = últimos N meses (no la mira ninguna prueba), fuera de muestra = los años previos."""
+    last = datetime.fromtimestamp(int(eng.t[-1]), UTC)
+    # reserva: desde el primer día del mes de hace N meses
+    y, m = last.year, last.month - cfg["reserva_meses"] + 1
+    while m <= 0:
+        y, m = y - 1, m + 12
+    ho = datetime(y, m, 1, tzinfo=UTC)
+    oos = datetime(ho.year - cfg["fuera_de_muestra_anos"], ho.month, 1, tzinfo=UTC)
+    first = datetime.fromtimestamp(int(eng.t[210]), UTC)
+    return {"muestra": first.strftime("%Y-%m-%d"), "fuera_de_muestra": oos.strftime("%Y-%m-%d"),
+            "reserva": ho.strftime("%Y-%m-%d")}
+
+
+class Cuts:
+    def __init__(self, eng, cuts):
+        self.dates = cuts
+        self.is0 = max(210, eng.idx_of(cuts["muestra"]))
+        self.oos0 = eng.idx_of(cuts["fuera_de_muestra"])
+        self.ho0 = eng.idx_of(cuts["reserva"])
+        self.n = eng.n
+
+
+def neighbours(g):
+    out = []
+    for f, opts in (("sl", SL_OPTS), ("tp", TP_OPTS), ("mb", MB_OPTS)):
+        for d in (-1, 1):
+            v = g[f] + d
+            if f == "tp" and (TP_OPTS[g["tp"]] == 0 or (0 <= v < len(opts) and TP_OPTS[v] == 0)):
+                continue
+            if 0 <= v < len(opts):
+                out.append({**g, f: v})
+    return out
+
+
+def run_tests(eng, g, cut, cfg, rng=None, stop_early=True):
+    """Pasa las pruebas en orden de coste. Devuelve (aprobada, nombre de la primera fallida, detalle)."""
+    P = cfg["pruebas"]
+    det = {}
+    # 1. fuera de muestra
+    n, net, pf, dd, wr = eng.stats(g, cut.oos0, cut.ho0)
+    tv = tstat(eng.r, n)
+    det["fuera_de_muestra"] = {"ops": int(n), "r": round(net, 2), "pf": round(pf, 2), "dd": round(dd, 2), "t": round(tv, 2)}
+    ok = n >= P["fuera_de_muestra"]["min_ops"] and pf >= P["fuera_de_muestra"]["min_pf"] and net > 0 \
+        and tv >= P["fuera_de_muestra"].get("min_t", 0)
+    det["fuera_de_muestra"]["ok"] = bool(ok)
+    if not ok and stop_early:
+        return False, "fuera_de_muestra", det
+    # 2. costes al doble (muestra + fuera de muestra)
+    n, net, pf, dd, wr = eng.stats(g, cut.is0, cut.ho0, cost=eng.cost * 2)
+    ok = pf >= P["costes_x2"]["min_pf"]
+    det["costes_x2"] = {"pf": round(pf, 2), "r": round(net, 2), "ok": bool(ok)}
+    if not ok and stop_early:
+        return False, "costes_x2", det
+    # 3. parámetros vecinos
+    nb = neighbours(g)
+    good = sum(1 for v in nb if eng.stats(v, cut.is0, cut.ho0)[2] >= P["vecinos"]["min_pf"])
+    frac = good / len(nb) if nb else 1.0
+    ok = frac >= P["vecinos"]["min_fraccion"]
+    det["vecinos"] = {"buenos": good, "total": len(nb), "ok": bool(ok)}
+    if not ok and stop_early:
+        return False, "vecinos", det
+    # 4. estabilidad por años y 5. Monte Carlo (con las operaciones de muestra + fuera de muestra)
+    e, x, r = eng.run(g, cut.is0, cut.ho0, copy=True)
+    yrs = (eng.t[e] // 86400 * 86400).astype("datetime64[s]").astype("datetime64[Y]").astype(int) + 1970
+    tot = pos = 0
+    by_year = {}
+    for yv in np.unique(yrs):
+        rr = r[yrs == yv]
+        by_year[int(yv)] = round(float(rr.sum()), 2)
+        if len(rr) >= P["anos"]["min_ops_ano"]:
+            tot += 1
+            pos += rr.sum() > 0
+    frac = pos / tot if tot else 0.0
+    ok = frac >= P["anos"]["min_fraccion"]
+    det["anos"] = {"positivos": int(pos), "total": int(tot), "por_ano": by_year, "ok": bool(ok)}
+    if not ok and stop_early:
+        return False, "anos", det
+    rng = rng or np.random.default_rng(12345)
+    sims = P["monte_carlo"]["simulaciones"]
+    idx = rng.integers(0, len(r), size=(sims, len(r)))
+    samp = r[idx]
+    nets = samp.sum(axis=1)
+    eq = np.cumsum(samp, axis=1)
+    dds = (np.maximum.accumulate(np.maximum(eq, 0), axis=1) - eq).max(axis=1)
+    p_net = float(np.percentile(nets, P["monte_carlo"]["percentil"]))
+    p_dd = float(np.percentile(dds, 100 - P["monte_carlo"]["percentil"]))
+    ok = p_net > 0
+    det["monte_carlo"] = {"r_peor": round(p_net, 2), "dd_peor": round(p_dd, 2), "ok": bool(ok)}
+    if not ok and stop_early:
+        return False, "monte_carlo", det
+    return all(v["ok"] for v in det.values()), None, det
+
+
+TEST_ORDER = ["fuera_de_muestra", "costes_x2", "vecinos", "anos", "monte_carlo"]

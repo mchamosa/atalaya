@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""
+Atalaya · Generador · Pool.
+
+Junta lo que han encontrado las tandas (ficheros candidatas*.json de una carpeta), quita duplicados,
+las mete en el pool (hasta el objetivo) y recalcula con los datos más recientes cada estrategia del pool:
+muestra, fuera de muestra, reserva y "desde que entró" (seguimiento real, sin haberla elegido con esos datos).
+
+    python scripts/generador/fusionar.py --entrada /tmp/tandas
+Escribe data/generador/pool.json y data/generador/estado.json.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import sys
+from datetime import datetime, timezone
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import motor as M  # noqa: E402
+
+UTC = timezone.utc
+NOW = datetime.now(UTC)
+
+
+def seg(eng, g, i0, i1):
+    n, net, pf, dd, wr = eng.stats(g, i0, i1)
+    yrs = max((eng.t[min(i1, eng.n) - 1] - eng.t[i0]) / (365.25 * 86400), 1e-9) if i1 > i0 else 0
+    return {"ops": int(n), "r": round(float(net), 2), "pf": round(float(min(pf, 99)), 2), "dd": round(float(dd), 2),
+            "aciertos": round(float(wr) * 100, 1), "esperanza": round(float(net / n), 3) if n else 0.0,
+            "r_ano": round(float(net / yrs), 2) if yrs else 0.0}
+
+
+def curve(eng, e, x, r, i0, points=160):
+    """R acumulado en `points` fechas repartidas entre i0 y la última vela."""
+    marks = np.linspace(i0, eng.n - 1, points).astype(int)
+    cum = np.concatenate(([0.0], np.cumsum(r)))
+    pos = np.searchsorted(x, marks, side="right")   # operaciones cerradas hasta cada marca
+    return [round(float(v), 2) for v in cum[pos]], [int(eng.t[m]) for m in marks]
+
+
+def jaccard(a, b):
+    if len(a) == 0 or len(b) == 0:
+        return 0.0
+    i = len(np.intersect1d(a, b, assume_unique=True))
+    return i / (len(a) + len(b) - i)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--entrada", default="")
+    a = ap.parse_args()
+
+    cfg = M.load_config()
+    eng = M.Engine(cost=cfg["coste_usd_onza"])
+    estado = M.load_json(M.DATA / "estado.json", {})
+    pool_doc = M.load_json(M.DATA / "pool.json", {})
+    pool = pool_doc.get("estrategias", [])
+
+    files = sorted(glob.glob(os.path.join(a.entrada, "**", "candidatas*.json"), recursive=True)) if a.entrada else []
+    tandas = [M.load_json(f, None) for f in files]
+    tandas = [t for t in tandas if t]
+
+    if not estado.get("cortes"):
+        estado["cortes"] = next((t["cortes"] for t in tandas if t.get("cortes")), None) or M.default_cuts(eng, cfg)
+        estado["inicio"] = NOW.strftime("%Y-%m-%d")
+    cut = M.Cuts(eng, estado["cortes"])
+
+    # ---- contadores de esta vuelta
+    def total(tt):
+        keys = ["intentos", "construir"] + M.TEST_ORDER
+        c = {k: sum(t["contadores"].get(k, 0) for t in tt) for k in keys}
+        c["aprobadas"] = sum(len(t["candidatas"]) for t in tt)
+        return c
+    reales = [t for t in tandas if not t.get("ruido")]
+    ruido = [t for t in tandas if t.get("ruido")]
+    horas = sum(t["segundos"] for t in tandas) / 3600
+    cr, cn = total(reales), total(ruido)
+
+    # ---- nuevas candidatas
+    have = {M.key(s["g"]) for s in pool}
+    entries = {}
+    def entries_of(g):
+        k = M.key(g)
+        if k not in entries:
+            e, x, r = eng.run(g, cut.is0, cut.ho0, copy=True)
+            entries[k] = e
+        return entries[k]
+
+    def score(g):
+        n, net, pf, dd, wr = eng.stats(g, cut.is0, cut.ho0)
+        return net / max(dd, 1.0)
+
+    nuevas = 0
+    objetivo = cfg["objetivo_pool"]
+    cands = sorted((c for t in reales for c in t["candidatas"]), key=lambda c: -score(c["g"]))
+    for c in cands:
+        g = c["g"]
+        k = M.key(g)
+        if k in have:
+            continue
+        en = entries_of(g)
+        sc = score(g)
+        clash = None
+        for s in pool:
+            if s["g"]["dir"] == g["dir"] and jaccard(en, entries_of(s["g"])) > 0.6:
+                clash = s
+                break
+        if clash is not None:
+            if sc > score(clash["g"]) and not clash.get("fija"):
+                pool.remove(clash)
+                have.discard(M.key(clash["g"]))
+            else:
+                continue
+        if len(pool) >= objetivo:
+            worst = min(pool, key=lambda s: score(s["g"]))
+            if score(worst["g"]) >= sc:
+                continue
+            pool.remove(worst)
+            have.discard(M.key(worst["g"]))
+        pool.append({"g": g, "alta": NOW.strftime("%Y-%m-%dT%H:%MZ"), "pruebas": c["pruebas"]})
+        have.add(k)
+        nuevas += 1
+
+    # ---- recalcular el pool con los datos actuales
+    out = []
+    for s in pool:
+        g = s["g"]
+        alta_i = int(np.searchsorted(eng.t, int(datetime.strptime(s["alta"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC).timestamp())))
+        e, x, r = eng.run(g, cut.is0, eng.n, copy=True)
+        cv, _ = curve(eng, e, x, r, cut.is0)
+        yrs = (eng.t[e] // 86400).astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
+        por_ano = {int(y): round(float(r[yrs == y].sum()), 2) for y in np.unique(yrs)}
+        ultima = int(eng.t[e[-1]]) if len(e) else None
+        abierta = bool(len(x) and x[-1] >= eng.n - 1)
+        d = eng.describe(g)
+        out.append({
+            "id": M.key(g), "g": g, "alta": s["alta"], "pruebas": s.get("pruebas", {}),
+            "direccion": "Compra" if g["dir"] == 1 else "Venta",
+            "entrada": d["entrada"], "salida": d["salida"], "condiciones": d["condiciones"],
+            "muestra": seg(eng, g, cut.is0, cut.oos0), "fuera": seg(eng, g, cut.oos0, cut.ho0),
+            "reserva": seg(eng, g, cut.ho0, eng.n), "conjunto": seg(eng, g, cut.is0, cut.ho0),
+            "desde_alta": seg(eng, g, max(alta_i, cut.ho0), eng.n) if alta_i < eng.n else None,
+            "ret_dd": round(score(g), 2), "por_ano": por_ano, "curva": cv,
+            "ultima_entrada": ultima, "abierta": abierta,
+        })
+    out.sort(key=lambda s: -s["ret_dd"])
+
+    # ---- estado
+    tot = estado.setdefault("totales", {"intentos": 0, "construir": 0, "aprobadas": 0, "horas": 0.0,
+                                         "ruido_intentos": 0, "ruido_aprobadas": 0, "vueltas": 0})
+    if tandas:
+        tot["intentos"] += cr["intentos"]; tot["construir"] += cr["construir"]; tot["aprobadas"] += cr["aprobadas"]
+        tot["ruido_intentos"] += cn["intentos"]; tot["ruido_aprobadas"] += cn["aprobadas"]
+        tot["horas"] = round(tot["horas"] + horas, 2); tot["vueltas"] += 1
+        log = estado.setdefault("vueltas", [])
+        log.insert(0, {"fecha": NOW.strftime("%Y-%m-%dT%H:%MZ"), "tandas": len(reales), "tandas_ruido": len(ruido),
+                       "horas": round(horas, 2), "real": cr, "ruido": cn, "nuevas_en_pool": nuevas,
+                       "minutos_max": round(max((t["segundos"] for t in tandas), default=0) / 60, 1)})
+        del log[60:]
+    completo = len(out) >= objetivo or tot["horas"] >= cfg["max_horas"]
+    estado.update({
+        "actualizado": NOW.strftime("%Y-%m-%dT%H:%MZ"), "pool": len(out), "objetivo_pool": objetivo,
+        "max_horas": cfg["max_horas"], "intentos_por_vuelta": cfg["intentos_por_vuelta"], "completo": completo,
+        "datos": M.load_json(M.DATA / "oro" / "meta.json", {}), "coste_usd_onza": cfg["coste_usd_onza"],
+        "filtros": {"construir": cfg["construir"], "pruebas": cfg["pruebas"]},
+        "senales": len(eng.names),
+    })
+    (M.DATA / "estado.json").write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
+    (M.DATA / "pool.json").write_text(json.dumps({
+        "actualizado": estado["actualizado"], "cortes": estado["cortes"],
+        "curva_desde": int(eng.t[cut.is0]), "curva_hasta": int(eng.t[-1]),
+        "estrategias": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Pool: {len(out)} ({nuevas} nuevas). Vuelta: {cr['intentos']:,} intentos, {cr['aprobadas']} aprobadas; "
+          f"oro barajado: {cn['intentos']:,} intentos, {cn['aprobadas']} aprobadas. Horas acumuladas: {tot['horas']:.1f}")
+    # para el workflow: ¿seguir?
+    gh = os.environ.get("GITHUB_OUTPUT")
+    if gh:
+        with open(gh, "a") as fh:
+            fh.write(f"completo={'true' if completo else 'false'}\n")
+
+
+if __name__ == "__main__":
+    main()
