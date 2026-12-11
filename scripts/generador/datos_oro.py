@@ -39,7 +39,7 @@ ERR = "error"
 
 def get_bi5(url: str):
     """Contenido descomprimido; b'' si está vacío; None si no existe (404); ERR si la red falla."""
-    for intento in range(3):
+    for intento in range(5):
         try:
             r = S.get(url, timeout=(10, 30))
             if r.status_code == 404:
@@ -50,7 +50,7 @@ def get_bi5(url: str):
                 return lzma.decompress(r.content)
         except Exception as e:  # red o fichero corrupto
             print("  aviso", url, e, file=sys.stderr)
-        time.sleep(3 * (intento + 1))
+        time.sleep(4 * (intento + 1))
     return ERR
 
 
@@ -212,7 +212,7 @@ def main() -> int:
     fetched = 0
     deadline = time.time() + 22 * 60
     # el formato se detecta con el primer mes (en serie) y luego se baja en paralelo
-    pool = ThreadPoolExecutor(max_workers=6)
+    pool = ThreadPoolExecutor(max_workers=3)
     futs = {}
     for k in pend:
         yy, mm = map(int, k.split("-"))
