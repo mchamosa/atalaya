@@ -152,6 +152,15 @@ canvas.spark{width:110px;height:28px;display:block}
     <div class="kpis" id="kpis"></div>
   </div>
 
+  <div class="panel" id="portp">
+    <h2>Portfolio <span class="count" id="ptn">–</span></h2>
+    <p class="sub" id="ptsub">Se elige solo con muestra y fuera de muestra; el último año (reserva) es el examen.</p>
+    <div class="kpis" id="ptk"></div>
+    <div class="blk" style="margin-top:12px"><canvas id="ptc" width="1000" height="320" style="width:100%;height:auto"></canvas></div>
+    <div id="ptm" style="margin-top:10px"></div>
+    <div class="wrap" style="margin-top:10px"><table><thead><tr><th>Lado</th><th>Reglas</th><th class="num">FB plata</th><th class="num">Último año €</th></tr></thead><tbody id="ptl"></tbody></table></div>
+  </div>
+
   <div class="note" id="explica">
     <strong>Cómo leerlo.</strong> Los resultados van en R: 1 R es lo que se arriesga hasta el stop, ya descontado el coste
     (diferencial y comisión). Arriesgando un 1 % por operación, 10 R son más o menos un 10 %.
@@ -218,6 +227,7 @@ async function load(){
     const [e,p]=await Promise.all([fetch('data/generador/estado.json'+bust).then(r=>r.ok?r.json():{}),
                                    fetch('data/generador/pool.json'+bust).then(r=>r.ok?r.json():{estrategias:[]})]);
     EST=e||{}; POOL=(p&&p.estrategias)||[]; window.PDOC=p||{};
+    try{ window.PORT=await fetch('data/generador/portfolio.json'+bust).then(r=>r.ok?r.json():null); }catch(_){ window.PORT=null; }
   }catch(err){EST={};POOL=[];}
   render();
 }
@@ -250,7 +260,21 @@ function render(){
      <td class="num">${v.real.intentos?nf(v.real.aprobadas/v.real.intentos*1e6,1):'–'}</td>
      <td class="num">${v.ruido.intentos?nf(v.ruido.aprobadas/v.ruido.intentos*1e6,1):'–'}</td>
      <td class="num">${nf(v.nuevas_en_pool)}</td><td class="num">${nf(v.horas,2)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Aún no ha terminado ninguna vuelta.</td></tr>';
-  table();
+  table(); port();
+}
+function port(){
+  const P=window.PORT&&window.PORT.portfolio; if(!P){$('#portp').style.display='none';return;} $('#portp').style.display='';
+  $('#ptn').textContent=P.miembros.length+' estrategias';
+  $('#ptsub').textContent=`Elegidas entre ${P.candidatas} (${P.base}) mirando solo muestra y fuera de muestra; el último año es el examen. Cada estrategia arriesga ${nf(+$('#rsk').value,2)} % del capital.`;
+  const k=[['Muestra',P.muestra],['Fuera de muestra',P.fuera],['Último año (examen)',P.reserva]];
+  $('#ptk').innerHTML=k.map(([l,x])=>`<div class="kpi"><div class="l">${l}</div><div class="v ${cls(x.r)}">${eu(EUR(x.r_ano))}/año</div><div class="s">${x.ops} ops. · FB ${nf(x.pf,2)} · caída ${eu(EUR(x.dd))}</div></div>`).join('')+
+    `<div class="kpi"><div class="l">Saldo hoy, empezando hace un año</div><div class="v ${cls(P.reserva.r)}">${eu(CAP()+EUR(P.reserva.r))}</div><div class="s">con ${eu(CAP())} iniciales</div></div>`;
+  drawCurve($('#ptc'),{curva:P.curva},false);
+  $('#ptm').innerHTML=mesTabla({por_mes:P.por_mes});
+  const by=Object.fromEntries(POOL.map(s=>[s.id,s]));
+  $('#ptl').innerHTML=P.miembros.map(i=>{const s=by[i];if(!s)return '';return `<tr data-id="${i}" style="cursor:pointer"><td>${s.direccion}</td><td class="rule">${s.condiciones.join(' · ')}</td>
+    <td class="num">${s.plata?nf(s.plata.conjunto.pf,2):'–'}</td><td class="num ${cls(s.reserva.r)}">${eu(EUR(s.reserva.r))}</td></tr>`}).join('');
+  document.querySelectorAll('#ptl tr').forEach(tr=>tr.onclick=()=>open(by[tr.dataset.id]));
 }
 
 function row(s){return{dir:s.g.dir,rule:s.condiciones.join(' · '),ops:s.conjunto.ops,pf:s.conjunto.pf,rano:s.conjunto.r_ano,dd:s.conjunto.dd,
@@ -328,7 +352,7 @@ const close=()=>{$('#dr').classList.remove('open');$('#dbg').classList.remove('o
 $('#dx').onclick=close;$('#dbg').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 document.querySelectorAll('#tbl th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=(sortK==k)?-sortD:-1;sortK=k;table();});
 document.querySelectorAll('#fdir .chip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('#fdir .chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');fdir=+ch.dataset.v;table();});
-$('#fres').onchange=table;$('#fpla').onchange=table;$('#q').oninput=table;$('#cap').oninput=table;$('#rsk').oninput=table;
+$('#fres').onchange=table;$('#fpla').onchange=table;$('#q').oninput=table;$('#cap').oninput=()=>{table();port();};$('#rsk').oninput=()=>{table();port();};
 load();setInterval(load,5*60*1000);
 </script>
 <script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

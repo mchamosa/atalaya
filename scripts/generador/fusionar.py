@@ -160,6 +160,12 @@ def main():
             "ultima_entrada": ultima, "abierta": abierta, "plata": plata(g),
         })
     out.sort(key=lambda s: -s["ret_dd"])
+    import portfolio as PF
+    try:
+        port = PF.build(eng, cut, out, cfg)
+    except Exception as ex:
+        print("Portfolio: error", ex)
+        port = None
 
     # ---- estado
     tot = estado.setdefault("totales", {"intentos": 0, "construir": 0, "aprobadas": 0, "horas": 0.0,
@@ -188,6 +194,12 @@ def main():
         "actualizado": estado["actualizado"], "cortes": estado["cortes"],
         "curva_desde": int(eng.t[cut.is0]), "curva_hasta": int(eng.t[-1]),
         "estrategias": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (M.DATA / "portfolio.json").write_text(json.dumps({"actualizado": estado["actualizado"], "cortes": estado["cortes"],
+        "curva_desde": int(eng.t[cut.is0]), "curva_hasta": int(eng.t[-1]), "portfolio": port},
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if port:
+        print(f"Portfolio: {len(port['miembros'])} estrategias ({port['base']}). Reserva: {port['reserva']['r']} R, "
+              f"conjunto: {port['conjunto']['r_ano']} R/año, caída {port['conjunto']['dd']} R")
     print(f"Pool: {len(out)} ({nuevas} nuevas). Vuelta: {cr['intentos']:,} intentos, {cr['aprobadas']} aprobadas; "
           f"oro barajado: {cn['intentos']:,} intentos, {cn['aprobadas']} aprobadas. Horas acumuladas: {tot['horas']:.1f}")
     # para el workflow: ¿seguir?

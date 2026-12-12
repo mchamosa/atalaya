@@ -155,11 +155,11 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/salida && cp data/generador/pool.json data/generador/estado.json /tmp/salida/
+          mkdir -p /tmp/salida && cp data/generador/pool.json data/generador/estado.json data/generador/portfolio.json /tmp/salida/
           for i in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
             cp /tmp/salida/* data/generador/
-            git add data/generador/pool.json data/generador/estado.json
+            git add data/generador/pool.json data/generador/estado.json data/generador/portfolio.json
             git diff --cached --quiet && break
             git commit -m "Generador: pool $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push && break
