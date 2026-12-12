@@ -6,15 +6,43 @@
  },
  "inicio": "2026-12-12",
  "totales": {
-  "intentos": 100000000,
-  "construir": 4756,
-  "aprobadas": 73,
-  "horas": 2.07,
-  "ruido_intentos": 10000000,
-  "ruido_aprobadas": 9,
-  "vueltas": 1
+  "intentos": 200000000,
+  "construir": 9512,
+  "aprobadas": 150,
+  "horas": 4.22,
+  "ruido_intentos": 20000000,
+  "ruido_aprobadas": 12,
+  "vueltas": 2
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-12T09:49Z",
+   "tandas": 10,
+   "tandas_ruido": 1,
+   "horas": 2.15,
+   "real": {
+    "intentos": 100000000,
+    "construir": 4756,
+    "fuera_de_muestra": 77,
+    "costes_x2": 77,
+    "vecinos": 77,
+    "anos": 77,
+    "monte_carlo": 77,
+    "aprobadas": 77
+   },
+   "ruido": {
+    "intentos": 10000000,
+    "construir": 169,
+    "fuera_de_muestra": 3,
+    "costes_x2": 3,
+    "vecinos": 3,
+    "anos": 3,
+    "monte_carlo": 3,
+    "aprobadas": 3
+   },
+   "nuevas_en_pool": 10,
+   "minutos_max": 14.5
+  },
   {
    "fecha": "2026-12-12T00:20Z",
    "tandas": 10,
@@ -44,8 +72,8 @@
    "minutos_max": 15.5
   }
  ],
- "actualizado": "2026-12-12T00:20Z",
- "pool": 12,
+ "actualizado": "2026-12-12T09:49Z",
+ "pool": 18,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -56,10 +84,9 @@
   "fuente": "Dukascopy (XAUUSD, BID)",
   "desde": "2012-01-01",
   "hasta": "2026-12-10 23:00",
-  "velas": 88061,
+  "velas": 89067,
   "huecos": [
-   "2024-10",
-   "2024-11"
+   "2026-12"
   ],
   "meses_ok": [
    "2012-01",
@@ -215,6 +242,8 @@
    "2024-07",
    "2024-08",
    "2024-09",
+   "2024-10",
+   "2024-11",
    "2024-12",
    "2025-01",
    "2025-02",
@@ -238,10 +267,9 @@
    "2026-08",
    "2026-09",
    "2026-10",
-   "2026-11",
-   "2026-12"
+   "2026-11"
   ],
-  "actualizado": "2026-12-12T00:03:54Z"
+  "actualizado": "2026-12-12T09:33:55Z"
  },
  "coste_usd_onza": 0.35,
  "filtros": {
@@ -275,5 +303,5 @@
    }
   }
  },
- "senales": 100
+ "senales": 124
 }
