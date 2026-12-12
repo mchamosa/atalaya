@@ -479,6 +479,7 @@ def default_config():
             "plata": {"min_pf": 1.10, "min_ops": 60},
         },
         "coste_plata_usd_onza": 0.03,
+        "genetico": {"fraccion": 0.5},
     }
 
 

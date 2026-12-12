@@ -38,24 +38,73 @@ def random_genome(rng, n_sig, niveles=None):
             "mb": int(rng.integers(len(M.MB_OPTS)))}
 
 
+def mutate(rng, g, n_sig, niveles):
+    """Hija de una estrategia: cambia, añade o quita una condición, o toca el stop, el objetivo o la duración."""
+    h = {"dir": g["dir"], "c": list(g["c"]), "sl": g["sl"], "tp": g["tp"], "mb": g["mb"]}
+    op = rng.integers(6)
+    if op == 0 or (op == 2 and len(h["c"]) <= 1) or (op == 1 and len(h["c"]) >= 3):
+        k = int(rng.integers(len(h["c"])))
+        h["c"][k] = int(rng.choice(niveles)) if rng.random() < 0.4 else int(rng.integers(n_sig))
+    elif op == 1:
+        h["c"].append(int(rng.choice(niveles)) if rng.random() < 0.4 else int(rng.integers(n_sig)))
+    elif op == 2:
+        h["c"].pop(int(rng.integers(len(h["c"]))))
+    else:
+        f, opts = [("sl", M.SL_OPTS), ("tp", M.TP_OPTS), ("mb", M.MB_OPTS)][op - 3]
+        h[f] = int(np.clip(h[f] + rng.choice([-2, -1, 1, 2]), 0, len(opts) - 1))
+    h["c"] = sorted(set(h["c"]))
+    return h
+
+
+def cross(rng, a, b):
+    """Cruce: condiciones mezcladas de las dos madres y la salida de una de ellas."""
+    pool = sorted(set(a["c"]) | set(b["c"]))
+    k = int(min(len(pool), rng.integers(1, 4)))
+    c = sorted(int(x) for x in rng.choice(pool, size=k, replace=False))
+    src = a if rng.random() < 0.5 else b
+    return {"dir": a["dir"], "c": c, "sl": src["sl"], "tp": src["tp"], "mb": src["mb"]}
+
+
 def worker(args):
-    seed, quota, deadline = args
+    seed, quota, deadline, semillas = args
     rng = np.random.default_rng(seed)
     B = CFG["construir"]
-    cnt = {"intentos": 0, "construir": 0, **{k: 0 for k in M.TEST_ORDER}}
+    frac_gen = float(CFG.get("genetico", {}).get("fraccion", 0.5))
+    cnt = {"intentos": 0, "geneticos": 0, "construir": 0, **{k: 0 for k in M.TEST_ORDER}}
     found = []
     n_sig = ENG.mat.shape[0]
+    elite = [(0.0, g) for g in semillas]        # madres: el pool guardado y lo que vaya pasando el filtro
+    vistos = set()
     while cnt["intentos"] < quota:
         if cnt["intentos"] % 500 == 0 and time.time() > deadline:
             break
         cnt["intentos"] += 1
-        g = random_genome(rng, n_sig, ENG.niveles)
+        if elite and rng.random() < frac_gen:
+            cnt["geneticos"] += 1
+            if len(elite) > 1 and rng.random() < 0.3:
+                i, j = rng.choice(len(elite), size=2, replace=False)
+                g = cross(rng, elite[i][1], elite[j][1])
+            else:
+                g = mutate(rng, elite[int(rng.integers(len(elite)))][1], n_sig, ENG.niveles)
+            k = M.key(g)
+            if k in vistos:
+                continue
+            if len(vistos) < 2_000_000:
+                vistos.add(k)
+        else:
+            g = random_genome(rng, n_sig, ENG.niveles)
         n, net, pf, dd, wr = ENG.stats(g, CUT.is0, CUT.oos0)
         if n < B["min_ops"] or pf < B["min_pf"] or net / n < B["min_esperanza_r"] or net < B["min_ret_dd"] * max(dd, 1.0):
             continue
         if M.tstat(ENG.r, n) < B.get("min_t", 0):
             continue
         cnt["construir"] += 1
+        # entra en las madres (solo cuenta la muestra: la evolución nunca ve fuera de muestra ni la reserva)
+        sc = net / max(dd, 1.0)
+        elite.append((sc, g))
+        if len(elite) > 300:
+            elite.sort(key=lambda e: -e[0])
+            del elite[200:]
         ok, fail, det = M.run_tests(ENG, g, CUT, CFG, rng, eng2=ENG2)
         for name in M.TEST_ORDER:
             if name == fail:
@@ -97,7 +146,15 @@ def main():
     procs = a.procesos or os.cpu_count() or 1
     deadline = t_start + a.minutos * 60
     base_seed = (int(time.time() * 1000) ^ (a.tanda * 7919)) & 0x7FFFFFFF
-    jobs = [(base_seed + p * 104729, quota // procs + (1 if p < quota % procs else 0), deadline) for p in range(procs)]
+    estado_sem = M.load_json(M.DATA / "estado.json", {})
+    if a.ruido:   # el barajado parte de sus propias aprobadas anteriores, para comparar en igualdad
+        semillas = estado_sem.get("semillas_barajado", [])
+    else:
+        semillas = [s["g"] for s in M.load_json(M.DATA / "pool.json", {}).get("estrategias", [])]
+    semillas = [g for g in semillas if all(0 <= c < ENG.mat.shape[0] for c in g["c"])]
+    print(f"Madres para el modo genético: {len(semillas)}", flush=True)
+    jobs = [(base_seed + p * 104729, quota // procs + (1 if p < quota % procs else 0), deadline, semillas)
+            for p in range(procs)]
     with get_context("fork").Pool(procs) as pool:
         res = pool.map(worker, jobs)
 

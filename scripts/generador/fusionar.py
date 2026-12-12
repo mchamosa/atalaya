@@ -78,7 +78,7 @@ def main():
 
     # ---- contadores de esta vuelta
     def total(tt):
-        keys = ["intentos", "construir"] + M.TEST_ORDER
+        keys = ["intentos", "geneticos", "construir"] + M.TEST_ORDER
         c = {k: sum(t["contadores"].get(k, 0) for t in tt) for k in keys}
         c["aprobadas"] = sum(len(t["candidatas"]) for t in tt)
         return c
@@ -173,6 +173,8 @@ def main():
                        "horas": round(horas, 2), "real": cr, "ruido": cn, "nuevas_en_pool": nuevas,
                        "minutos_max": round(max((t["segundos"] for t in tandas), default=0) / 60, 1)})
         del log[60:]
+        sem = estado.get("semillas_barajado", []) + [c["g"] for t in ruido for c in t["candidatas"]]
+        estado["semillas_barajado"] = sem[-200:]
     completo = len(out) >= objetivo or tot["horas"] >= cfg["max_horas"]
     estado.update({
         "actualizado": NOW.strftime("%Y-%m-%dT%H:%MZ"), "pool": len(out), "objetivo_pool": objetivo,
