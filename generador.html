@@ -169,6 +169,8 @@ canvas.spark{width:110px;height:28px;display:block}
     <div class="tools">
       <label class="chk"><input type="checkbox" id="fres"> Solo con reserva positiva</label>
       <input type="search" id="q" placeholder="Buscar en las reglas (RSI, media, Londres…)">
+      <label class="chk">Capital <input type="number" id="cap" value="10000" step="1000" min="100" style="width:90px"> €</label>
+      <label class="chk">Riesgo por operación <input type="number" id="rsk" value="1" step="0.25" min="0.1" max="10" style="width:60px"> %</label>
     </div>
     <div class="wrap">
       <table id="tbl">
@@ -176,13 +178,14 @@ canvas.spark{width:110px;height:28px;display:block}
           <th data-k="dir">Lado</th><th data-k="rule">Reglas</th>
           <th class="num" data-k="ops">Ops.</th><th class="num" data-k="pf">FB</th><th class="num" data-k="rano">R/año</th>
           <th class="num" data-k="dd">Caída R</th><th class="num" data-k="retdd">R / caída</th>
-          <th class="num" data-k="fpf">FB fuera</th><th class="num" data-k="res">Reserva R</th><th class="num" data-k="alta">Desde alta R</th>
+          <th class="num" data-k="fpf">FB fuera</th><th class="num" data-k="res">Último año €</th><th class="num" data-k="hoy">Saldo hoy €</th>
           <th>Curva</th>
         </tr></thead>
         <tbody id="tb"><tr><td colspan="11" class="empty">Sin estrategias todavía.</td></tr></tbody>
       </table>
     </div>
-    <p class="sub" style="margin-top:8px">FB = factor de beneficio (ganado entre perdido). R/año, caída y R / caída son de muestra y fuera de muestra juntos.</p>
+    <p class="sub" style="margin-top:8px">FB = factor de beneficio (ganado entre perdido). R/año, caída y R / caída son de muestra y fuera de muestra juntos.
+      Último año € = lo ganado o perdido en la reserva (el año que no vio ninguna prueba). Saldo hoy € = el capital si hubieras empezado con ella al inicio de la reserva. Euros sin interés compuesto: cada R vale el riesgo sobre el capital inicial.</p>
   </div>
 
   <div class="panel">
@@ -204,6 +207,8 @@ const $=s=>document.querySelector(s);
 const nf=(x,d=0)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
 const cls=x=>x>0?'up':x<0?'dn':'mut';
 let POOL=[],EST={},sortK='retdd',sortD=-1,fdir=0;
+const CAP=()=>Math.max(0,+$('#cap').value||10000), EUR=r=>r*CAP()*(Math.max(0,+$('#rsk').value||1)/100);
+const eu=x=>x==null||isNaN(x)?'–':nf(x,0)+' €';
 const PTN={fuera_de_muestra:'Fuera de muestra',costes_x2:'Costes al doble',vecinos:'Parámetros vecinos',anos:'Estabilidad por años',monte_carlo:'Monte Carlo'};
 
 async function load(){
@@ -248,7 +253,7 @@ function render(){
 }
 
 function row(s){return{dir:s.g.dir,rule:s.condiciones.join(' · '),ops:s.conjunto.ops,pf:s.conjunto.pf,rano:s.conjunto.r_ano,dd:s.conjunto.dd,
-  retdd:s.ret_dd,fpf:s.fuera.pf,res:s.reserva.r,alta:s.desde_alta?s.desde_alta.r:null};}
+  retdd:s.ret_dd,fpf:s.fuera.pf,res:EUR(s.reserva.r),hoy:CAP()+EUR(s.reserva.r)};}
 function table(){
   const q=$('#q').value.trim().toLowerCase(), fr=$('#fres').checked;
   let L=POOL.filter(s=>(!fdir||s.g.dir==fdir)&&(!fr||s.reserva.r>0)&&(!q||(s.entrada+' '+s.salida).toLowerCase().includes(q)));
@@ -262,7 +267,7 @@ function table(){
     <td class="rule"><span class="tk">${s.condiciones.join(' · ')}</span><br><span class="mut">${s.salida}</span></td>
     <td class="num">${r.ops}</td><td class="num">${nf(r.pf,2)}</td><td class="num ${cls(r.rano)}">${nf(r.rano,1)}</td>
     <td class="num">${nf(r.dd,1)}</td><td class="num">${nf(r.retdd,1)}</td><td class="num">${nf(r.fpf,2)}</td>
-    <td class="num ${cls(r.res)}">${nf(r.res,1)}</td><td class="num ${cls(r.alta)}">${r.alta==null?'–':nf(r.alta,1)}</td>
+    <td class="num ${cls(r.res)}">${eu(r.res)}</td><td class="num ${cls(r.res)}">${eu(r.hoy)}</td>
     <td><canvas class="spark" width="220" height="56"></canvas></td></tr>`}).join('');
   document.querySelectorAll('#tb tr').forEach(tr=>{const s=POOL.find(x=>x.id==tr.dataset.id);if(!s)return;
     drawCurve(tr.querySelector('canvas'),s,true); tr.onclick=()=>open(s);});
@@ -280,7 +285,7 @@ function drawCurve(cv,s,mini){
   c.strokeStyle='#253049';c.beginPath();c.moveTo(pad,yy(0));c.lineTo(W-pad,yy(0));c.stroke();
   c.strokeStyle=v[v.length-1]>=0?'#22c55e':'#ef4444';c.lineWidth=mini?1.6:2;c.beginPath();
   v.forEach((y,i)=>i?c.lineTo(xx(i),yy(y)):c.moveTo(xx(i),yy(y)));c.stroke();
-  if(!mini){c.fillStyle='#8a96ad';c.font='22px system-ui';c.fillText(nf(mx,0)+' R',2,yy(mx)+8);
+  if(!mini){c.fillStyle='#8a96ad';c.font='22px system-ui';c.fillText(eu(CAP()+EUR(mx)),2,yy(mx)+8);c.fillText(eu(CAP()+EUR(mn)),2,yy(mn)-4);
     if(t0){c.fillText(new Date(t0*1000).getFullYear(),pad,H-3);c.fillText(new Date(t1*1000).getFullYear(),W-pad-50,H-3);}}
 }
 
@@ -292,9 +297,10 @@ function open(s){
   $('#dc').innerHTML=`
    <div class="blk"><h4>Reglas</h4><p style="margin:0 0 6px">${s.entrada}</p><p style="margin:0" class="mut">${s.salida}</p>
      <p class="mut" style="margin:8px 0 0;font-size:12px">En el pool desde ${s.alta.replace('T',' ').replace('Z','')} UTC${s.abierta?' · operación abierta ahora':''}${s.ultima_entrada?' · última entrada '+new Date(s.ultima_entrada*1000).toLocaleString('es-ES'):''}</p></div>
-   <div class="blk"><h4>Curva en R</h4><canvas id="bigc" width="1000" height="360" style="width:100%;height:auto"></canvas></div>
+   <div class="blk"><h4>Saldo (${eu(CAP())} iniciales, ${nf(+$('#rsk').value,2)} % por operación)</h4><canvas id="bigc" width="1000" height="360" style="width:100%;height:auto"></canvas></div>
    <div class="blk"><h4>Por tramos</h4><table class="seg"><tr><th></th><th class="num">Ops.</th><th class="num">R</th><th class="num">FB</th><th class="num">Aciertos</th><th class="num">Caída</th><th class="num">R/año</th></tr>
      ${segs.map(([n,x])=>x?`<tr><td>${n}</td><td class="num">${x.ops}</td><td class="num ${cls(x.r)}">${nf(x.r,1)}</td><td class="num">${nf(x.pf,2)}</td><td class="num">${nf(x.aciertos,0)} %</td><td class="num">${nf(x.dd,1)}</td><td class="num">${nf(x.r_ano,1)}</td></tr>`:`<tr><td>${n}</td><td colspan="6" class="mut">sin datos aún</td></tr>`).join('')}</table></div>
+   <div class="blk"><h4>Por meses (€)</h4>${mesTabla(s)}</div>
    <div class="blk"><h4>Por años (R)</h4>${yrs.map(([y,v])=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin:2px 0"><span style="width:34px" class="mut">${y}</span>
      <span style="flex:1;position:relative;height:10px"><i style="position:absolute;top:0;bottom:0;${v>=0?'left:50%':'right:50%'};width:${Math.abs(v)/my*50}%;background:${v>=0?'#22c55e':'#ef4444'};border-radius:2px"></i></span>
      <span style="width:46px;text-align:right" class="${cls(v)}">${nf(v,1)}</span></div>`).join('')}</div>
@@ -306,11 +312,21 @@ function open(s){
   drawCurve($('#bigc'),s,false);
   $('#dr').classList.add('open');$('#dbg').classList.add('open');
 }
+function mesTabla(s){
+  const pm=s.por_mes||{}; const ks=Object.keys(pm); if(!ks.length)return '<p class="mut">Sin datos por meses (se rellenan en la próxima vuelta).</p>';
+  const ys=[...new Set(ks.map(k=>k.slice(0,4)))].sort().reverse();
+  const mx=Math.max(1,...ks.map(k=>Math.abs(EUR(pm[k]))));
+  const M=['E','F','M','A','M','J','J','A','S','O','N','D'];
+  return `<div style="overflow-x:auto"><table class="seg" style="font-size:11px"><tr><th></th>${M.map(m=>`<th class="num">${m}</th>`).join('')}<th class="num">Año</th></tr>`+
+   ys.map(y=>{let tot=0;const cells=M.map((_,i)=>{const k=`${y}-${String(i+1).padStart(2,'0')}`;if(!(k in pm))return '<td></td>';const v=EUR(pm[k]);tot+=v;
+     const a=Math.min(1,Math.abs(v)/mx)*0.6+0.08;return `<td class="num" style="background:${v>=0?`rgba(34,197,94,${a})`:`rgba(239,68,68,${a})`}">${nf(v,0)}</td>`}).join('');
+     return `<tr><td>${y}</td>${cells}<td class="num ${cls(tot)}"><b>${nf(tot,0)}</b></td></tr>`}).join('')+'</table></div>';
+}
 const close=()=>{$('#dr').classList.remove('open');$('#dbg').classList.remove('open');};
 $('#dx').onclick=close;$('#dbg').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 document.querySelectorAll('#tbl th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=(sortK==k)?-sortD:-1;sortK=k;table();});
 document.querySelectorAll('#fdir .chip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('#fdir .chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');fdir=+ch.dataset.v;table();});
-$('#fres').onchange=table;$('#q').oninput=table;
+$('#fres').onchange=table;$('#q').oninput=table;$('#cap').oninput=table;$('#rsk').oninput=table;
 load();setInterval(load,5*60*1000);
 </script>
 <script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

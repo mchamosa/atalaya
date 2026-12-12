@@ -135,6 +135,11 @@ def main():
         cv, _ = curve(eng, e, x, r, cut.is0)
         yrs = (eng.t[e] // 86400).astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
         por_ano = {int(y): round(float(r[yrs == y].sum()), 2) for y in np.unique(yrs)}
+        mes = (eng.t[x] // 86400).astype("datetime64[D]").astype("datetime64[M]").astype(str)
+        por_mes = {}
+        for mm, rv in zip(mes, r):
+            por_mes[mm] = por_mes.get(mm, 0.0) + float(rv)
+        por_mes = {k: round(v, 2) for k, v in por_mes.items()}
         ultima = int(eng.t[e[-1]]) if len(e) else None
         abierta = bool(len(x) and x[-1] >= eng.n - 1)
         d = eng.describe(g)
@@ -145,7 +150,7 @@ def main():
             "muestra": seg(eng, g, cut.is0, cut.oos0), "fuera": seg(eng, g, cut.oos0, cut.ho0),
             "reserva": seg(eng, g, cut.ho0, eng.n), "conjunto": seg(eng, g, cut.is0, cut.ho0),
             "desde_alta": seg(eng, g, max(alta_i, cut.ho0), eng.n) if alta_i < eng.n else None,
-            "ret_dd": round(score(g), 2), "por_ano": por_ano, "curva": cv,
+            "ret_dd": round(score(g), 2), "por_ano": por_ano, "por_mes": por_mes, "curva": cv,
             "ultima_entrada": ultima, "abierta": abierta,
         })
     out.sort(key=lambda s: -s["ret_dd"])
