@@ -53,23 +53,26 @@ def jaccard(a, b):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--entrada", default="")
+    ap.add_argument("--activo", default="oro")
     a = ap.parse_args()
 
     cfg = M.load_config()
-    eng = M.Engine(cost=cfg["coste_usd_onza"])
-    estado = M.load_json(M.DATA / "estado.json", {})
-    pool_doc = M.load_json(M.DATA / "pool.json", {})
+    RES = M.res_dir(a.activo)
+    info = M.activos().get(a.activo, {})
+    eng = M.engine_for(a.activo)
+    estado = M.load_json(RES / "estado.json", {})
+    pool_doc = M.load_json(RES / "pool.json", {})
     pool = pool_doc.get("estrategias", [])
 
     files = sorted(glob.glob(os.path.join(a.entrada, "**", "candidatas*.json"), recursive=True)) if a.entrada else []
     tandas = [M.load_json(f, None) for f in files]
-    tandas = [t for t in tandas if t]
+    tandas = [t for t in tandas if t and t.get("activo", "oro") == a.activo]
 
     if not estado.get("cortes"):
         estado["cortes"] = next((t["cortes"] for t in tandas if t.get("cortes")), None) or M.default_cuts(eng, cfg)
         estado["inicio"] = NOW.strftime("%Y-%m-%d")
     cut = M.Cuts(eng, estado["cortes"])
-    eng2 = M.plata_engine(cfg)
+    eng2, par = M.confirm_engine(a.activo)
     def plata(g):
         if eng2 is None:
             return None
@@ -149,8 +152,9 @@ def main():
         ultima = int(eng.t[e[-1]]) if len(e) else None
         abierta = bool(len(x) and x[-1] >= eng.n - 1)
         d = eng.describe(g)
+        hoy = M.run_tests(eng, g, cut, cfg, rng=np.random.default_rng(7), stop_early=False, eng2=eng2)[2]
         out.append({
-            "id": M.key(g), "g": g, "alta": s["alta"], "pruebas": s.get("pruebas", {}),
+            "id": M.key(g), "g": g, "alta": s["alta"], "pruebas": s.get("pruebas", {}), "pruebas_hoy": hoy,
             "direccion": "Compra" if g["dir"] == 1 else "Venta",
             "entrada": d["entrada"], "salida": d["salida"], "condiciones": d["condiciones"],
             "muestra": seg(eng, g, cut.is0, cut.oos0), "fuera": seg(eng, g, cut.oos0, cut.ho0),
@@ -185,23 +189,25 @@ def main():
     estado.update({
         "actualizado": NOW.strftime("%Y-%m-%dT%H:%MZ"), "pool": len(out), "objetivo_pool": objetivo,
         "max_horas": cfg["max_horas"], "intentos_por_vuelta": cfg["intentos_por_vuelta"], "completo": completo,
-        "datos": M.load_json(M.DATA / "oro" / "meta.json", {}), "coste_usd_onza": cfg["coste_usd_onza"],
+        "datos": {k: v for k, v in M.load_json(M.DATA / a.activo / "meta.json", {}).items() if k != "meses_ok"},
+        "activo": a.activo, "nombre": info.get("nombre", a.activo), "confirma": par,
+        "confirma_nombre": M.activos().get(par, {}).get("nombre") if par else None,
         "filtros": {"construir": cfg["construir"], "pruebas": cfg["pruebas"]},
         "senales": len(eng.names),
     })
-    (M.DATA / "estado.json").write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
-    (M.DATA / "pool.json").write_text(json.dumps({
+    (RES / "estado.json").write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
+    (RES / "pool.json").write_text(json.dumps({
         "actualizado": estado["actualizado"], "cortes": estado["cortes"],
         "curva_desde": int(eng.t[cut.is0]), "curva_hasta": int(eng.t[-1]),
         "estrategias": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (M.DATA / "portfolio.json").write_text(json.dumps({"actualizado": estado["actualizado"], "cortes": estado["cortes"],
+    (RES / "portfolio.json").write_text(json.dumps({"actualizado": estado["actualizado"], "cortes": estado["cortes"],
         "curva_desde": int(eng.t[cut.is0]), "curva_hasta": int(eng.t[-1]), "portfolio": port},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if port:
         print(f"Portfolio: {len(port['miembros'])} estrategias ({port['base']}). Reserva: {port['reserva']['r']} R, "
               f"conjunto: {port['conjunto']['r_ano']} R/año, caída {port['conjunto']['dd']} R")
     print(f"Pool: {len(out)} ({nuevas} nuevas). Vuelta: {cr['intentos']:,} intentos, {cr['aprobadas']} aprobadas; "
-          f"oro barajado: {cn['intentos']:,} intentos, {cn['aprobadas']} aprobadas. Horas acumuladas: {tot['horas']:.1f}")
+          f"barajado: {cn['intentos']:,} intentos, {cn['aprobadas']} aprobadas. Horas acumuladas: {tot['horas']:.1f}")
     # para el workflow: ¿seguir?
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:

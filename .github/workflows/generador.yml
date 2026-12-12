@@ -10,8 +10,8 @@ on:
   workflow_dispatch:
     inputs:
       tareas:
-        description: "Tandas reales en paralelo (máx. 19)"
-        default: "10"
+        description: "Tandas reales por activo (más una del activo barajado)"
+        default: "3"
       minutos:
         description: "Minutos máximos por tanda"
         default: "30"
@@ -31,6 +31,7 @@ jobs:
       completo: ${{ steps.estado.outputs.completo }}
       listo: ${{ steps.estado.outputs.listo }}
       matriz: ${{ steps.estado.outputs.matriz }}
+      activos: ${{ steps.estado.outputs.activos }}
       tareas: ${{ steps.estado.outputs.tareas }}
       minutos: ${{ steps.estado.outputs.minutos }}
     steps:
@@ -40,57 +41,58 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests yfinance pandas
-      - name: Descargar oro H1
-        run: python -u scripts/generador/datos_oro.py XAUUSD 8
-      - name: Descargar plata H1 (para confirmar)
-        run: python -u scripts/generador/datos_oro.py XAGUSD 16
+      - run: pip install -q requests yfinance pandas numpy numba
+      - name: Actualizar datos (rápido; el grueso lo baja el workflow de datos cada 2 horas)
+        run: python -u scripts/generador/datos_todos.py 10
       - name: Estado y reparto
         id: estado
         run: |
           python - <<'EOF'
           import json, os
           from pathlib import Path
-          e = json.loads(Path("data/generador/estado.json").read_text()) if Path("data/generador/estado.json").exists() else {}
-          mf = Path("data/generador/oro/meta.json")
-          meta = json.loads(mf.read_text()) if mf.exists() else {}
-          # solo se construye con el histórico completo (si faltan meses, se completan en la próxima vuelta)
-          # vale con huecos sueltos en medio; hace falta empezar antes de 2016 y llegar hasta esta semana
-          from datetime import datetime, timedelta
-          reciente = (datetime.utcnow() - timedelta(days=5)).strftime("%Y-%m-%d")
-          listo = bool(meta) and meta.get("desde", "9999") <= "2016-01-01" and meta.get("hasta", "") >= reciente
-          n = max(1, min(19, int("${{ inputs.tareas }}" or 10)))
+          from datetime import datetime
+          import sys
+          sys.path.insert(0, "scripts/generador")
+          import motor as M
+          n = max(1, min(10, int("${{ inputs.tareas }}" or 3)))
           m = max(1, min(330, int(float("${{ inputs.minutos }}" or 30))))
+          matriz = []
+          listos = []
+          for k, v in M.activos().items():
+              if not v.get("activo", True) or not M.datos_listos(k):
+                  continue
+              e = M.load_json(M.res_dir(k) / "estado.json", {})
+              if e.get("completo"):
+                  continue
+              listos.append(k)
+              matriz += [{"activo": k, "tanda": t} for t in range(n + 1)]   # la 0 es la del activo barajado
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
-              fh.write(f"completo={'true' if e.get('completo') else 'false'}\n")
-              fh.write(f"listo={'true' if listo else 'false'}\n")
-              fh.write("matriz=" + json.dumps(list(range(n + 1))) + "\n")   # la 0 es la de oro barajado
+              fh.write(f"completo={'false' if listos else 'true'}\n")
+              fh.write(f"listo={'true' if listos else 'false'}\n")
+              fh.write("matriz=" + json.dumps(matriz) + "\n")
+              fh.write("activos=" + json.dumps(listos) + "\n")
               fh.write(f"tareas={n}\nminutos={m}\n")
-          print("completo:", e.get("completo"), "datos listos:", listo, meta.get("huecos"), "tareas:", n, "minutos:", m)
+          print("activos listos:", listos, "tandas por activo:", n, "minutos:", m)
           EOF
       - name: Guardar datos
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          [ -d data/generador/oro ] || exit 0
-          rm -rf /tmp/oro /tmp/plata && cp -r data/generador/oro /tmp/oro
-          [ -d data/generador/plata ] && cp -r data/generador/plata /tmp/plata
+          rm -rf /tmp/datos && mkdir -p /tmp/datos
+          for d in data/generador/*/; do n=$(basename $d); [ "$n" = "res" ] || cp -r $d /tmp/datos/$n; done
           for i in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
-            mkdir -p data/generador && rm -rf data/generador/oro && cp -r /tmp/oro data/generador/oro
-            [ -d /tmp/plata ] && rm -rf data/generador/plata && cp -r /tmp/plata data/generador/plata
-            git add data/generador/oro data/generador/plata 2>/dev/null || git add data/generador/oro
+            for d in /tmp/datos/*/; do n=$(basename $d); rm -rf data/generador/$n; cp -r $d data/generador/$n; done
+            git add data/generador
             git diff --cached --quiet && break
-            git commit -m "Generador: datos de oro $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git commit -m "Generador: datos $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push && break
             sleep 10
           done
       - uses: actions/upload-artifact@v4
         with:
           name: oro
-          path: |
-            data/generador/oro
-            data/generador/plata
+          path: data/generador
           retention-days: 2
 
   construir:
@@ -100,7 +102,7 @@ jobs:
     timeout-minutes: 360
     strategy:
       fail-fast: false
-      max-parallel: 12        # deja sitio a los demás workflows de Atalaya
+      max-parallel: 14        # deja sitio a los demás workflows de Atalaya
       matrix:
         tanda: ${{ fromJSON(needs.datos.outputs.matriz) }}
     steps:
@@ -119,12 +121,13 @@ jobs:
         run: |
           EXTRA=""
           if [ "${{ matrix.tanda }}" = "0" ]; then EXTRA="--ruido"; fi
-          python scripts/generador/construir.py --tanda ${{ matrix.tanda }} --de ${{ needs.datos.outputs.tareas }} \
-            --minutos ${{ needs.datos.outputs.minutos }} --salida candidatas-${{ matrix.tanda }}.json $EXTRA
+          python scripts/generador/construir.py --activo ${{ matrix.activo }} --tanda ${{ matrix.tanda }} \
+            --de ${{ needs.datos.outputs.tareas }} --minutos ${{ needs.datos.outputs.minutos }} \
+            --salida candidatas-${{ matrix.activo }}-${{ matrix.tanda }}.json $EXTRA
       - uses: actions/upload-artifact@v4
         with:
-          name: candidatas-${{ matrix.tanda }}
-          path: candidatas-${{ matrix.tanda }}.json
+          name: candidatas-${{ matrix.activo }}-${{ matrix.tanda }}
+          path: candidatas-${{ matrix.activo }}-${{ matrix.tanda }}.json
           retention-days: 2
 
   pool:
@@ -150,16 +153,22 @@ jobs:
           path: /tmp/tandas
           merge-multiple: true
       - name: Juntar en el pool
-        run: python scripts/generador/fusionar.py --entrada /tmp/tandas
+        run: |
+          for a in $(echo '${{ needs.datos.outputs.activos }}' | python -c "import json,sys;print(' '.join(json.load(sys.stdin)))"); do
+            python scripts/generador/fusionar.py --activo $a --entrada /tmp/tandas || echo "fallo en $a"
+          done
       - name: Guardar pool
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/salida && cp data/generador/pool.json data/generador/estado.json data/generador/portfolio.json /tmp/salida/
+          rm -rf /tmp/salida && mkdir -p /tmp/salida/res
+          cp data/generador/pool.json data/generador/estado.json data/generador/portfolio.json /tmp/salida/ 2>/dev/null || true
+          [ -d data/generador/res ] && cp -r data/generador/res/. /tmp/salida/res/
           for i in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
-            cp /tmp/salida/* data/generador/
-            git add data/generador/pool.json data/generador/estado.json data/generador/portfolio.json
+            cp /tmp/salida/*.json data/generador/ 2>/dev/null || true
+            mkdir -p data/generador/res && cp -r /tmp/salida/res/. data/generador/res/
+            git add data/generador/pool.json data/generador/estado.json data/generador/portfolio.json data/generador/res
             git diff --cached --quiet && break
             git commit -m "Generador: pool $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push && break

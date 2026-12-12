@@ -1,0 +1,51 @@
+name: Generador · descarga de históricos
+
+# Baja poco a poco los históricos H1 de todos los activos de data/generador/activos.json.
+# El servidor de datos es lento y corta a ratos, así que va por partes cada 2 horas y no repite meses.
+# Comparte grupo con el generador para no pisarse al guardar.
+
+on:
+  schedule:
+    - cron: "41 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos de descarga"
+        default: "50"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generador
+  cancel-in-progress: false
+
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests yfinance pandas
+      - name: Descargar
+        run: python -u scripts/generador/datos_todos.py ${{ inputs.minutos || 50 }}
+      - name: Guardar
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/datos && mkdir -p /tmp/datos
+          for d in data/generador/*/; do n=$(basename $d); [ "$n" = "res" ] || cp -r $d /tmp/datos/$n; done
+          for i in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            for d in /tmp/datos/*/; do n=$(basename $d); rm -rf data/generador/$n; cp -r $d data/generador/$n; done
+            git add data/generador
+            git diff --cached --quiet && break
+            git commit -m "Generador: históricos $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push && break
+            sleep 10
+          done

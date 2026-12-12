@@ -1,0 +1,19 @@
+{
+ "_nota": "Activos del generador. sym = nombre en Dukascopy; rango = precios razonables (para detectar el divisor); coste = diferencial y comisión por operación: coste_abs en unidades de precio y coste_rel como fracción del precio; confirma = activo con el que se comprueba la misma regla; activo = false para no usarlo.",
+ "oro":     {"nombre": "Oro",          "grupo": "Metales",  "sym": "XAUUSD",        "rango": [250, 9000],   "coste_abs": 0.35, "coste_rel": 0,       "confirma": "plata",   "activo": true},
+ "plata":   {"nombre": "Plata",        "grupo": "Metales",  "sym": "XAGUSD",        "rango": [4, 250],      "coste_abs": 0.03, "coste_rel": 0,       "confirma": "oro",     "activo": true},
+ "platino": {"nombre": "Platino",      "grupo": "Metales",  "sym": "XPTUSD",        "rango": [300, 4000],   "coste_abs": 0,    "coste_rel": 0.0010,  "confirma": "plata",   "activo": true},
+ "cobre":   {"nombre": "Cobre",        "grupo": "Metales",  "sym": "COPPERCMDUSD",  "rango": [0.8, 20000],  "coste_abs": 0,    "coste_rel": 0.0006,  "confirma": "platino", "activo": true},
+ "brent":   {"nombre": "Brent",        "grupo": "Energía",  "sym": "BRENTCMDUSD",   "rango": [10, 250],     "coste_abs": 0,    "coste_rel": 0.0005,  "confirma": "wti",     "activo": true},
+ "wti":     {"nombre": "WTI",          "grupo": "Energía",  "sym": "LIGHTCMDUSD",   "rango": [5, 250],      "coste_abs": 0,    "coste_rel": 0.0005,  "confirma": "brent",   "activo": true},
+ "gas":     {"nombre": "Gas natural",  "grupo": "Energía",  "sym": "GASCMDUSD",     "rango": [0.8, 20],     "coste_abs": 0,    "coste_rel": 0.0015,  "confirma": null,      "activo": true},
+ "trigo":   {"nombre": "Trigo",        "grupo": "Cereales", "sym": "WHEATCMDUSX",   "rango": [1.5, 2000],   "coste_abs": 0,    "coste_rel": 0.0015,  "confirma": "maiz",    "activo": true},
+ "maiz":    {"nombre": "Maíz",         "grupo": "Cereales", "sym": "CORNCMDUSX",    "rango": [1.5, 1500],   "coste_abs": 0,    "coste_rel": 0.0015,  "confirma": "trigo",   "activo": true},
+ "soja":    {"nombre": "Soja",         "grupo": "Cereales", "sym": "SOYBEANCMDUSX", "rango": [4, 3000],     "coste_abs": 0,    "coste_rel": 0.0012,  "confirma": "maiz",    "activo": true},
+ "eurusd":  {"nombre": "EUR/USD",      "grupo": "Divisas",  "sym": "EURUSD",        "rango": [0.6, 2.5],    "coste_abs": 0,    "coste_rel": 0.00010, "confirma": "gbpusd",  "activo": true},
+ "gbpusd":  {"nombre": "GBP/USD",      "grupo": "Divisas",  "sym": "GBPUSD",        "rango": [0.8, 3],      "coste_abs": 0,    "coste_rel": 0.00012, "confirma": "eurusd",  "activo": true},
+ "usdjpy":  {"nombre": "USD/JPY",      "grupo": "Divisas",  "sym": "USDJPY",        "rango": [60, 250],     "coste_abs": 0,    "coste_rel": 0.00010, "confirma": "usdchf",  "activo": true},
+ "usdchf":  {"nombre": "USD/CHF",      "grupo": "Divisas",  "sym": "USDCHF",        "rango": [0.5, 2],      "coste_abs": 0,    "coste_rel": 0.00014, "confirma": "usdjpy",  "activo": true},
+ "audusd":  {"nombre": "AUD/USD",      "grupo": "Divisas",  "sym": "AUDUSD",        "rango": [0.4, 1.5],    "coste_abs": 0,    "coste_rel": 0.00014, "confirma": "nzdusd",  "activo": true},
+ "nzdusd":  {"nombre": "NZD/USD",      "grupo": "Divisas",  "sym": "NZDUSD",        "rango": [0.4, 1.2],    "coste_abs": 0,    "coste_rel": 0.00018, "confirma": "audusd",  "activo": true}
+}

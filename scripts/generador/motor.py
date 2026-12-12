@@ -289,7 +289,7 @@ def build_signals(t, o, h, l, c):
 
 # ---------------------------------------------------------------- simulación
 @njit(cache=True)
-def simulate(mat, conds, direction, o, h, l, c, a14, ksl, ktp, mb, cost, i0, i1,
+def simulate(mat, conds, direction, o, h, l, c, a14, ksl, ktp, mb, cost, cost_rel, i0, i1,
              out_e, out_x, out_r):
     """Recorre las velas [i0, i1). Devuelve el número de operaciones escritas en out_*."""
     n_tr = 0
@@ -341,7 +341,7 @@ def simulate(mat, conds, direction, o, h, l, c, a14, ksl, ktp, mb, cost, i0, i1,
         if n_tr < cap:
             out_e[n_tr] = e
             out_x[n_tr] = j
-            out_r[n_tr] = ((px - ent) * direction - cost) / risk
+            out_r[n_tr] = ((px - ent) * direction - cost - ent * cost_rel) / risk
         n_tr += 1
         i = j   # la vela de salida puede dar una señal nueva
     return min(n_tr, cap)
@@ -405,7 +405,8 @@ def tstat(r, n):
 
 
 class Engine:
-    def __init__(self, cost=0.35, noise_seed=None, carpeta="oro", noise_ref=None):
+    def __init__(self, cost=0.35, noise_seed=None, carpeta="oro", noise_ref=None, cost_rel=0.0):
+        self.cost_rel = cost_rel
         self.t, self.o, self.h, self.l, self.c = load_bars(carpeta)
         self.noise_ref = None
         if noise_seed is not None:
@@ -424,10 +425,12 @@ class Engine:
         return int(np.searchsorted(self.t, ts))
 
     def run(self, g, i0, i1, cost=None, copy=False):
+        """cost: multiplicador del coste (None = 1)."""
+        mult = 1.0 if cost is None else cost
         conds = np.asarray(g["c"], dtype=np.int64)
         m = simulate(self.mat, conds, int(g["dir"]), self.o, self.h, self.l, self.c, self.a14,
                      SL_OPTS[g["sl"]], TP_OPTS[g["tp"]], MB_OPTS[g["mb"]],
-                     self.cost if cost is None else cost, i0, i1, self.e, self.x, self.r)
+                     self.cost * mult, self.cost_rel * mult, i0, i1, self.e, self.x, self.r)
         if copy:
             return self.e[:m].copy(), self.x[:m].copy(), self.r[:m].copy()
         return m
@@ -476,6 +479,7 @@ def default_config():
             "vecinos": {"min_fraccion": 0.66, "min_pf": 1.05},
             "anos": {"min_fraccion": 0.6, "min_ops_ano": 5},
             "monte_carlo": {"simulaciones": 300, "percentil": 5},
+            "sin_tendencia": {"min_pf": 1.10},
             "plata": {"min_pf": 1.10, "min_ops": 60},
         },
         "coste_plata_usd_onza": 0.03,
@@ -547,7 +551,7 @@ def run_tests(eng, g, cut, cfg, rng=None, stop_early=True, eng2=None):
     if not ok and stop_early:
         return False, "fuera_de_muestra", det
     # 2. costes al doble (muestra + fuera de muestra)
-    n, net, pf, dd, wr = eng.stats(g, cut.is0, cut.ho0, cost=eng.cost * 2)
+    n, net, pf, dd, wr = eng.stats(g, cut.is0, cut.ho0, cost=2.0)
     ok = pf >= P["costes_x2"]["min_pf"]
     det["costes_x2"] = {"pf": round(pf, 2), "r": round(net, 2), "ok": bool(ok)}
     if not ok and stop_early:
@@ -576,6 +580,21 @@ def run_tests(eng, g, cut, cfg, rng=None, stop_early=True, eng2=None):
     det["anos"] = {"positivos": int(pos), "total": int(tot), "por_ano": by_year, "ok": bool(ok)}
     if not ok and stop_early:
         return False, "anos", det
+    # 4 bis. sin la tendencia: a cada operación se le quita lo que el mercado se movió de media mientras estuvo abierta
+    if len(r):
+        lc = np.log(eng.c[cut.is0:cut.ho0])
+        mu = (lc[-1] - lc[0]) / max(len(lc) - 1, 1)              # deriva media por vela (logarítmica)
+        risk = SL_OPTS[g["sl"]] * eng.a14[e - 1]
+        hold = (x - e + 1).astype(np.float64)
+        drift = eng.o[e] * (np.exp(mu * hold) - 1.0) * g["dir"]
+        ra = r - drift / np.where(risk > 0, risk, np.inf)
+        gl = -ra[ra < 0].sum()
+        pfa = ra[ra > 0].sum() / gl if gl > 0 else 99.0
+        ok = ra.sum() > 0 and pfa >= P["sin_tendencia"]["min_pf"]
+        det["sin_tendencia"] = {"r": round(float(ra.sum()), 2), "pf": round(float(min(pfa, 99)), 2),
+                                "quitado": round(float(r.sum() - ra.sum()), 2), "ok": bool(ok)}
+        if not ok and stop_early:
+            return False, "sin_tendencia", det
     rng = rng or np.random.default_rng(12345)
     sims = P["monte_carlo"]["simulaciones"]
     idx = rng.integers(0, len(r), size=(sims, len(r)))
@@ -600,11 +619,11 @@ def run_tests(eng, g, cut, cfg, rng=None, stop_early=True, eng2=None):
     return all(v["ok"] for v in det.values()), None, det
 
 
-TEST_ORDER = ["fuera_de_muestra", "costes_x2", "vecinos", "anos", "monte_carlo", "plata"]
+TEST_ORDER = ["fuera_de_muestra", "costes_x2", "vecinos", "anos", "sin_tendencia", "monte_carlo", "plata"]
 
 
 def plata_engine(cfg, noise_seed=None, noise_ref=None):
-    """Motor de la plata si hay histórico suficiente (desde antes de 2016); si no, None."""
+    """(Compatibilidad) motor de la plata si hay histórico suficiente; si no, None."""
     meta = load_json(DATA / "plata" / "meta.json", {})
     if not meta or meta.get("desde", "9999") > "2016-01-01":
         return None
@@ -612,3 +631,46 @@ def plata_engine(cfg, noise_seed=None, noise_ref=None):
         return Engine(cost=cfg.get("coste_plata_usd_onza", 0.03), noise_seed=noise_seed, carpeta="plata", noise_ref=noise_ref)
     except Exception:
         return None
+
+
+# ---------------------------------------------------------------- varios activos
+def activos():
+    a = load_json(DATA / "activos.json", {})
+    return {k: v for k, v in a.items() if isinstance(v, dict)}
+
+
+def res_dir(activo):
+    """Dónde se guardan estado, pool y portfolio de un activo (el oro, en la raíz por compatibilidad)."""
+    d = DATA if activo == "oro" else DATA / "res" / activo
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def datos_listos(activo, min_anos=7):
+    meta = load_json(DATA / activo / "meta.json", {})
+    if not meta.get("velas") or not meta.get("desde") or not meta.get("hasta"):
+        return False
+    d0 = datetime.strptime(meta["desde"][:10], "%Y-%m-%d")
+    d1 = datetime.strptime(meta["hasta"][:10], "%Y-%m-%d")
+    reciente = (datetime.now(UTC).replace(tzinfo=None) - d1).days <= 5
+    return reciente and (d1 - d0).days >= min_anos * 365
+
+
+def engine_for(activo, noise_seed=None, noise_ref=None):
+    a = activos().get(activo, {})
+    return Engine(cost=a.get("coste_abs", 0.0), cost_rel=a.get("coste_rel", 0.0), noise_seed=noise_seed,
+                  carpeta=activo, noise_ref=noise_ref)
+
+
+def confirm_engine(activo, noise_seed=None, noise_ref=None):
+    """Motor del activo pareja (para la prueba de confirmación) si tiene histórico desde antes de 2016."""
+    par = activos().get(activo, {}).get("confirma")
+    if not par:
+        return None, None
+    meta = load_json(DATA / par / "meta.json", {})
+    if not meta.get("velas") or meta.get("desde", "9999") > "2016-01-01":
+        return None, par
+    try:
+        return engine_for(par, noise_seed, noise_ref), par
+    except Exception:
+        return None, par

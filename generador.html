@@ -137,10 +137,11 @@ canvas.spark{width:110px;height:28px;display:block}
 <main>
   <div class="panel">
     <h2>Generador de estrategias <span class="count" id="sym">XAUUSD H1</span></h2>
+    <div class="chips" id="acts" style="margin:6px 0 10px"></div>
     <p class="sub" id="upd">Cargando…</p>
     <div class="flow">
       <div class="node" id="nC"><b>Construir</b><span id="nCs">reglas al azar</span></div><div class="link"></div>
-      <div class="node" id="nT"><b>Testear</b><span id="nTs">6 pruebas</span></div><div class="link"></div>
+      <div class="node" id="nT"><b>Testear</b><span id="nTs">7 pruebas</span></div><div class="link"></div>
       <div class="node" id="nP"><b>Pool</b><span id="nPs">0</span></div>
     </div>
     <div class="loop" id="loop">Repetir hasta 500 en el pool · máximo 1000 h</div>
@@ -158,7 +159,7 @@ canvas.spark{width:110px;height:28px;display:block}
     <div class="kpis" id="ptk"></div>
     <div class="blk" style="margin-top:12px"><canvas id="ptc" width="1000" height="320" style="width:100%;height:auto"></canvas></div>
     <div id="ptm" style="margin-top:10px"></div>
-    <div class="wrap" style="margin-top:10px"><table><thead><tr><th>Lado</th><th>Reglas</th><th class="num">FB plata</th><th class="num">Último año €</th></tr></thead><tbody id="ptl"></tbody></table></div>
+    <div class="wrap" style="margin-top:10px"><table><thead><tr><th>Lado</th><th>Reglas</th><th class="num">FB pareja</th><th class="num">Último año €</th></tr></thead><tbody id="ptl"></tbody></table></div>
   </div>
 
   <div class="note" id="explica">
@@ -166,8 +167,8 @@ canvas.spark{width:110px;height:28px;display:block}
     (diferencial y comisión). Arriesgando un 1 % por operación, 10 R son más o menos un 10 %.
     <strong>Muestra</strong> son los años con los que se construye, <strong>fuera de muestra</strong> los que se usan en las pruebas y
     la <strong>reserva</strong> el último año, que no mira ninguna prueba: es el examen honesto. <strong>Desde el alta</strong> es lo que ha hecho
-    después de entrar en el pool. La tanda de <strong>oro barajado</strong> busca estrategias en las mismas velas desordenadas, donde no hay
-    ningún patrón real: lo que aprueba allí es suerte. La última prueba exige que la misma regla, sin tocar, gane también en la <strong>plata</strong>. Si en el oro de verdad no aprueban bastantes más por millón, desconfía del pool.
+    después de entrar en el pool. La tanda <strong>barajada</strong> busca estrategias en las mismas velas desordenadas, donde no hay
+    ningún patrón real: lo que aprueba allí es suerte. La última prueba exige que la misma regla, sin tocar, gane también en su <strong>pareja</strong> (oro con plata, Brent con WTI, trigo con maíz, EUR/USD con GBP/USD…), y otra le quita lo que el mercado subió o bajó de media mientras la operación estaba abierta (<strong>sin tendencia</strong>). Si en el oro de verdad no aprueban bastantes más por millón, desconfía del pool.
   </div>
 
   <div class="panel">
@@ -177,7 +178,7 @@ canvas.spark{width:110px;height:28px;display:block}
     </div>
     <div class="tools">
       <label class="chk"><input type="checkbox" id="fres"> Solo con reserva positiva</label>
-      <label class="chk"><input type="checkbox" id="fpla"> Solo confirmadas en plata</label>
+      <label class="chk"><input type="checkbox" id="fpla"> Solo confirmadas en su pareja</label>
       <input type="search" id="q" placeholder="Buscar en las reglas (RSI, media, Londres…)">
       <label class="chk">Capital <input type="number" id="cap" value="10000" step="1000" min="100" style="width:90px"> €</label>
       <label class="chk">Riesgo por operación <input type="number" id="rsk" value="1" step="0.25" min="0.1" max="10" style="width:60px"> %</label>
@@ -188,7 +189,7 @@ canvas.spark{width:110px;height:28px;display:block}
           <th data-k="dir">Lado</th><th data-k="rule">Reglas</th>
           <th class="num" data-k="ops">Ops.</th><th class="num" data-k="pf">FB</th><th class="num" data-k="rano">R/año</th>
           <th class="num" data-k="dd">Caída R</th><th class="num" data-k="retdd">R / caída</th>
-          <th class="num" data-k="fpf">FB fuera</th><th class="num" data-k="ppf">FB plata</th><th class="num" data-k="res">Último año €</th><th class="num" data-k="hoy">Saldo hoy €</th>
+          <th class="num" data-k="fpf">FB fuera</th><th class="num" data-k="ppf">FB pareja</th><th class="num" data-k="res">Último año €</th><th class="num" data-k="hoy">Saldo hoy €</th>
           <th>Curva</th>
         </tr></thead>
         <tbody id="tb"><tr><td colspan="12" class="empty">Sin estrategias todavía.</td></tr></tbody>
@@ -216,30 +217,41 @@ canvas.spark{width:110px;height:28px;display:block}
 const $=s=>document.querySelector(s);
 const nf=(x,d=0)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
 const cls=x=>x>0?'up':x<0?'dn':'mut';
-let POOL=[],EST={},sortK='retdd',sortD=-1,fdir=0;
+let POOL=[],EST={},sortK='retdd',sortD=-1,fdir=0,ACTS={};
+let ACT=(new URLSearchParams(location.search).get('a'))||'oro';
+const BASE=k=>k==='oro'?'data/generador/':`data/generador/res/${k}/`;
 const CAP=()=>Math.max(0,+$('#cap').value||10000), EUR=r=>r*CAP()*(Math.max(0,+$('#rsk').value||1)/100);
 const eu=x=>x==null||isNaN(x)?'–':nf(x,0)+' €';
-const PTN={fuera_de_muestra:'Fuera de muestra',costes_x2:'Costes al doble',vecinos:'Parámetros vecinos',anos:'Estabilidad por años',monte_carlo:'Monte Carlo',plata:'Misma regla en plata'};
+const PTN={fuera_de_muestra:'Fuera de muestra',costes_x2:'Costes al doble',vecinos:'Parámetros vecinos',anos:'Estabilidad por años',monte_carlo:'Monte Carlo',plata:'Misma regla en la pareja',sin_tendencia:'Sin tendencia'};
 
 async function load(){
   const bust='?t='+Date.now();
   try{
-    const [e,p]=await Promise.all([fetch('data/generador/estado.json'+bust).then(r=>r.ok?r.json():{}),
-                                   fetch('data/generador/pool.json'+bust).then(r=>r.ok?r.json():{estrategias:[]})]);
+    ACTS=await fetch('data/generador/activos.json'+bust).then(r=>r.ok?r.json():{}).catch(()=>({}));
+    delete ACTS._nota;
+    const ests=await Promise.all(Object.keys(ACTS).map(k=>fetch(BASE(k)+'estado.json'+bust).then(r=>r.ok?r.json():null).catch(()=>null)));
+    Object.keys(ACTS).forEach((k,i)=>ACTS[k].est=ests[i]);
+    $('#acts').innerHTML=Object.entries(ACTS).filter(([k,v])=>v.activo!==false).map(([k,v])=>{const e=v.est;const n=e?e.pool:null;
+      return `<span class="chip${k===ACT?' on':''}" data-a="${k}" title="${v.grupo}">${v.nombre}${n!=null?` · ${n}`:' · sin datos'}</span>`}).join('');
+    document.querySelectorAll('#acts .chip').forEach(c=>c.onclick=()=>{ACT=c.dataset.a;history.replaceState(null,'','?a='+ACT);load();});
+    const [e,p]=await Promise.all([fetch(BASE(ACT)+'estado.json'+bust).then(r=>r.ok?r.json():{}),
+                                   fetch(BASE(ACT)+'pool.json'+bust).then(r=>r.ok?r.json():{estrategias:[]})]);
     EST=e||{}; POOL=(p&&p.estrategias)||[]; window.PDOC=p||{};
-    try{ window.PORT=await fetch('data/generador/portfolio.json'+bust).then(r=>r.ok?r.json():null); }catch(_){ window.PORT=null; }
+    try{ window.PORT=await fetch(BASE(ACT)+'portfolio.json'+bust).then(r=>r.ok?r.json():null); }catch(_){ window.PORT=null; }
   }catch(err){EST={};POOL=[];}
   render();
 }
 
 function render(){
   const t=EST.totales||{}, d=EST.datos||{};
+  if(!EST.actualizado){const a=ACTS[ACT]||{};$('#sym').textContent=(a.nombre||ACT)+' · '+(a.sym||'')+' H1';}
   $('#upd').textContent=EST.actualizado?('Actualizado '+new Date(EST.actualizado.replace('Z',':00Z')).toLocaleString('es-ES')+
-     (EST.completo?' · completado':' · en marcha')):'La primera vuelta todavía no ha terminado.';
+     (EST.completo?' · completado':' · en marcha')):'Todavía sin resultados: el histórico de este activo se está descargando o la primera vuelta no ha terminado.';
   const obj=EST.objetivo_pool||500, mh=EST.max_horas||1000;
   $('#loop').textContent=`Repetir hasta ${obj} en el pool · máximo ${nf(mh)} h`;
-  $('#nPs').textContent=`${d.simbolo||'XAUUSD'} ${d.marco||'H1'} · ${POOL.length}`;
+  $('#nPs').textContent=`${d.simbolo||''} ${d.marco||'H1'} · ${POOL.length}`; const AI=ACTS[ACT]||{}; $('#sym').textContent=`${EST.nombre||AI.nombre||ACT} · ${d.simbolo||AI.sym||''} H1`;
   const last=(EST.vueltas||[])[0];
+  $('#nCs').textContent='reglas al azar y evolución'; $('#nTs').textContent='7 pruebas'; $('#nT').classList.remove('run');
   if(last){$('#nCs').textContent=`última vuelta: ${nf(last.real.intentos)} intentos`;$('#nTs').textContent=`${nf(last.real.construir)} probadas · ${nf(last.real.aprobadas)} aprobadas`;}
   if(!EST.completo&&EST.actualizado)$('#nT').classList.add('run');
   const pm=(a,i)=>i?a/i*1e6:null;
@@ -250,7 +262,7 @@ function render(){
     ['Pool',`${POOL.length} / ${obj}`,'',POOL.length/obj],
     ['Horas de cálculo',`${nf(t.horas||0,1)} / ${nf(mh)}`,`${nf(t.vueltas||0)} vueltas`,(t.horas||0)/mh],
     ['Intentos',nf(t.intentos||0),`${nf(t.construir||0)} pasaron a pruebas`],
-    ['Ventaja sobre el azar',ventaja,vs||'aprobadas por millón: oro real frente a barajado'],
+    ['Ventaja sobre el azar',ventaja,vs||'aprobadas por millón: real frente a barajado'],
     ['Datos',d.fuente?d.fuente.split(' (')[0]:'–',d.desde?`${d.desde} a ${(d.hasta||'').slice(0,10)} · ${nf(d.velas)} velas`:'' ],
     ['Cortes',EST.cortes?`fuera ${EST.cortes.fuera_de_muestra.slice(0,4)}`:'–',EST.cortes?`reserva desde ${EST.cortes.reserva}`:''],
   ];
@@ -315,9 +327,9 @@ function drawCurve(cv,s,mini){
 }
 
 function open(s){
-  $('#dt').textContent=s.direccion+' · oro H1';
+  $('#dt').textContent=s.direccion+' · '+(EST.nombre||(ACTS[ACT]||{}).nombre||ACT)+' H1';
   const segs=[['Muestra',s.muestra],['Fuera de muestra',s.fuera],['Reserva',s.reserva],['Desde el alta',s.desde_alta],
-    ['Plata (muestra y fuera)',s.plata&&s.plata.conjunto],['Plata (reserva)',s.plata&&s.plata.reserva]];
+    [(EST.confirma_nombre||'Pareja')+' (muestra y fuera)',s.plata&&s.plata.conjunto],[(EST.confirma_nombre||'Pareja')+' (reserva)',s.plata&&s.plata.reserva]];
   const yrs=Object.entries(s.por_ano||{}), my=Math.max(1,...yrs.map(([,v])=>Math.abs(v)));
   const pr=s.pruebas||{};
   $('#dc').innerHTML=`
@@ -333,7 +345,7 @@ function open(s){
    <div class="blk"><h4>Pruebas al entrar en el pool</h4><ul class="chk">${Object.keys(PTN).map(k=>{const p=pr[k];if(!p)return '';
      let txt='';if(k=='fuera_de_muestra')txt=`${p.ops} ops., FB ${nf(p.pf,2)}, ${nf(p.r,1)} R${p.t!=null?', t '+nf(p.t,1):''}`;
      if(k=='costes_x2')txt=`FB ${nf(p.pf,2)}, ${nf(p.r,1)} R`; if(k=='vecinos')txt=`${p.buenos} de ${p.total} variantes siguen ganando`;
-     if(k=='anos')txt=`${p.positivos} de ${p.total} años positivos`; if(k=='plata')txt=`${p.ops} ops., FB ${nf(p.pf,2)}, ${nf(p.r,1)} R`; if(k=='monte_carlo')txt=`en el peor 5 %: ${nf(p.r_peor,1)} R, caída ${nf(p.dd_peor,1)} R`;
+     if(k=='anos')txt=`${p.positivos} de ${p.total} años positivos`; if(k=='sin_tendencia')txt=`${nf(p.r,1)} R, FB ${nf(p.pf,2)} (quitados ${nf(p.quitado,1)} R de tendencia)`; if(k=='plata')txt=`${p.ops} ops., FB ${nf(p.pf,2)}, ${nf(p.r,1)} R`; if(k=='monte_carlo')txt=`en el peor 5 %: ${nf(p.r_peor,1)} R, caída ${nf(p.dd_peor,1)} R`;
      return `<li><span class="${p.ok?'ok':'ko'}">${p.ok?'✔':'✘'}</span> ${PTN[k]}: <span class="mut">${txt}</span></li>`}).join('')}</ul></div>`;
   drawCurve($('#bigc'),s,false);
   $('#dr').classList.add('open');$('#dbg').classList.add('open');

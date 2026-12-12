@@ -28,10 +28,14 @@ def _stats(xs, rs):
 
 
 def build(eng, cut, estrategias, cfg, max_n=8, max_corr=0.5):
-    cands = [s for s in estrategias if s.get("plata") and s["plata"]["conjunto"]["pf"] >= 1.1 and s["plata"]["conjunto"]["r"] > 0]
-    base = "confirmadas en plata"
+    def ok(s, k):
+        p = (s.get("pruebas_hoy") or {}).get(k)
+        return p is None or p.get("ok", False)
+    con_par = any((s.get("pruebas_hoy") or {}).get("plata") for s in estrategias)
+    cands = [s for s in estrategias if ok(s, "sin_tendencia") and ok(s, "plata")]
+    base = "sin depender de la tendencia" + (" y confirmadas en su pareja" if con_par else "")
     if len(cands) < 3:
-        cands, base = list(estrategias), "todo el pool (aún hay pocas confirmadas en plata)"
+        cands, base = list(estrategias), "todo el pool (aún hay pocas que pasen todas las pruebas)"
     if not cands:
         return None
     months = (eng.t // 86400).astype("datetime64[D]").astype("datetime64[M]")
@@ -49,6 +53,7 @@ def build(eng, cut, estrategias, cfg, max_n=8, max_corr=0.5):
         net, dd = _stats(xs, rs)
         return net / max(dd, 1.0), net, dd
 
+    dirs = {s["id"]: s["g"]["dir"] for s in cands}
     chosen = [max(data, key=lambda i: score([i])[0])]
     while len(chosen) < max_n:
         best = None
@@ -56,6 +61,9 @@ def build(eng, cut, estrategias, cfg, max_n=8, max_corr=0.5):
             if i in chosen:
                 continue
             if max(abs(np.corrcoef(data[i][2], data[j][2])[0, 1]) for j in chosen) > max_corr:
+                continue
+            d = dirs[i]   # equilibrio: como mucho 3 de cada 4 del mismo lado si hay del otro
+            if sum(dirs[j] == d for j in chosen) >= max(2, int(max_n * 0.75)) and any(dirs[k] != d for k in data):
                 continue
             sc = score(chosen + [i])[0]
             if best is None or sc > best[0]:
@@ -92,6 +100,6 @@ def build(eng, cut, estrategias, cfg, max_n=8, max_corr=0.5):
     corr = []
     for a in chosen:
         corr.append([round(float(np.corrcoef(data[a][2], data[b][2])[0, 1]), 2) if a != b else 1.0 for b in chosen])
-    return {"base": base, "candidatas": len(cands), "miembros": chosen, "correlacion": corr,
+    return {"base": base, "compras": sum(dirs[i] == 1 for i in chosen), "ventas": sum(dirs[i] == -1 for i in chosen), "candidatas": len(cands), "miembros": chosen, "correlacion": corr,
             "muestra": seg(cut.is0, cut.oos0), "fuera": seg(cut.oos0, cut.ho0), "reserva": seg(cut.ho0, eng.n),
             "conjunto": seg(cut.is0, cut.ho0), "curva": curva, "por_mes": por_mes}

@@ -26,9 +26,14 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
-# uso: datos_oro.py [XAUUSD|XAGUSD] [minutos]
-SYM = (sys.argv[1] if len(sys.argv) > 1 else "XAUUSD").upper()
-CONF = {"XAUUSD": ("oro", (250, 9000), "GC=F"), "XAGUSD": ("plata", (4, 250), "SI=F")}[SYM]
+# uso: datos_oro.py <clave de activos.json, p. ej. oro, eurusd> [minutos]
+_ACT = json.loads((ROOT / "data" / "generador" / "activos.json").read_text(encoding="utf-8"))
+_ARG = (sys.argv[1] if len(sys.argv) > 1 else "oro")
+_ALIAS = {v["sym"].upper(): k for k, v in _ACT.items() if isinstance(v, dict)}
+CLAVE = _ALIAS.get(_ARG.upper(), _ARG.lower())
+_A = _ACT[CLAVE]
+SYM = _A["sym"]
+CONF = (CLAVE, tuple(_A["rango"]), {"oro": "GC=F", "plata": "SI=F"}.get(CLAVE))
 MINUTOS = float(sys.argv[2]) if len(sys.argv) > 2 else 22
 OUT = ROOT / "data" / "generador" / CONF[0]
 UTC = timezone.utc
@@ -87,7 +92,7 @@ def decode(recs: list[tuple]) -> list[list]:
                 best = (ok, idx)
         _ORDER = best[1]
         med = sorted(r[_ORDER[1]] for r in recs)[len(recs) // 2]
-        for div in (1000, 100, 10, 1, 10000):
+        for div in (1000, 100, 10, 1, 10000, 100000):
             if CONF[1][0] <= med / div <= CONF[1][1]:
                 _DIV = div
                 break
@@ -174,7 +179,10 @@ def fetch_month(y: int, m: int, now: datetime):
         bars = month_hours(y, m)
         if bars == ERR:
             return ERR
-    if bars is None:   # mes en curso o fichero mensual aún no publicado: por días
+    reciente = (now.year * 12 + now.month) - (y * 12 + m) <= 1
+    if bars is None and not reciente:   # mes antiguo sin fichero: no hay datos de ese mes
+        return []
+    if bars is None:   # mes en curso o anterior aún sin fichero mensual: por días
         bars = []
         d = datetime(y, m, 1, tzinfo=UTC)
         while d.month == m and d.date() <= now.date():
@@ -245,7 +253,7 @@ def main() -> int:
 
     source = f"Dukascopy ({SYM}, BID)"
     existing = list(OUT.glob("*.csv")) if OUT.exists() else []
-    if fetched == 0 and not existing:
+    if fetched == 0 and not existing and CONF[2]:
         print(f"Dukascopy no responde: uso el respaldo de Yahoo ({CONF[2]}, 730 días)")
         source = f"Yahoo Finance (futuro {CONF[2]}, 730 días)"
         for b in yahoo_fallback():
@@ -257,8 +265,11 @@ def main() -> int:
 
     files = sorted(OUT.glob("*.csv"))
     if not files:
-        print("No hay datos de oro", file=sys.stderr)
-        return 1
+        print(f"Sin datos de {SYM} todavía", file=sys.stderr)
+        meta_f.parent.mkdir(parents=True, exist_ok=True)
+        meta_f.write_text(json.dumps({"simbolo": SYM, "marco": "H1", "huecos": [k for k in todos if k not in ok],
+                                      "meses_ok": sorted(ok), "velas": 0}, ensure_ascii=False))
+        return 0
     first = load_year(int(files[0].stem)); last = load_year(int(files[-1].stem))
     total = sum(sum(1 for _ in f.open()) - 1 for f in files)
     huecos = [k for k in todos if k not in ok]

@@ -125,18 +125,20 @@ def main():
     ap.add_argument("--intentos", type=int, default=0, help="cupo de esta tanda (0 = el de la vuelta repartido)")
     ap.add_argument("--salida", default="candidatas.json")
     ap.add_argument("--procesos", type=int, default=0)
-    ap.add_argument("--ruido", action="store_true", help="probar sobre oro barajado (vara de medir de la suerte)")
+    ap.add_argument("--ruido", action="store_true", help="probar sobre el activo barajado (vara de medir de la suerte)")
+    ap.add_argument("--activo", default="oro")
     a = ap.parse_args()
 
     t_start = time.time()
     CFG = M.load_config()
-    ENG = M.Engine(cost=CFG["coste_usd_onza"], noise_seed=(int(time.time()) + a.tanda) if a.ruido else None)
-    estado = M.load_json(M.DATA / "estado.json", {})
+    RES = M.res_dir(a.activo)
+    ENG = M.engine_for(a.activo, noise_seed=(int(time.time()) + a.tanda) if a.ruido else None)
+    estado = M.load_json(RES / "estado.json", {})
     cuts = estado.get("cortes") or M.default_cuts(ENG, CFG)
     CUT = M.Cuts(ENG, cuts)
-    ENG2 = M.plata_engine(CFG, noise_seed=(int(time.time()) + a.tanda + 999) if a.ruido else None,
-                          noise_ref=ENG.noise_ref)
-    print("Plata:", f"{ENG2.n} velas" if ENG2 else "sin datos suficientes, prueba desactivada", flush=True)
+    ENG2, par = M.confirm_engine(a.activo, noise_seed=(int(time.time()) + a.tanda + 999) if a.ruido else None,
+                                 noise_ref=ENG.noise_ref)
+    print(f"Activo {a.activo}. Confirmación en {par}:", f"{ENG2.n} velas" if ENG2 else "desactivada (sin pareja o sin datos)", flush=True)
     # compilar numba una vez antes de repartir
     ENG.stats({"dir": 1, "c": [0], "sl": 0, "tp": 0, "mb": 0}, CUT.is0, CUT.oos0)
     print(f"Datos: {ENG.n} velas, {ENG.mat.shape[0]} señales. Cortes: {cuts}. Preparado en {time.time()-t_start:.1f} s",
@@ -146,11 +148,11 @@ def main():
     procs = a.procesos or os.cpu_count() or 1
     deadline = t_start + a.minutos * 60
     base_seed = (int(time.time() * 1000) ^ (a.tanda * 7919)) & 0x7FFFFFFF
-    estado_sem = M.load_json(M.DATA / "estado.json", {})
+    estado_sem = M.load_json(RES / "estado.json", {})
     if a.ruido:   # el barajado parte de sus propias aprobadas anteriores, para comparar en igualdad
         semillas = estado_sem.get("semillas_barajado", [])
     else:
-        semillas = [s["g"] for s in M.load_json(M.DATA / "pool.json", {}).get("estrategias", [])]
+        semillas = [s["g"] for s in M.load_json(RES / "pool.json", {}).get("estrategias", [])]
     semillas = [g for g in semillas if all(0 <= c < ENG.mat.shape[0] for c in g["c"])]
     print(f"Madres para el modo genético: {len(semillas)}", flush=True)
     jobs = [(base_seed + p * 104729, quota // procs + (1 if p < quota % procs else 0), deadline, semillas)
@@ -161,12 +163,12 @@ def main():
     cnt = {k: sum(r[0][k] for r in res) for k in res[0][0]}
     found = [f for r in res for f in r[1]]
     secs = time.time() - t_start
-    out = {"tanda": a.tanda, "ruido": bool(a.ruido), "con_plata": ENG2 is not None, "segundos": round(secs, 1), "procesos": procs, "cortes": cuts,
+    out = {"activo": a.activo, "tanda": a.tanda, "ruido": bool(a.ruido), "con_plata": ENG2 is not None, "segundos": round(secs, 1), "procesos": procs, "cortes": cuts,
            "contadores": cnt, "candidatas": found}
     with open(a.salida, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False)
     rate = cnt["intentos"] / secs if secs else 0
-    print(("[ORO BARAJADO] " if a.ruido else "") + f"Tanda {a.tanda}: {cnt['intentos']:,} intentos en {secs/60:.1f} min ({rate:,.0f}/s). "
+    print(f"[{a.activo}{' BARAJADO' if a.ruido else ''}] Tanda {a.tanda}: {cnt['intentos']:,} intentos en {secs/60:.1f} min ({rate:,.0f}/s). "
           f"Construir {cnt['construir']:,}. Pruebas: " + ", ".join(f"{k} {cnt[k]}" for k in M.TEST_ORDER)
           + f". Aprobadas: {len(found)}", flush=True)
 
