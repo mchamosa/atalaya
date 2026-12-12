@@ -229,6 +229,57 @@ def build_signals(t, o, h, l, c):
     add("Viernes", wd == 4)
     add("De martes a jueves", (wd >= 1) & (wd <= 3))
 
+    # ---- niveles de sesión, de ayer y de la semana (añadidos al final: no cambian los índices anteriores)
+    oh = (t % 86400) // 3600                      # hora de apertura de la vela (UTC)
+    pdc = np.where(pos > 0, c[np.maximum(first_idx[np.minimum(pos, len(first_idx) - 1)] - 1, 0)], np.nan)
+    add("Cierre por encima del cierre de ayer", c > pdc)
+    add("Cierre por debajo del cierre de ayer", c < pdc)
+    add("A menos de 0,5 ATR del máximo de ayer", np.abs(c - pdh) < 0.5 * a14)
+    add("A menos de 0,5 ATR del mínimo de ayer", np.abs(c - pdl) < 0.5 * a14)
+    # rango asiático del día (velas que abren de 00 a 06 UTC), válido desde las 07
+    asia_h = np.full_like(c, np.nan); asia_l = np.full_like(c, np.nan)
+    ah = np.where(oh < 7, h, -np.inf); al = np.where(oh < 7, l, np.inf)
+    rh = np.maximum.reduceat(ah, first_idx); rl = np.minimum.reduceat(al, first_idx)
+    rh = np.where(np.isfinite(rh), rh, np.nan); rl = np.where(np.isfinite(rl), rl, np.nan)
+    after = oh >= 7
+    asia_h[after] = rh[pos][after]; asia_l[after] = rl[pos][after]
+    add("Cierre rompe el máximo del rango asiático", c > asia_h)
+    add("Cierre rompe el mínimo del rango asiático", c < asia_l)
+    add("Cierre dentro del rango asiático", (c <= asia_h) & (c >= asia_l))
+    ar = rh - rl
+    ar20 = sma(np.nan_to_num(ar, nan=np.nanmean(ar)), 20)
+    add("Rango asiático estrecho (menos de 0,8 veces su media de 20 días)", after & (ar[pos] < 0.8 * ar20[pos]))
+    # primera hora de Londres (vela que abre a las 07 UTC), válida desde las 08
+    lh = np.where(oh == 7, h, -np.inf); ll = np.where(oh == 7, l, np.inf)
+    lrh = np.maximum.reduceat(lh, first_idx); lrl = np.minimum.reduceat(ll, first_idx)
+    lon_h = np.where((oh >= 8) & np.isfinite(lrh[pos]), lrh[pos], np.nan)
+    lon_l = np.where((oh >= 8) & np.isfinite(lrl[pos]), lrl[pos], np.nan)
+    add("Cierre rompe el máximo de la primera hora de Londres", c > lon_h)
+    add("Cierre rompe el mínimo de la primera hora de Londres", c < lon_l)
+    # semana anterior (semana de lunes a domingo)
+    week = (day + 3) // 7
+    wu, wfirst = np.unique(week, return_index=True)
+    wh = np.maximum.reduceat(h, wfirst); wl = np.minimum.reduceat(l, wfirst)
+    wpos = np.searchsorted(wu, week)
+    pwh = np.where(wpos > 0, wh[np.maximum(wpos - 1, 0)], np.nan)
+    pwl = np.where(wpos > 0, wl[np.maximum(wpos - 1, 0)], np.nan)
+    add("Cierre rompe el máximo de la semana pasada", c > pwh)
+    add("Cierre rompe el mínimo de la semana pasada", c < pwl)
+    # apertura del día: por encima o por debajo
+    dopen = o[first_idx][pos]
+    add("Cierre por encima de la apertura del día", c > dopen)
+    add("Cierre por debajo de la apertura del día", c < dopen)
+    # tendencia diaria: cierre de ayer frente a la media de 20 días
+    dclose = c[np.r_[first_idx[1:] - 1, len(c) - 1]]
+    d20 = sma(dclose, 20)
+    pd20 = np.where(pos > 0, d20[np.maximum(pos - 1, 0)], np.nan)
+    add("Tendencia diaria alcista (cierre de ayer sobre su media de 20 días)", pdc > pd20)
+    add("Tendencia diaria bajista (cierre de ayer bajo su media de 20 días)", pdc < pd20)
+    # franjas de dos horas (hora de cierre UTC)
+    for a_ in (7, 9, 11, 13, 15, 17, 19):
+        add(f"Franja de {a_:02d} a {a_ + 2:02d} UTC", (hr >= a_) & (hr < a_ + 2))
+    add("Apertura de Nueva York (13 a 15 UTC)", (hr >= 13) & (hr < 15))
+
     names = [s[0] for s in S]
     mat = np.ascontiguousarray(np.vstack([s[1] for s in S]).astype(np.uint8))
     # las primeras 210 velas no valen (medias largas sin calentar)
@@ -348,6 +399,8 @@ class Engine:
             self.t, self.o, self.h, self.l, self.c = shuffle_bars(self.t, self.o, self.h, self.l, self.c, noise_seed)
         self.mat, self.names, self.a14 = build_signals(self.t, self.o, self.h, self.l, self.c)
         self.n = len(self.t)
+        first_new = self.names.index("Cierre por encima del cierre de ayer")
+        self.niveles = np.arange(first_new, len(self.names))   # niveles de sesión, de ayer, semana y horas
         self.cost = cost
         cap = self.n // 2 + 10
         self.e = np.zeros(cap, np.int64); self.x = np.zeros(cap, np.int64); self.r = np.zeros(cap, np.float64)

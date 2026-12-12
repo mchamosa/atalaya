@@ -26,9 +26,13 @@ import motor as M  # noqa: E402
 ENG = CFG = CUT = None
 
 
-def random_genome(rng, n_sig):
+def random_genome(rng, n_sig, niveles=None):
     k = int(rng.choice([1, 2, 3], p=[0.2, 0.45, 0.35]))
-    c = sorted(int(x) for x in rng.choice(n_sig, size=k, replace=False))
+    c = [int(x) for x in rng.choice(n_sig, size=k, replace=False)]
+    # la mitad de las veces, una de las condiciones es un nivel de sesión, de ayer, de la semana o una franja horaria
+    if niveles is not None and len(niveles) and rng.random() < 0.5 and not any(x in set(niveles.tolist()) for x in c):
+        c[0] = int(rng.choice(niveles))
+    c = sorted(set(c))
     return {"dir": int(rng.choice([1, -1])), "c": c,
             "sl": int(rng.integers(len(M.SL_OPTS))), "tp": int(rng.integers(len(M.TP_OPTS))),
             "mb": int(rng.integers(len(M.MB_OPTS)))}
@@ -45,7 +49,7 @@ def worker(args):
         if cnt["intentos"] % 500 == 0 and time.time() > deadline:
             break
         cnt["intentos"] += 1
-        g = random_genome(rng, n_sig)
+        g = random_genome(rng, n_sig, ENG.niveles)
         n, net, pf, dd, wr = ENG.stats(g, CUT.is0, CUT.oos0)
         if n < B["min_ops"] or pf < B["min_pf"] or net / n < B["min_esperanza_r"] or net < B["min_ret_dd"] * max(dd, 1.0):
             continue
