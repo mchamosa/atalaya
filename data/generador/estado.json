@@ -6,15 +6,43 @@
  },
  "inicio": "2026-12-12",
  "totales": {
-  "intentos": 200000000,
-  "construir": 9512,
-  "aprobadas": 150,
-  "horas": 4.22,
-  "ruido_intentos": 20000000,
-  "ruido_aprobadas": 12,
-  "vueltas": 2
+  "intentos": 300000000,
+  "construir": 14601,
+  "aprobadas": 269,
+  "horas": 6.38,
+  "ruido_intentos": 30000000,
+  "ruido_aprobadas": 18,
+  "vueltas": 3
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-12T10:07Z",
+   "tandas": 10,
+   "tandas_ruido": 1,
+   "horas": 2.16,
+   "real": {
+    "intentos": 100000000,
+    "construir": 5089,
+    "fuera_de_muestra": 119,
+    "costes_x2": 119,
+    "vecinos": 119,
+    "anos": 119,
+    "monte_carlo": 119,
+    "aprobadas": 119
+   },
+   "ruido": {
+    "intentos": 10000000,
+    "construir": 606,
+    "fuera_de_muestra": 6,
+    "costes_x2": 6,
+    "vecinos": 6,
+    "anos": 6,
+    "monte_carlo": 6,
+    "aprobadas": 6
+   },
+   "nuevas_en_pool": 26,
+   "minutos_max": 15.1
+  },
   {
    "fecha": "2026-12-12T09:49Z",
    "tandas": 10,
@@ -72,8 +100,8 @@
    "minutos_max": 15.5
   }
  ],
- "actualizado": "2026-12-12T09:49Z",
- "pool": 18,
+ "actualizado": "2026-12-12T10:07Z",
+ "pool": 44,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -86,6 +114,7 @@
   "hasta": "2026-12-10 23:00",
   "velas": 89067,
   "huecos": [
+   "2026-11",
    "2026-12"
   ],
   "meses_ok": [
@@ -266,10 +295,9 @@
    "2026-07",
    "2026-08",
    "2026-09",
-   "2026-10",
-   "2026-11"
+   "2026-10"
   ],
-  "actualizado": "2026-12-12T09:33:55Z"
+  "actualizado": "2026-12-12T09:51:55Z"
  },
  "coste_usd_onza": 0.35,
  "filtros": {
