@@ -69,6 +69,12 @@ def main():
         estado["cortes"] = next((t["cortes"] for t in tandas if t.get("cortes")), None) or M.default_cuts(eng, cfg)
         estado["inicio"] = NOW.strftime("%Y-%m-%d")
     cut = M.Cuts(eng, estado["cortes"])
+    eng2 = M.plata_engine(cfg)
+    def plata(g):
+        if eng2 is None:
+            return None
+        i0 = max(210, eng2.idx_of(cut.dates["muestra"])); i1 = eng2.idx_of(cut.dates["reserva"])
+        return {"conjunto": seg(eng2, g, i0, i1), "reserva": seg(eng2, g, i1, eng2.n)}
 
     # ---- contadores de esta vuelta
     def total(tt):
@@ -151,7 +157,7 @@ def main():
             "reserva": seg(eng, g, cut.ho0, eng.n), "conjunto": seg(eng, g, cut.is0, cut.ho0),
             "desde_alta": seg(eng, g, max(alta_i, cut.ho0), eng.n) if alta_i < eng.n else None,
             "ret_dd": round(score(g), 2), "por_ano": por_ano, "por_mes": por_mes, "curva": cv,
-            "ultima_entrada": ultima, "abierta": abierta,
+            "ultima_entrada": ultima, "abierta": abierta, "plata": plata(g),
         })
     out.sort(key=lambda s: -s["ret_dd"])
 

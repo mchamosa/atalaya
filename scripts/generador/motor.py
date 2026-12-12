@@ -37,9 +37,9 @@ MB_OPTS = [6, 12, 24, 48, 96, 240]                   # velas máximas en la oper
 
 
 # ---------------------------------------------------------------- datos
-def load_bars():
+def load_bars(carpeta="oro"):
     rows = []
-    for f in sorted((DATA / "oro").glob("*.csv")):
+    for f in sorted((DATA / carpeta).glob("*.csv")):
         with f.open() as fh:
             rd = csv.reader(fh)
             next(rd, None)
@@ -368,13 +368,25 @@ def stats(r, n):
     return n, eq, pf, dd, w / n
 
 
-def shuffle_bars(t, o, h, l, c, seed):
+def shuffle_bars(t, o, h, l, c, seed, ref=None):
     """Oro barajado: mismas velas (rendimiento y forma) en orden aleatorio. Cualquier patrón desaparece,
     así que lo que el generador "encuentre" aquí es pura suerte. Sirve de vara de medir."""
     rng = np.random.default_rng(seed)
     pc = np.concatenate(([o[0]], c[:-1]))
     rr = np.log(c / pc); ro = np.log(o / pc); rh = np.log(h / c); rl = np.log(l / c)
-    p = rng.permutation(len(c))
+    if ref is None:
+        p = rng.permutation(len(c))
+    else:   # mismo orden que el oro barajado (mantiene la relación entre oro y plata)
+        rt, rrank = ref
+        j = np.minimum(np.searchsorted(rt, t), len(rt) - 1)
+        hit = np.where(rt[j] == t)[0]                  # velas de plata con su vela de oro
+        ranks = rrank[j[hit]].astype(np.int64)
+        order = np.argsort(ranks, kind="stable")
+        p = hit[order]
+        t = rt[ranks[order]]                           # cada vela de plata va con la hora de su pareja de oro
+        c = c.copy()
+    inv = np.empty(len(c), dtype=np.float64); inv[p] = np.arange(len(p))
+    shuffle_bars.last_ref = (t.copy(), inv)
     rr, ro, rh, rl = rr[p], ro[p], rh[p], rl[p]
     c2 = c[0] * np.exp(np.cumsum(rr))
     pc2 = np.concatenate(([c[0]], c2[:-1]))
@@ -393,10 +405,12 @@ def tstat(r, n):
 
 
 class Engine:
-    def __init__(self, cost=0.35, noise_seed=None):
-        self.t, self.o, self.h, self.l, self.c = load_bars()
+    def __init__(self, cost=0.35, noise_seed=None, carpeta="oro", noise_ref=None):
+        self.t, self.o, self.h, self.l, self.c = load_bars(carpeta)
+        self.noise_ref = None
         if noise_seed is not None:
-            self.t, self.o, self.h, self.l, self.c = shuffle_bars(self.t, self.o, self.h, self.l, self.c, noise_seed)
+            self.t, self.o, self.h, self.l, self.c = shuffle_bars(self.t, self.o, self.h, self.l, self.c, noise_seed, noise_ref)
+            self.noise_ref = shuffle_bars.last_ref
         self.mat, self.names, self.a14 = build_signals(self.t, self.o, self.h, self.l, self.c)
         self.n = len(self.t)
         first_new = self.names.index("Cierre por encima del cierre de ayer")
@@ -462,7 +476,9 @@ def default_config():
             "vecinos": {"min_fraccion": 0.66, "min_pf": 1.05},
             "anos": {"min_fraccion": 0.6, "min_ops_ano": 5},
             "monte_carlo": {"simulaciones": 300, "percentil": 5},
+            "plata": {"min_pf": 1.10, "min_ops": 60},
         },
+        "coste_plata_usd_onza": 0.03,
     }
 
 
@@ -516,7 +532,7 @@ def neighbours(g):
     return out
 
 
-def run_tests(eng, g, cut, cfg, rng=None, stop_early=True):
+def run_tests(eng, g, cut, cfg, rng=None, stop_early=True, eng2=None):
     """Pasa las pruebas en orden de coste. Devuelve (aprobada, nombre de la primera fallida, detalle)."""
     P = cfg["pruebas"]
     det = {}
@@ -572,7 +588,26 @@ def run_tests(eng, g, cut, cfg, rng=None, stop_early=True):
     det["monte_carlo"] = {"r_peor": round(p_net, 2), "dd_peor": round(p_dd, 2), "ok": bool(ok)}
     if not ok and stop_early:
         return False, "monte_carlo", det
+    # 6. la misma regla, sin tocar, en la plata (muestra + fuera de muestra)
+    if eng2 is not None:
+        i0, i1 = max(210, eng2.idx_of(cut.dates["muestra"])), eng2.idx_of(cut.dates["reserva"])
+        n, net, pf, dd, wr = eng2.stats(g, i0, i1)
+        ok = n >= P["plata"]["min_ops"] and pf >= P["plata"]["min_pf"] and net > 0
+        det["plata"] = {"ops": int(n), "r": round(net, 2), "pf": round(min(pf, 99), 2), "dd": round(dd, 2), "ok": bool(ok)}
+        if not ok and stop_early:
+            return False, "plata", det
     return all(v["ok"] for v in det.values()), None, det
 
 
-TEST_ORDER = ["fuera_de_muestra", "costes_x2", "vecinos", "anos", "monte_carlo"]
+TEST_ORDER = ["fuera_de_muestra", "costes_x2", "vecinos", "anos", "monte_carlo", "plata"]
+
+
+def plata_engine(cfg, noise_seed=None, noise_ref=None):
+    """Motor de la plata si hay histórico suficiente (desde antes de 2016); si no, None."""
+    meta = load_json(DATA / "plata" / "meta.json", {})
+    if not meta or meta.get("desde", "9999") > "2016-01-01":
+        return None
+    try:
+        return Engine(cost=cfg.get("coste_plata_usd_onza", 0.03), noise_seed=noise_seed, carpeta="plata", noise_ref=noise_ref)
+    except Exception:
+        return None

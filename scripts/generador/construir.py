@@ -23,7 +23,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import motor as M  # noqa: E402
 
-ENG = CFG = CUT = None
+ENG = CFG = CUT = ENG2 = None
 
 
 def random_genome(rng, n_sig, niveles=None):
@@ -56,7 +56,7 @@ def worker(args):
         if M.tstat(ENG.r, n) < B.get("min_t", 0):
             continue
         cnt["construir"] += 1
-        ok, fail, det = M.run_tests(ENG, g, CUT, CFG, rng)
+        ok, fail, det = M.run_tests(ENG, g, CUT, CFG, rng, eng2=ENG2)
         for name in M.TEST_ORDER:
             if name == fail:
                 break
@@ -68,7 +68,7 @@ def worker(args):
 
 
 def main():
-    global ENG, CFG, CUT
+    global ENG, CFG, CUT, ENG2
     ap = argparse.ArgumentParser()
     ap.add_argument("--tanda", type=int, default=0)
     ap.add_argument("--de", type=int, default=1)
@@ -85,6 +85,9 @@ def main():
     estado = M.load_json(M.DATA / "estado.json", {})
     cuts = estado.get("cortes") or M.default_cuts(ENG, CFG)
     CUT = M.Cuts(ENG, cuts)
+    ENG2 = M.plata_engine(CFG, noise_seed=(int(time.time()) + a.tanda + 999) if a.ruido else None,
+                          noise_ref=ENG.noise_ref)
+    print("Plata:", f"{ENG2.n} velas" if ENG2 else "sin datos suficientes, prueba desactivada", flush=True)
     # compilar numba una vez antes de repartir
     ENG.stats({"dir": 1, "c": [0], "sl": 0, "tp": 0, "mb": 0}, CUT.is0, CUT.oos0)
     print(f"Datos: {ENG.n} velas, {ENG.mat.shape[0]} señales. Cortes: {cuts}. Preparado en {time.time()-t_start:.1f} s",
@@ -101,7 +104,7 @@ def main():
     cnt = {k: sum(r[0][k] for r in res) for k in res[0][0]}
     found = [f for r in res for f in r[1]]
     secs = time.time() - t_start
-    out = {"tanda": a.tanda, "ruido": bool(a.ruido), "segundos": round(secs, 1), "procesos": procs, "cortes": cuts,
+    out = {"tanda": a.tanda, "ruido": bool(a.ruido), "con_plata": ENG2 is not None, "segundos": round(secs, 1), "procesos": procs, "cortes": cuts,
            "contadores": cnt, "candidatas": found}
     with open(a.salida, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False)

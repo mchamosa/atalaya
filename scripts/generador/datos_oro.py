@@ -26,10 +26,14 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "data" / "generador" / "oro"
+# uso: datos_oro.py [XAUUSD|XAGUSD] [minutos]
+SYM = (sys.argv[1] if len(sys.argv) > 1 else "XAUUSD").upper()
+CONF = {"XAUUSD": ("oro", (250, 9000), "GC=F"), "XAGUSD": ("plata", (4, 250), "SI=F")}[SYM]
+MINUTOS = float(sys.argv[2]) if len(sys.argv) > 2 else 22
+OUT = ROOT / "data" / "generador" / CONF[0]
 UTC = timezone.utc
 START_YEAR = 2012
-BASE = "https://datafeed.dukascopy.com/datafeed/XAUUSD"
+BASE = f"https://datafeed.dukascopy.com/datafeed/{SYM}"
 S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0 (Atalaya)"
 
@@ -84,7 +88,7 @@ def decode(recs: list[tuple]) -> list[list]:
         _ORDER = best[1]
         med = sorted(r[_ORDER[1]] for r in recs)[len(recs) // 2]
         for div in (1000, 100, 10, 1, 10000):
-            if 250 <= med / div <= 9000:
+            if CONF[1][0] <= med / div <= CONF[1][1]:
                 _DIV = div
                 break
         else:
@@ -153,7 +157,7 @@ def save_year(y: int, bars: dict[int, list]) -> None:
 
 def yahoo_fallback() -> list[list]:
     import yfinance as yf
-    df = yf.Ticker("GC=F").history(period="730d", interval="1h", auto_adjust=False)
+    df = yf.Ticker(CONF[2]).history(period="730d", interval="1h", auto_adjust=False)
     out = []
     for ts, r in df.iterrows():
         o, h, l, c = (float(r[k]) for k in ("Open", "High", "Low", "Close"))
@@ -210,7 +214,7 @@ def main() -> int:
 
     years: dict[int, dict[int, list]] = {}
     fetched = 0
-    deadline = time.time() + 22 * 60
+    deadline = time.time() + MINUTOS * 60
     # el formato se detecta con el primer mes (en serie) y luego se baja en paralelo
     pool = ThreadPoolExecutor(max_workers=3)
     futs = {}
@@ -239,11 +243,11 @@ def main() -> int:
         print(f"{k}: {len(bars)} velas", flush=True)
     pool.shutdown(wait=True)
 
-    source = "Dukascopy (XAUUSD, BID)"
+    source = f"Dukascopy ({SYM}, BID)"
     existing = list(OUT.glob("*.csv")) if OUT.exists() else []
     if fetched == 0 and not existing:
-        print("Dukascopy no responde: uso el respaldo de Yahoo (GC=F, 730 días)")
-        source = "Yahoo Finance (futuro GC=F, 730 días)"
+        print(f"Dukascopy no responde: uso el respaldo de Yahoo ({CONF[2]}, 730 días)")
+        source = f"Yahoo Finance (futuro {CONF[2]}, 730 días)"
         for b in yahoo_fallback():
             yy = datetime.fromtimestamp(b[0], UTC).year
             years.setdefault(yy, {})[b[0]] = b
@@ -259,7 +263,7 @@ def main() -> int:
     total = sum(sum(1 for _ in f.open()) - 1 for f in files)
     huecos = [k for k in todos if k not in ok]
     meta = {
-        "simbolo": "XAUUSD", "marco": "H1", "fuente": source if fetched or not meta.get("fuente") else meta["fuente"],
+        "simbolo": SYM, "marco": "H1", "fuente": source if fetched or not meta.get("fuente") else meta["fuente"],
         "desde": datetime.fromtimestamp(min(first), UTC).strftime("%Y-%m-%d"),
         "hasta": datetime.fromtimestamp(max(last), UTC).strftime("%Y-%m-%d %H:%M"),
         "velas": total, "huecos": huecos, "meses_ok": sorted(ok),

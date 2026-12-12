@@ -26,7 +26,7 @@ concurrency:
 jobs:
   datos:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     outputs:
       completo: ${{ steps.estado.outputs.completo }}
       listo: ${{ steps.estado.outputs.listo }}
@@ -42,7 +42,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -q requests yfinance pandas
       - name: Descargar oro H1
-        run: python -u scripts/generador/datos_oro.py
+        run: python -u scripts/generador/datos_oro.py XAUUSD 8
+      - name: Descargar plata H1 (para confirmar)
+        run: python -u scripts/generador/datos_oro.py XAGUSD 16
       - name: Estado y reparto
         id: estado
         run: |
@@ -71,11 +73,13 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           [ -d data/generador/oro ] || exit 0
-          rm -rf /tmp/oro && cp -r data/generador/oro /tmp/oro
+          rm -rf /tmp/oro /tmp/plata && cp -r data/generador/oro /tmp/oro
+          [ -d data/generador/plata ] && cp -r data/generador/plata /tmp/plata
           for i in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
             mkdir -p data/generador && rm -rf data/generador/oro && cp -r /tmp/oro data/generador/oro
-            git add data/generador/oro
+            [ -d /tmp/plata ] && rm -rf data/generador/plata && cp -r /tmp/plata data/generador/plata
+            git add data/generador/oro data/generador/plata 2>/dev/null || git add data/generador/oro
             git diff --cached --quiet && break
             git commit -m "Generador: datos de oro $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push && break
@@ -84,7 +88,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: oro
-          path: data/generador/oro
+          path: |
+            data/generador/oro
+            data/generador/plata
           retention-days: 2
 
   construir:
@@ -108,7 +114,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: oro
-          path: data/generador/oro
+          path: data/generador
       - name: Construir y testear
         run: |
           EXTRA=""
@@ -137,7 +143,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: oro
-          path: data/generador/oro
+          path: data/generador
       - uses: actions/download-artifact@v4
         with:
           pattern: candidatas-*
