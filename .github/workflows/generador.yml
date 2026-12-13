@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: generador
@@ -158,3 +159,7 @@ jobs:
             git push && break
             sleep 10
           done
+      - name: Relanzar la descarga (refresca los últimos días y completa lo que falte)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run generador-datos.yml -R ${{ github.repository }} --ref main || true
