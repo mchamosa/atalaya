@@ -189,7 +189,7 @@ canvas.spark{width:110px;height:28px;display:block}
           <th data-k="dir">Lado</th><th data-k="rule">Reglas</th>
           <th class="num" data-k="ops">Ops.</th><th class="num" data-k="pf">FB</th><th class="num" data-k="rano">R/año</th>
           <th class="num" data-k="dd">Caída R</th><th class="num" data-k="retdd">R / caída</th>
-          <th class="num" data-k="fpf">FB fuera</th><th class="num" data-k="ppf">FB pareja</th><th class="num" data-k="res">Último año €</th><th class="num" data-k="hoy">Saldo hoy €</th>
+          <th class="num" data-k="fpf">FB fuera</th><th class="num" data-k="ppf" title="Misma regla en la pareja, sin costes">FB pareja</th><th class="num" data-k="res">Último año €</th><th class="num" data-k="hoy">Saldo hoy €</th>
           <th>Curva</th>
         </tr></thead>
         <tbody id="tb"><tr><td colspan="12" class="empty">Sin estrategias todavía.</td></tr></tbody>
@@ -290,10 +290,10 @@ function port(){
 }
 
 function row(s){return{dir:s.g.dir,rule:s.condiciones.join(' · '),ops:s.conjunto.ops,pf:s.conjunto.pf,rano:s.conjunto.r_ano,dd:s.conjunto.dd,
-  retdd:s.ret_dd,fpf:s.fuera.pf,ppf:s.plata?s.plata.conjunto.pf:null,res:EUR(s.reserva.r),hoy:CAP()+EUR(s.reserva.r)};}
+  retdd:s.ret_dd,fpf:s.fuera.pf,ppf:s.plata?(s.plata.sin_costes||s.plata.conjunto).pf:null,res:EUR(s.reserva.r),hoy:CAP()+EUR(s.reserva.r)};}
 function table(){
   const q=$('#q').value.trim().toLowerCase(), fr=$('#fres').checked;
-  let L=POOL.filter(s=>(!fdir||s.g.dir==fdir)&&(!fr||s.reserva.r>0)&&(!$('#fpla').checked||(s.plata&&s.plata.conjunto.pf>=1.1&&s.plata.conjunto.r>0))&&(!q||(s.entrada+' '+s.salida).toLowerCase().includes(q)));
+  let L=POOL.filter(s=>(!fdir||s.g.dir==fdir)&&(!fr||s.reserva.r>0)&&(!$('#fpla').checked||(s.pruebas_hoy&&s.pruebas_hoy.plata&&s.pruebas_hoy.plata.ok))&&(!q||(s.entrada+' '+s.salida).toLowerCase().includes(q)));
   L.sort((a,b)=>{const x=row(a)[sortK],y=row(b)[sortK];return (x>y?1:x<y?-1:0)*sortD;});
   $('#pc').textContent=L.length+(L.length!=POOL.length?' de '+POOL.length:'');
   document.querySelectorAll('#tbl th').forEach(th=>th.removeAttribute('data-dir'));
@@ -329,7 +329,7 @@ function drawCurve(cv,s,mini){
 function open(s){
   $('#dt').textContent=s.direccion+' · '+(EST.nombre||(ACTS[ACT]||{}).nombre||ACT)+' H1';
   const segs=[['Muestra',s.muestra],['Fuera de muestra',s.fuera],['Reserva',s.reserva],['Desde el alta',s.desde_alta],
-    [(EST.confirma_nombre||'Pareja')+' (muestra y fuera)',s.plata&&s.plata.conjunto],[(EST.confirma_nombre||'Pareja')+' (reserva)',s.plata&&s.plata.reserva]];
+    [(EST.confirma_nombre||'Pareja')+' (muestra y fuera)',s.plata&&s.plata.conjunto],[(EST.confirma_nombre||'Pareja')+' (reserva)',s.plata&&s.plata.reserva],[(EST.confirma_nombre||'Pareja')+' sin costes',s.plata&&s.plata.sin_costes&&Object.assign({aciertos:null,dd:null,r_ano:null},s.plata.sin_costes)]];
   const yrs=Object.entries(s.por_ano||{}), my=Math.max(1,...yrs.map(([,v])=>Math.abs(v)));
   const pr=s.pruebas||{};
   $('#dc').innerHTML=`

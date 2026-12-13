@@ -35,6 +35,11 @@ def seg(eng, g, i0, i1):
             "r_ano": round(float(net / yrs), 2) if yrs else 0.0}
 
 
+def seg_nc(eng, g, i0, i1):
+    n, net, pf, dd, wr = eng.stats(g, i0, i1, cost=0.0)
+    return {"ops": int(n), "r": round(float(net), 2), "pf": round(float(min(pf, 99)), 2)}
+
+
 def curve(eng, e, x, r, i0, points=160):
     """R acumulado en `points` fechas repartidas entre i0 y la última vela."""
     marks = np.linspace(i0, eng.n - 1, points).astype(int)
@@ -77,7 +82,8 @@ def main():
         if eng2 is None:
             return None
         i0 = max(210, eng2.idx_of(cut.dates["muestra"])); i1 = eng2.idx_of(cut.dates["reserva"])
-        return {"conjunto": seg(eng2, g, i0, i1), "reserva": seg(eng2, g, i1, eng2.n)}
+        return {"conjunto": seg(eng2, g, i0, i1), "reserva": seg(eng2, g, i1, eng2.n),
+                "sin_costes": seg_nc(eng2, g, i0, i1)}
 
     # ---- contadores de esta vuelta
     def total(tt):

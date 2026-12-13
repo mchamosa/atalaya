@@ -663,7 +663,8 @@ def run_tests(eng, g, cut, cfg, rng=None, stop_early=True, eng2=None):
     # 6. la misma regla, sin tocar, en la plata (muestra + fuera de muestra)
     if eng2 is not None:
         i0, i1 = max(210, eng2.idx_of(cut.dates["muestra"])), eng2.idx_of(cut.dates["reserva"])
-        n, net, pf, dd, wr = eng2.stats(g, i0, i1)
+        # sin costes: aquí se comprueba que el patrón exista en la pareja; los costes ya se exigen en el activo principal
+        n, net, pf, dd, wr = eng2.stats(g, i0, i1, cost=0.0)
         ok = n >= P["plata"]["min_ops"] and pf >= P["plata"]["min_pf"] and net > 0
         det["plata"] = {"ops": int(n), "r": round(net, 2), "pf": round(min(pf, 99), 2), "dd": round(dd, 2), "ok": bool(ok)}
         if not ok and stop_early:
