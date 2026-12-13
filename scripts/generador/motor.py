@@ -34,6 +34,7 @@ UTC = timezone.utc
 SL_OPTS = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0]
 TP_OPTS = [1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 0.0]        # 0 = sin objetivo
 MB_OPTS = [6, 12, 24, 48, 96, 240]                   # velas máximas en la operación
+TR_OPTS = [0.0, 1.0, 1.5, 2.0, 3.0]                   # stop dinámico a N ATR del mejor precio (0 = sin él)
 
 
 # ---------------------------------------------------------------- datos
@@ -280,6 +281,39 @@ def build_signals(t, o, h, l, c):
         add(f"Franja de {a_:02d} a {a_ + 2:02d} UTC", (hr >= a_) & (hr < a_ + 2))
     add("Apertura de Nueva York (13 a 15 UTC)", (hr >= 13) & (hr < 15))
 
+    # ---- rupturas (añadidas al final)
+    prng = np.concatenate(([np.nan], rng[:-1]))
+    from numpy.lib.stride_tricks import sliding_window_view as _sw
+    def min_prev_incl(x, n):   # mínimo de las n últimas velas, incluida la actual
+        out = np.full_like(x, np.nan)
+        out[n - 1:] = _sw(x, n).min(axis=1)
+        return out
+    add("Vela anterior de rango estrecho (la menor de 4)", prng <= np.concatenate(([np.nan], min_prev_incl(rng, 4)[:-1])))
+    add("Vela anterior de rango estrecho (la menor de 7)", prng <= np.concatenate(([np.nan], min_prev_incl(rng, 7)[:-1])))
+    bwp = np.concatenate(([np.nan], bw[:-1]))
+    sq = bwp <= np.concatenate(([np.nan], min_prev_incl(np.nan_to_num(bw, nan=9), 50)[:-1])) * 1.1
+    hi20 = rolling_max_prev(h, 20); lo20 = rolling_min_prev(l, 20)
+    add("Ruptura al alza del máximo de 20 velas tras bandas muy estrechas", (c > hi20) & sq)
+    add("Ruptura a la baja del mínimo de 20 velas tras bandas muy estrechas", (c < lo20) & sq)
+    add("Ruptura al alza con vela fuerte (más de 1,2 ATR y cierre arriba)", (c > hi20) & (rng > 1.2 * a14) & ((c - l) > 0.7 * rng))
+    add("Ruptura a la baja con vela fuerte (más de 1,2 ATR y cierre abajo)", (c < lo20) & (rng > 1.2 * a14) & ((h - c) > 0.7 * rng))
+    nh = np.where(oh == 13, h, -np.inf); nl = np.where(oh == 13, l, np.inf)
+    nrh = np.maximum.reduceat(nh, first_idx); nrl = np.minimum.reduceat(nl, first_idx)
+    ny_h = np.where((oh >= 14) & np.isfinite(nrh[pos]), nrh[pos], np.nan)
+    ny_l = np.where((oh >= 14) & np.isfinite(nrl[pos]), nrl[pos], np.nan)
+    add("Cierre rompe el máximo de la primera hora de Nueva York (13 UTC)", c > ny_h)
+    add("Cierre rompe el mínimo de la primera hora de Nueva York (13 UTC)", c < ny_l)
+    # vuelta al nivel roto: hace 2 a 6 velas rompió el máximo de 20 y ahora el cierre está cerca de ese nivel, sin perderlo
+    brk_up = (c > hi20).astype(np.int8); brk_dn = (c < lo20).astype(np.int8)
+    lvl_up = np.where(brk_up == 1, hi20, np.nan); lvl_dn = np.where(brk_dn == 1, lo20, np.nan)
+    ru = np.zeros(len(c), bool); rd = np.zeros(len(c), bool)
+    for kk in range(2, 7):
+        lu = np.concatenate((np.full(kk, np.nan), lvl_up[:-kk])); ld = np.concatenate((np.full(kk, np.nan), lvl_dn[:-kk]))
+        ru |= (l <= lu + 0.3 * a14) & (c > lu)
+        rd |= (h >= ld - 0.3 * a14) & (c < ld)
+    add("Vuelve a tocar el máximo de 20 velas roto hace poco y aguanta encima", ru)
+    add("Vuelve a tocar el mínimo de 20 velas roto hace poco y aguanta debajo", rd)
+
     names = [s[0] for s in S]
     mat = np.ascontiguousarray(np.vstack([s[1] for s in S]).astype(np.uint8))
     # las primeras 210 velas no valen (medias largas sin calentar)
@@ -290,7 +324,7 @@ def build_signals(t, o, h, l, c):
 # ---------------------------------------------------------------- simulación
 @njit(cache=True)
 def simulate(mat, conds, direction, o, h, l, c, a14, ksl, ktp, mb, cost, cost_rel, i0, i1,
-             out_e, out_x, out_r):
+             out_e, out_x, out_r, ktr):
     """Recorre las velas [i0, i1). Devuelve el número de operaciones escritas en out_*."""
     n_tr = 0
     i = i0
@@ -319,7 +353,16 @@ def simulate(mat, conds, direction, o, h, l, c, a14, ksl, ktp, mb, cost, cost_re
             tp = ent - ktp * a14[i] if ktp > 0 else -1e18
         j = e
         px = c[e]
+        trd = ktr * a14[i]
+        best = ent
         while True:
+            if trd > 0.0:   # stop dinámico: sigue al mejor precio de las velas ya cerradas
+                if direction == 1:
+                    if best - trd > sl:
+                        sl = best - trd
+                else:
+                    if best + trd < sl:
+                        sl = best + trd
             if direction == 1:
                 if l[j] <= sl:
                     px = o[j] if o[j] < sl else sl
@@ -337,6 +380,12 @@ def simulate(mat, conds, direction, o, h, l, c, a14, ksl, ktp, mb, cost, cost_re
             if j - e + 1 >= mb or j >= i1 - 1:
                 px = c[j]
                 break
+            if direction == 1:
+                if h[j] > best:
+                    best = h[j]
+            else:
+                if l[j] < best:
+                    best = l[j]
             j += 1
         if n_tr < cap:
             out_e[n_tr] = e
@@ -430,7 +479,8 @@ class Engine:
         conds = np.asarray(g["c"], dtype=np.int64)
         m = simulate(self.mat, conds, int(g["dir"]), self.o, self.h, self.l, self.c, self.a14,
                      SL_OPTS[g["sl"]], TP_OPTS[g["tp"]], MB_OPTS[g["mb"]],
-                     self.cost * mult, self.cost_rel * mult, i0, i1, self.e, self.x, self.r)
+                     self.cost * mult, self.cost_rel * mult, i0, i1, self.e, self.x, self.r,
+                     TR_OPTS[g.get("tr", 0)])
         if copy:
             return self.e[:m].copy(), self.x[:m].copy(), self.r[:m].copy()
         return m
@@ -444,6 +494,7 @@ class Engine:
         conds = " y ".join((n[0].lower() + n[1:]) if n[1:2].islower() else n for n in (self.names[k] for k in g["c"]))
         tp = TP_OPTS[g["tp"]]
         sal = f"stop a {fmt(SL_OPTS[g['sl']])} ATR, " + (f"objetivo a {fmt(tp)} ATR, " if tp > 0 else "sin objetivo, ") \
+            + (f"stop dinámico a {fmt(TR_OPTS[g['tr']])} ATR del mejor precio, " if g.get("tr", 0) else "") \
             + f"cierre tras {MB_OPTS[g['mb']]} velas como máximo"
         return {"entrada": f"{lado} en la apertura de la vela siguiente cuando al cierre: {conds}.",
                 "salida": sal[0].upper() + sal[1:] + ".",
@@ -455,7 +506,8 @@ def fmt(x):
 
 
 def key(g):
-    return f"{g['dir']}|{'-'.join(map(str, sorted(g['c'])))}|{g['sl']}|{g['tp']}|{g['mb']}"
+    k = f"{g['dir']}|{'-'.join(map(str, sorted(g['c'])))}|{g['sl']}|{g['tp']}|{g['mb']}"
+    return k + (f"|t{g['tr']}" if g.get("tr", 0) else "")
 
 
 def load_json(p, default):
@@ -527,7 +579,7 @@ class Cuts:
 
 def neighbours(g):
     out = []
-    for f, opts in (("sl", SL_OPTS), ("tp", TP_OPTS), ("mb", MB_OPTS)):
+    for f, opts in (("sl", SL_OPTS), ("tp", TP_OPTS), ("mb", MB_OPTS)) + ((("tr", TR_OPTS),) if g.get("tr", 0) else ()):
         for d in (-1, 1):
             v = g[f] + d
             if f == "tp" and (TP_OPTS[g["tp"]] == 0 or (0 <= v < len(opts) and TP_OPTS[v] == 0)):

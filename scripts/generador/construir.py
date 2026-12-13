@@ -35,13 +35,14 @@ def random_genome(rng, n_sig, niveles=None):
     c = sorted(set(c))
     return {"dir": int(rng.choice([1, -1])), "c": c,
             "sl": int(rng.integers(len(M.SL_OPTS))), "tp": int(rng.integers(len(M.TP_OPTS))),
-            "mb": int(rng.integers(len(M.MB_OPTS)))}
+            "mb": int(rng.integers(len(M.MB_OPTS))),
+            "tr": int(rng.choice(len(M.TR_OPTS), p=[0.4, 0.15, 0.15, 0.15, 0.15]))}
 
 
 def mutate(rng, g, n_sig, niveles):
     """Hija de una estrategia: cambia, añade o quita una condición, o toca el stop, el objetivo o la duración."""
-    h = {"dir": g["dir"], "c": list(g["c"]), "sl": g["sl"], "tp": g["tp"], "mb": g["mb"]}
-    op = rng.integers(6)
+    h = {"dir": g["dir"], "c": list(g["c"]), "sl": g["sl"], "tp": g["tp"], "mb": g["mb"], "tr": g.get("tr", 0)}
+    op = rng.integers(7)
     if op == 0 or (op == 2 and len(h["c"]) <= 1) or (op == 1 and len(h["c"]) >= 3):
         k = int(rng.integers(len(h["c"])))
         h["c"][k] = int(rng.choice(niveles)) if rng.random() < 0.4 else int(rng.integers(n_sig))
@@ -50,7 +51,7 @@ def mutate(rng, g, n_sig, niveles):
     elif op == 2:
         h["c"].pop(int(rng.integers(len(h["c"]))))
     else:
-        f, opts = [("sl", M.SL_OPTS), ("tp", M.TP_OPTS), ("mb", M.MB_OPTS)][op - 3]
+        f, opts = [("sl", M.SL_OPTS), ("tp", M.TP_OPTS), ("mb", M.MB_OPTS), ("tr", M.TR_OPTS)][op - 3]
         h[f] = int(np.clip(h[f] + rng.choice([-2, -1, 1, 2]), 0, len(opts) - 1))
     h["c"] = sorted(set(h["c"]))
     return h
@@ -62,7 +63,7 @@ def cross(rng, a, b):
     k = int(min(len(pool), rng.integers(1, 4)))
     c = sorted(int(x) for x in rng.choice(pool, size=k, replace=False))
     src = a if rng.random() < 0.5 else b
-    return {"dir": a["dir"], "c": c, "sl": src["sl"], "tp": src["tp"], "mb": src["mb"]}
+    return {"dir": a["dir"], "c": c, "sl": src["sl"], "tp": src["tp"], "mb": src["mb"], "tr": src.get("tr", 0)}
 
 
 def worker(args):
