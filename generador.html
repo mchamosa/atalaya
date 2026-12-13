@@ -135,6 +135,15 @@ canvas.spark{width:110px;height:28px;display:block}
   <nav class="tabs" aria-label="Secciones"><a href="index.html">Mercados</a><a href="crypto.html">Cripto</a><a href="backtester.html">Backtester</a><a href="apertura.html">Apertura</a><a href="soldados.html">Soldados</a><a href="patrones.html">Patrones</a><a href="valoracion.html">Valoración</a><a href="escaner.html">Escáner</a><a href="escaner.html?m=cripto">Escáner cripto</a><a href="estrategias.html">Estrategias</a><a href="opciones.html">Opciones</a><a href="robot.html">Robot</a><a href="generador.html" aria-current="page">Generador</a></nav>
 </header>
 <main>
+  <div class="panel" id="glob">
+    <h2>Portfolio global <span class="count" id="gn">–</span></h2>
+    <p class="sub" id="gsub">Estrategias de todos los activos juntas. Se eligen solo con muestra y fuera de muestra; el último año es el examen.</p>
+    <div class="kpis" id="gk"></div>
+    <div class="blk" style="margin-top:12px"><canvas id="gc" width="1000" height="320" style="width:100%;height:auto"></canvas></div>
+    <div id="gm" style="margin-top:10px"></div>
+    <div class="wrap" style="margin-top:10px"><table><thead><tr><th>Activo</th><th>Lado</th><th>Reglas</th><th class="num">Último año €</th></tr></thead><tbody id="gl"></tbody></table></div>
+  </div>
+
   <div class="panel">
     <h2>Generador de estrategias <span class="count" id="sym">XAUUSD H1</span></h2>
     <div class="chips" id="acts" style="margin:6px 0 10px"></div>
@@ -237,6 +246,7 @@ async function load(){
     const [e,p]=await Promise.all([fetch(BASE(ACT)+'estado.json'+bust).then(r=>r.ok?r.json():{}),
                                    fetch(BASE(ACT)+'pool.json'+bust).then(r=>r.ok?r.json():{estrategias:[]})]);
     EST=e||{}; POOL=(p&&p.estrategias)||[]; window.PDOC=p||{};
+    try{ window.GLOB=await fetch('data/generador/portfolio_global.json'+bust).then(r=>r.ok?r.json():null); }catch(_){ window.GLOB=null; }
     try{ window.PORT=await fetch(BASE(ACT)+'portfolio.json'+bust).then(r=>r.ok?r.json():null); }catch(_){ window.PORT=null; }
   }catch(err){EST={};POOL=[];}
   render();
@@ -272,7 +282,21 @@ function render(){
      <td class="num">${v.real.intentos?nf(v.real.aprobadas/v.real.intentos*1e6,1):'–'}</td>
      <td class="num">${v.ruido.intentos?nf(v.ruido.aprobadas/v.ruido.intentos*1e6,1):'–'}</td>
      <td class="num">${nf(v.nuevas_en_pool)}</td><td class="num">${nf(v.horas,2)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Aún no ha terminado ninguna vuelta.</td></tr>';
-  table(); port();
+  table(); port(); glob();
+}
+function glob(){
+  const G=window.GLOB; if(!G||!G.miembros||!G.miembros.length){$('#glob').style.display='none';return;} $('#glob').style.display='';
+  const na=G.activos.length;
+  $('#gn').textContent=`${G.miembros.length} estrategias · ${na} ${na==1?'activo':'activos'}`;
+  $('#gsub').textContent=`Elegidas entre ${G.candidatas} estrategias de ${G.activos_con_pool.length} ${G.activos_con_pool.length==1?'activo':'activos'} con pool, mirando solo muestra y fuera de muestra; el último año es el examen. Como mucho 3 por activo. Cada estrategia arriesga ${nf(+$('#rsk').value,2)} % del capital.`;
+  const k=[['Muestra',G.muestra],['Fuera de muestra',G.fuera],['Último año (examen)',G.reserva]];
+  $('#gk').innerHTML=k.map(([l,x])=>`<div class="kpi"><div class="l">${l}</div><div class="v ${cls(x.r)}">${eu(EUR(x.r_ano))}/año</div><div class="s">${x.ops} ops. · FB ${nf(x.pf,2)} · caída ${eu(EUR(x.dd))}</div></div>`).join('')+
+    `<div class="kpi"><div class="l">Saldo hoy, empezando hace un año</div><div class="v ${cls(G.reserva.r)}">${eu(CAP()+EUR(G.reserva.r))}</div><div class="s">con ${eu(CAP())} iniciales</div></div>`;
+  const keep=window.PDOC; window.PDOC={cortes:G.cortes,curva_desde:G.curva_desde,curva_hasta:G.curva_hasta};
+  drawCurve($('#gc'),{curva:G.curva},false); window.PDOC=keep;
+  $('#gm').innerHTML=mesTabla({por_mes:G.por_mes});
+  $('#gl').innerHTML=G.miembros.map(m=>`<tr data-a="${m.activo}" style="cursor:pointer"><td>${m.nombre}</td><td>${m.direccion}</td><td class="rule">${m.condiciones.join(' · ')}<br><span class="mut">${m.salida}</span></td><td class="num ${cls(m.reserva.r)}">${eu(EUR(m.reserva.r))}</td></tr>`).join('');
+  document.querySelectorAll('#gl tr').forEach(tr=>tr.onclick=()=>{ACT=tr.dataset.a;history.replaceState(null,'','?a='+ACT);load().then(()=>$('#acts').scrollIntoView({behavior:'smooth'}));});
 }
 function port(){
   const P=window.PORT&&window.PORT.portfolio; if(!P){$('#portp').style.display='none';return;} $('#portp').style.display='';
@@ -364,7 +388,7 @@ const close=()=>{$('#dr').classList.remove('open');$('#dbg').classList.remove('o
 $('#dx').onclick=close;$('#dbg').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 document.querySelectorAll('#tbl th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=(sortK==k)?-sortD:-1;sortK=k;table();});
 document.querySelectorAll('#fdir .chip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('#fdir .chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');fdir=+ch.dataset.v;table();});
-$('#fres').onchange=table;$('#fpla').onchange=table;$('#q').oninput=table;$('#cap').oninput=()=>{table();port();};$('#rsk').oninput=()=>{table();port();};
+$('#fres').onchange=table;$('#fpla').onchange=table;$('#q').oninput=table;$('#cap').oninput=()=>{table();port();glob();};$('#rsk').oninput=()=>{table();port();glob();};
 load();setInterval(load,5*60*1000);
 </script>
 <script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
