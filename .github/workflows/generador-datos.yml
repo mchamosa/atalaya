@@ -2,7 +2,7 @@ name: Generador · descarga de históricos
 
 # Baja poco a poco los históricos H1 de todos los activos de data/generador/activos.json.
 # El servidor de datos es lento y corta a ratos, así que va por partes cada 2 horas y no repite meses.
-# Comparte grupo con el generador para no pisarse al guardar.
+# Al terminar se vuelve a lanzar mientras falten meses, y lanza el generador como mucho cada 20 horas.
 
 on:
   schedule:
@@ -15,9 +15,10 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: generador
+  group: generador-datos
   cancel-in-progress: false
 
 jobs:
@@ -49,3 +50,26 @@ jobs:
             git push && break
             sleep 10
           done
+      - name: Encadenar (GitHub no lanza bien los horarios)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY' > /tmp/plan
+          import json, glob, os
+          act = json.load(open("data/generador/activos.json"))
+          falta = []
+          for k, v in act.items():
+              if isinstance(v, dict) and v.get("activo", True):
+                  f = f"data/generador/{k}/meta.json"
+                  h = len(json.load(open(f)).get("huecos", [])) if os.path.exists(f) else 999
+                  if h > 3:
+                      falta.append(k)
+          print("seguir" if falta else "parar")
+          PY
+          cat /tmp/plan
+          if grep -q seguir /tmp/plan; then gh workflow run generador-datos.yml -R ${{ github.repository }} --ref main; fi
+          # el generador, como mucho una vez cada 20 horas
+          last=$(gh run list -R ${{ github.repository }} -w generador.yml -L 1 --json createdAt -q '.[0].createdAt' || echo "")
+          if [ -z "$last" ] || [ $(( $(date +%s) - $(date -d "$last" +%s) )) -gt 72000 ]; then
+            gh workflow run generador.yml -R ${{ github.repository }} --ref main && echo "generador lanzado"
+          fi

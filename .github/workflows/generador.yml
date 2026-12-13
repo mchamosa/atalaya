@@ -42,8 +42,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests yfinance pandas numpy numba
-      - name: Actualizar datos (rápido; el grueso lo baja el workflow de datos cada 2 horas)
-        run: python -u scripts/generador/datos_todos.py 10
       - name: Estado y reparto
         id: estado
         run: |
@@ -74,21 +72,6 @@ jobs:
               fh.write(f"tareas={n}\nminutos={m}\n")
           print("activos listos:", listos, "tandas por activo:", n, "minutos:", m)
           EOF
-      - name: Guardar datos
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -rf /tmp/datos && mkdir -p /tmp/datos
-          for d in data/generador/*/; do n=$(basename $d); [ "$n" = "res" ] || cp -r $d /tmp/datos/$n; done
-          for i in 1 2 3; do
-            git fetch origin main && git reset --hard origin/main
-            for d in /tmp/datos/*/; do n=$(basename $d); rm -rf data/generador/$n; cp -r $d data/generador/$n; done
-            git add data/generador
-            git diff --cached --quiet && break
-            git commit -m "Generador: datos $(date -u +'%Y-%m-%d %H:%M') UTC"
-            git push && break
-            sleep 10
-          done
       - uses: actions/upload-artifact@v4
         with:
           name: oro

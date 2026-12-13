@@ -222,6 +222,7 @@ def main() -> int:
 
     years: dict[int, dict[int, list]] = {}
     fetched = 0
+    vacios: set[str] = set()
     deadline = time.time() + MINUTOS * 60
     # el formato se detecta con el primer mes (en serie) y luego se baja en paralelo
     pool = ThreadPoolExecutor(max_workers=3)
@@ -242,6 +243,8 @@ def main() -> int:
             print(f"{k}: la red falla, queda para la próxima vuelta", flush=True)
             continue
         yy = int(k[:4])
+        if not bars:
+            vacios.add(k)
         if bars:
             fetched += len(bars)
             yb = years.setdefault(yy, load_year(yy))
@@ -267,11 +270,16 @@ def main() -> int:
     if not files:
         print(f"Sin datos de {SYM} todavía", file=sys.stderr)
         meta_f.parent.mkdir(parents=True, exist_ok=True)
-        meta_f.write_text(json.dumps({"simbolo": SYM, "marco": "H1", "huecos": [k for k in todos if k not in ok],
-                                      "meses_ok": sorted(ok), "velas": 0}, ensure_ascii=False))
+        meta_f.write_text(json.dumps({"simbolo": SYM, "marco": "H1", "huecos": todos, "meses_ok": [], "velas": 0,
+                                      "nota": "el servidor no ha dado datos todavía"}, ensure_ascii=False))
         return 0
     first = load_year(int(files[0].stem)); last = load_year(int(files[-1].stem))
     total = sum(sum(1 for _ in f.open()) - 1 for f in files)
+    con_datos = sorted({datetime.fromtimestamp(t, UTC).strftime("%Y-%m") for f in files for t in load_year(int(f.stem))}) if files else []
+    primero = con_datos[0] if con_datos else None
+    for k in list(ok):   # vacío después del primer dato = fallo del servidor, se reintenta
+        if k in vacios and (primero is None or k > primero) and k not in con_datos:
+            ok.discard(k)
     huecos = [k for k in todos if k not in ok]
     meta = {
         "simbolo": SYM, "marco": "H1", "fuente": source if fetched or not meta.get("fuente") else meta["fuente"],
