@@ -240,8 +240,11 @@ async function load(){
     delete ACTS._nota;
     const ests=await Promise.all(Object.keys(ACTS).map(k=>fetch(BASE(k)+'estado.json'+bust).then(r=>r.ok?r.json():null).catch(()=>null)));
     Object.keys(ACTS).forEach((k,i)=>ACTS[k].est=ests[i]);
+    const metas=await Promise.all(Object.keys(ACTS).map(k=>fetch(`data/generador/${k}/meta.json`+bust).then(r=>r.ok?r.json():null).catch(()=>null)));
+    Object.keys(ACTS).forEach((k,i)=>ACTS[k].meta=metas[i]);
     $('#acts').innerHTML=Object.entries(ACTS).filter(([k,v])=>v.activo!==false).map(([k,v])=>{const e=v.est;const n=e?e.pool:null;
-      return `<span class="chip${k===ACT?' on':''}" data-a="${k}" title="${v.grupo}">${v.nombre}${n!=null?` · ${n}`:' · sin datos'}</span>`}).join('');
+      const m=v.meta||{}, h=(m.huecos||[]).length, est=n!=null?` · ${n}`:(m.velas&&h<=3?' · en cola':(m.velas?` · bajando (${h} meses)`:' · bajando'));
+      return `<span class="chip${k===ACT?' on':''}" data-a="${k}" title="${v.grupo}">${v.nombre}${est}</span>`}).join('');
     document.querySelectorAll('#acts .chip').forEach(c=>c.onclick=()=>{ACT=c.dataset.a;history.replaceState(null,'','?a='+ACT);load();});
     const [e,p]=await Promise.all([fetch(BASE(ACT)+'estado.json'+bust).then(r=>r.ok?r.json():{}),
                                    fetch(BASE(ACT)+'pool.json'+bust).then(r=>r.ok?r.json():{estrategias:[]})]);
@@ -256,7 +259,7 @@ function render(){
   const t=EST.totales||{}, d=EST.datos||{};
   if(!EST.actualizado){const a=ACTS[ACT]||{};$('#sym').textContent=(a.nombre||ACT)+' · '+(a.sym||'')+' H1';}
   $('#upd').textContent=EST.actualizado?('Actualizado '+new Date(EST.actualizado.replace('Z',':00Z')).toLocaleString('es-ES')+
-     (EST.completo?' · completado':' · en marcha')):'Todavía sin resultados: el histórico de este activo se está descargando o la primera vuelta no ha terminado.';
+     (EST.completo?' · completado':' · en marcha')):(((ACTS[ACT]||{}).meta||{}).velas?'Histórico descargado; los resultados llegarán al terminar la próxima vuelta del generador.':'Todavía descargando el histórico de este activo.');
   const obj=EST.objetivo_pool||500, mh=EST.max_horas||1000;
   $('#loop').textContent=`Repetir hasta ${obj} en el pool · máximo ${nf(mh)} h`;
   $('#nPs').textContent=`${d.simbolo||''} ${d.marco||'H1'} · ${POOL.length}`; const AI=ACTS[ACT]||{}; $('#sym').textContent=`${EST.nombre||AI.nombre||ACT} · ${d.simbolo||AI.sym||''} H1`;
