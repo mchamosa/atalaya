@@ -212,7 +212,7 @@ canvas.spark{width:110px;height:28px;display:block}
     <h2>Últimas vueltas</h2>
     <div class="wrap" style="max-height:340px"><table><thead><tr>
       <th>Fecha</th><th class="num">Tandas</th><th class="num">Intentos</th><th class="num">Construir</th><th class="num">Aprobadas</th>
-      <th class="num">Por millón</th><th class="num">Barajado por millón</th><th class="num">Nuevas</th><th class="num">Horas</th>
+      <th class="num" title="Aprobadas por millón de intentos al azar (sin modo genético). * = incluye modo genético">Por millón</th><th class="num">Barajado por millón</th><th class="num">Nuevas</th><th class="num">Horas</th>
     </tr></thead><tbody id="vl"><tr><td colspan="9" class="empty">Aún no ha terminado ninguna vuelta.</td></tr></tbody></table></div>
     <p class="sub" style="margin-top:8px">Se lanza sola cada noche desde GitHub Actions (workflow «Generador de estrategias»). Para lanzarla a mano: Actions, Run workflow.</p>
   </div>
@@ -268,9 +268,10 @@ function render(){
   if(last){$('#nCs').textContent=`última vuelta: ${nf(last.real.intentos)} intentos`;$('#nTs').textContent=`${nf(last.real.construir)} probadas · ${nf(last.real.aprobadas)} aprobadas`;}
   if(!EST.completo&&EST.actualizado)$('#nT').classList.add('run');
   const pm=(a,i)=>i?a/i*1e6:null;
-  const real=pm(t.aprobadas||0,t.intentos), ruido=pm(t.ruido_aprobadas||0,t.ruido_intentos);
+  const justa=t.azar_intentos>0&&t.ruido_azar_intentos>0;
+  const real=justa?pm(t.azar_aprobadas,t.azar_intentos):pm(t.aprobadas||0,t.intentos), ruido=justa?pm(t.ruido_azar_aprobadas,t.ruido_azar_intentos):pm(t.ruido_aprobadas||0,t.ruido_intentos);
   let ventaja='–', vs='';
-  if(real!=null&&ruido!=null){ ventaja = ruido>0? nf(real/ruido,1)+' veces' : (real>0?'sin rival':'–'); vs=`${nf(real,1)} frente a ${nf(ruido,1)} por millón`; }
+  if(real!=null&&ruido!=null){ ventaja = ruido>0? nf(real/ruido,1)+' veces' : (real>0?'sin rival':'–'); vs=`${nf(real,2)} frente a ${nf(ruido,2)} por millón${justa?' (solo las salidas al azar)':' (incluye modo genético: no es justo)'}`; }
   const k=[
     ['Pool',`${POOL.length} / ${obj}`,'',POOL.length/obj],
     ['Horas de cálculo',`${nf(t.horas||0,1)} / ${nf(mh)}`,`${nf(t.vueltas||0)} vueltas`,(t.horas||0)/mh],
@@ -282,8 +283,8 @@ function render(){
   $('#kpis').innerHTML=k.map(([l,v,s,p])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||''}</div>${p!=null?`<div class="prog"><i style="width:${Math.min(100,p*100)}%"></i></div>`:''}</div>`).join('');
   $('#vl').innerHTML=(EST.vueltas||[]).map(v=>`<tr><td>${v.fecha.replace('T',' ').replace('Z','')}</td><td class="num">${v.tandas}+${v.tandas_ruido}</td>
      <td class="num">${nf(v.real.intentos)}</td><td class="num">${nf(v.real.construir)}</td><td class="num">${nf(v.real.aprobadas)}</td>
-     <td class="num">${v.real.intentos?nf(v.real.aprobadas/v.real.intentos*1e6,1):'–'}</td>
-     <td class="num">${v.ruido.intentos?nf(v.ruido.aprobadas/v.ruido.intentos*1e6,1):'–'}</td>
+     <td class="num">${pmv(v.real)}</td>
+     <td class="num">${pmv(v.ruido)}</td>
      <td class="num">${nf(v.nuevas_en_pool)}</td><td class="num">${nf(v.horas,2)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Aún no ha terminado ninguna vuelta.</td></tr>';
   table(); port(); glob();
 }
@@ -316,6 +317,7 @@ function port(){
   document.querySelectorAll('#ptl tr').forEach(tr=>tr.onclick=()=>open(by[tr.dataset.id]));
 }
 
+function pmv(c){ if(c.intentos_azar>0) return nf(c.aprobadas_azar/c.intentos_azar*1e6,2); return c.intentos?nf(c.aprobadas/c.intentos*1e6,1)+'*':'–'; }
 function row(s){return{dir:s.g.dir,rule:s.condiciones.join(' · '),ops:s.conjunto.ops,pf:s.conjunto.pf,rano:s.conjunto.r_ano,dd:s.conjunto.dd,
   retdd:s.ret_dd,fpf:s.fuera.pf,ppf:s.plata?(s.plata.sin_costes||s.plata.conjunto).pf:null,res:EUR(s.reserva.r),hoy:CAP()+EUR(s.reserva.r)};}
 function table(){

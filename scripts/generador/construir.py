@@ -71,7 +71,7 @@ def worker(args):
     rng = np.random.default_rng(seed)
     B = CFG["construir"]
     frac_gen = float(CFG.get("genetico", {}).get("fraccion", 0.5))
-    cnt = {"intentos": 0, "geneticos": 0, "construir": 0, **{k: 0 for k in M.TEST_ORDER}}
+    cnt = {"intentos": 0, "geneticos": 0, "construir": 0, "aprobadas_azar": 0, **{k: 0 for k in M.TEST_ORDER}}
     found = []
     n_sig = ENG.mat.shape[0]
     elite = [(0.0, g) for g in semillas]        # madres: el pool guardado y lo que vaya pasando el filtro
@@ -80,7 +80,8 @@ def worker(args):
         if cnt["intentos"] % 500 == 0 and time.time() > deadline:
             break
         cnt["intentos"] += 1
-        if elite and rng.random() < frac_gen:
+        gen = bool(elite) and rng.random() < frac_gen
+        if gen:
             cnt["geneticos"] += 1
             if len(elite) > 1 and rng.random() < 0.3:
                 i, j = rng.choice(len(elite), size=2, replace=False)
@@ -111,6 +112,8 @@ def worker(args):
             if name == fail:
                 break
             cnt[name] += 1
+        if ok and not gen:
+            cnt["aprobadas_azar"] += 1   # solo las salidas al azar sirven para comparar con el barajado
         if ok:
             found.append({"g": g, "muestra": {"ops": int(n), "r": round(net, 2), "pf": round(pf, 2), "dd": round(dd, 2)},
                           "pruebas": det, "_sc": sc})

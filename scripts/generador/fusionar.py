@@ -89,9 +89,10 @@ def main():
 
     # ---- contadores de esta vuelta
     def total(tt):
-        keys = ["intentos", "geneticos", "construir"] + M.TEST_ORDER
+        keys = ["intentos", "geneticos", "construir", "aprobadas_azar"] + M.TEST_ORDER
         c = {k: sum(t["contadores"].get(k, 0) for t in tt) for k in keys}
         c["aprobadas"] = sum(t["contadores"].get("aprobadas", len(t["candidatas"])) for t in tt)
+        c["intentos_azar"] = c["intentos"] - c["geneticos"]
         return c
     reales = [t for t in tandas if not t.get("ruido")]
     ruido = [t for t in tandas if t.get("ruido")]
@@ -193,6 +194,9 @@ def main():
     if tandas:
         tot["intentos"] += cr["intentos"]; tot["construir"] += cr["construir"]; tot["aprobadas"] += cr["aprobadas"]
         tot["ruido_intentos"] += cn["intentos"]; tot["ruido_aprobadas"] += cn["aprobadas"]
+        for k_, c_ in (("azar", cr), ("ruido_azar", cn)):   # comparación justa: solo lo salido al azar
+            tot[k_ + "_intentos"] = tot.get(k_ + "_intentos", 0) + c_["intentos_azar"]
+            tot[k_ + "_aprobadas"] = tot.get(k_ + "_aprobadas", 0) + c_["aprobadas_azar"]
         tot["horas"] = round(tot["horas"] + horas, 2); tot["vueltas"] += 1
         log = estado.setdefault("vueltas", [])
         log.insert(0, {"fecha": NOW.strftime("%Y-%m-%dT%H:%MZ"), "tandas": len(reales), "tandas_ruido": len(ruido),
