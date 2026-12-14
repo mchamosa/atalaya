@@ -105,7 +105,7 @@ def decode(recs: list[tuple]) -> list[list]:
         o, c, l, h, v = r[io] / _DIV, r[ic] / _DIV, r[il] / _DIV, r[ih] / _DIV, r[5]
         if v <= 0 and o == c == l == h:   # horas sin mercado
             continue
-        bars.append([r[0], round(o, 2), round(max(o, h, l, c), 2), round(min(o, h, l, c), 2), round(c, 2)])
+        bars.append([r[0], round(o, 6), round(max(o, h, l, c), 6), round(min(o, h, l, c), 6), round(c, 6)])
     return bars
 
 
@@ -157,7 +157,7 @@ def save_year(y: int, bars: dict[int, list]) -> None:
         w.writerow(["t", "o", "h", "l", "c"])
         for t in sorted(bars):
             b = bars[t]
-            w.writerow([b[0], f"{b[1]:.2f}", f"{b[2]:.2f}", f"{b[3]:.2f}", f"{b[4]:.2f}"])
+            w.writerow([b[0]] + [f"{x:.7g}" for x in b[1:5]])   # 7 cifras: sirve igual para el oro que para el EUR/USD
 
 
 def yahoo_fallback() -> list[list]:
@@ -168,7 +168,7 @@ def yahoo_fallback() -> list[list]:
         o, h, l, c = (float(r[k]) for k in ("Open", "High", "Low", "Close"))
         if all(x == x and x > 0 for x in (o, h, l, c)):
             t = int(ts.timestamp())
-            out.append([t, round(o, 2), round(max(o, h, l, c), 2), round(min(o, h, l, c), 2), round(c, 2)])
+            out.append([t, round(o, 6), round(max(o, h, l, c), 6), round(min(o, h, l, c), 6), round(c, 6)])
     return out
 
 
