@@ -105,12 +105,13 @@ jobs:
             if [ "$a" = "oro" ]; then cp $d/*.json data/generador/; else mkdir -p data/generador/res/$a && cp $d/*.json data/generador/res/$a/; fi
           done
           python scripts/generador/portfolio_global.py || echo "fallo en el portfolio global"
+          python scripts/generador/fondeo.py || echo "fallo en el simulador de fondeo"
       - name: Guardar
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf /tmp/salida && mkdir -p /tmp/salida/res
-          cp data/generador/pool.json data/generador/estado.json data/generador/portfolio.json data/generador/portfolio_global.json /tmp/salida/ 2>/dev/null || true
+          cp data/generador/pool.json data/generador/estado.json data/generador/portfolio.json data/generador/portfolio_global.json data/generador/fondeo.json /tmp/salida/ 2>/dev/null || true
           [ -d data/generador/res ] && cp -r data/generador/res/. /tmp/salida/res/
           for i in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
