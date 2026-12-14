@@ -140,6 +140,7 @@ table.fd th:first-child,table.fd td:first-child{text-align:left}
     <div class="sel">
       <label>Estrategias <select id="src"></select></label>
       <label>Periodo <select id="per"></select></label>
+      <label>Cuenta <select id="tam"><option>5K</option><option>10K</option><option>25K</option><option selected>50K</option><option>100K</option><option>200K</option></select></label>
     </div>
     <p class="sub" id="upd"></p>
   </div>
@@ -150,6 +151,9 @@ table.fd th:first-child,table.fd td:first-child{text-align:left}
     tarde no tienen tiempo de terminar y salen como «sin terminar». Días = días de mercado hasta aprobar todas las fases (mediana, y el 10 % más rápido).
     El simulador mira el saldo al cerrar cada operación, no las pérdidas abiertas a mitad de operación, así que en la realidad se suspende algo más.
     Arriesgar más acorta el examen, pero acerca los límites: la fila verde es la que más aprueba.
+    «Coste total hasta aprobar» = precio de la cuenta × intentos que harían falta de media (100 ÷ % de aprobados). Es lo que te costaría, de media,
+    conseguir la cuenta financiada; no incluye que en la cuenta financiada también se puede perder. Precios de lista comprobados en diciembre de 2026: pueden cambiar.
+    Orion aplica, según su web, una regla de que ningún día pase del 30 % del beneficio; aquí está metida, compruébala.
   </div>
 </main>
 <footer>Atalaya · Fondeo. Simulación con datos pasados: no garantiza nada.</footer>
@@ -163,17 +167,22 @@ async function load(){
   $('#upd').textContent='Actualizado '+new Date(D.actualizado.replace('Z',':00Z')).toLocaleString('es-ES');
   $('#src').innerHTML=Object.entries(D.fuentes).map(([k,v])=>`<option value="${k}">${v.nombre}</option>`).join('');
   $('#per').innerHTML=Object.entries(D.periodos).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-  $('#src').onchange=$('#per').onchange=draw; draw();
+  $('#src').onchange=$('#per').onchange=$('#tam').onchange=draw; draw();
 }
 function draw(){
   const F=D.fuentes[$('#src').value].periodos[$('#per').value];
   $('#tablas').innerHTML=Object.entries(D.reglas).map(([rk,R])=>{
     const rows=D.riesgos.map(rg=>[rg,F[rk][String(rg)]]); const best=Math.max(...rows.map(r=>r[1].aprobada));
     const fases=R.fases.map(f=>f+' %').join(' + ');
+    const tam=$('#tam').value, pr=(R.precios||{})[tam], mon=R.moneda||'';
+    const precio=pr!=null?`<b>${nf(pr)} ${mon}</b> la cuenta de ${tam}. ${R.nota_precio||''}`:`No hay cuenta de ${tam} en este examen (hay: ${Object.keys(R.precios||{}).join(', ')}).`;
+    const coste=x=>x.aprobada>0&&pr!=null?`${nf(pr*100/x.aprobada)} ${mon}`:'–';
+    const intentos=x=>x.aprobada>0?nf(100/x.aprobada,1):'–';
     return `<div class="panel"><h2>${R.nombre}</h2>
       <p class="reg">Objetivo ${fases} · pérdida diaria ${R.diaria} % · pérdida máxima ${R.maxima} %${R.trailing?' (sube con el saldo)':' (fija)'}${R.min_dias?` · ${R.min_dias} días mínimos`:''}${R.mejor_dia?` · mejor día ≤ ${R.mejor_dia} % del beneficio`:''} · ${rows[0][1].examenes} exámenes simulados</p>
-      <div class="wrap"><table class="fd"><tr><th>Riesgo por operación</th><th>Aprobados</th><th>Suspende por día</th><th>Suspende por máxima</th><th>Sin terminar</th><th>Días (mediana)</th><th>10 % más rápido</th></tr>
-      ${rows.map(([rg,x])=>`<tr class="${x.aprobada===best&&best>0?'best':''}"><td>${nf(rg,2)} %</td><td><b>${nf(x.aprobada,1)} %</b></td><td>${nf(x.diaria,1)} %</td><td>${nf(x.maxima,1)} %</td><td>${nf(x.sin_terminar,1)} %</td><td>${nf(x.dias_mediana)}</td><td>${nf(x.dias_rapido)}</td></tr>`).join('')}
+      <p class="reg">Precio inicial: ${precio}</p>
+      <div class="wrap"><table class="fd"><tr><th>Riesgo por operación</th><th>Aprobados</th><th>Suspende por día</th><th>Suspende por máxima</th><th>Sin terminar</th><th>Días (mediana)</th><th>10 % más rápido</th><th>Intentos de media</th><th>Coste total hasta aprobar</th></tr>
+      ${rows.map(([rg,x])=>`<tr class="${x.aprobada===best&&best>0?'best':''}"><td>${nf(rg,2)} %</td><td><b>${nf(x.aprobada,1)} %</b></td><td>${nf(x.diaria,1)} %</td><td>${nf(x.maxima,1)} %</td><td>${nf(x.sin_terminar,1)} %</td><td>${nf(x.dias_mediana)}</td><td>${nf(x.dias_rapido)}</td><td>${intentos(x)}</td><td><b>${coste(x)}</b></td></tr>`).join('')}
       </table></div></div>`}).join('');
 }
 load();

@@ -25,11 +25,21 @@ import motor as M  # noqa: E402
 UTC = timezone.utc
 RIESGOS = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
 REGLAS = {
-    "ftmo2": {"nombre": "FTMO 2 fases", "fases": [10, 5], "diaria": 5, "maxima": 10, "trailing": False, "min_dias": 4, "mejor_dia": None},
-    "ftmo1": {"nombre": "FTMO 1 fase", "fases": [10], "diaria": 3, "maxima": 10, "trailing": False, "min_dias": 0, "mejor_dia": 50},
-    "orion_std": {"nombre": "Orion Standard", "fases": [6, 6], "diaria": 3, "maxima": 6, "trailing": False, "min_dias": 4, "mejor_dia": None},
-    "orion_swing": {"nombre": "Orion Swing", "fases": [8, 5], "diaria": 5, "maxima": 8, "trailing": False, "min_dias": 4, "mejor_dia": None},
-    "orion_nova": {"nombre": "Orion Nova 1 fase", "fases": [4], "diaria": 4, "maxima": 8, "trailing": True, "min_dias": 0, "mejor_dia": None},
+    "ftmo2": {"nombre": "FTMO 2 fases", "fases": [10, 5], "diaria": 5, "maxima": 10, "trailing": False, "min_dias": 4, "mejor_dia": None,
+              "moneda": "€", "precios": {"10K": 89, "25K": 250, "50K": 345, "100K": 540, "200K": 1080},
+              "nota_precio": "Se devuelve con el primer cobro tras aprobar."},
+    "ftmo1": {"nombre": "FTMO 1 fase", "fases": [10], "diaria": 3, "maxima": 10, "trailing": False, "min_dias": 0, "mejor_dia": 50,
+              "moneda": "€", "precios": {"10K": 79, "25K": 199, "50K": 319, "100K": 499, "200K": 999},
+              "nota_precio": "No se devuelve."},
+    "orion_std": {"nombre": "Orion Standard", "fases": [6, 6], "diaria": 3, "maxima": 6, "trailing": False, "min_dias": 4, "mejor_dia": 30,
+                  "moneda": "$", "precios": {"5K": 49, "10K": 99, "25K": 209, "50K": 329, "100K": 629, "200K": 1149},
+                  "nota_precio": "Precio de lista; suele haber descuentos."},
+    "orion_swing": {"nombre": "Orion Swing", "fases": [8, 5], "diaria": 5, "maxima": 8, "trailing": False, "min_dias": 4, "mejor_dia": 30,
+                    "moneda": "$", "precios": {"5K": 49, "10K": 99, "25K": 209, "50K": 329},
+                    "nota_precio": "Precio de lista; suele haber descuentos."},
+    "orion_nova": {"nombre": "Orion Nova 1 fase", "fases": [4], "diaria": 4, "maxima": 8, "trailing": True, "min_dias": 0, "mejor_dia": None,
+                   "moneda": "$", "precios": {"10K": 7, "25K": 7, "50K": 7, "100K": 7},
+                   "nota_precio": "Se paga una entrada pequeña y el resto solo si se aprueba (comprueba ese segundo pago en su web)."},
 }
 
 
