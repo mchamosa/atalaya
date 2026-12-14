@@ -27,19 +27,19 @@ RIESGOS = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
 REGLAS = {
     "ftmo2": {"nombre": "FTMO 2 fases", "fases": [10, 5], "diaria": 5, "maxima": 10, "trailing": False, "min_dias": 4, "mejor_dia": None,
               "moneda": "€", "precios": {"10K": 89, "25K": 250, "50K": 345, "100K": 540, "200K": 1080},
-              "nota_precio": "Se devuelve con el primer cobro tras aprobar."},
+              "nota_precio": "Se devuelve con el primer cobro tras aprobar.", "reparto": 80, "reembolso": True},
     "ftmo1": {"nombre": "FTMO 1 fase", "fases": [10], "diaria": 3, "maxima": 10, "trailing": False, "min_dias": 0, "mejor_dia": 50,
               "moneda": "€", "precios": {"10K": 79, "25K": 199, "50K": 319, "100K": 499, "200K": 999},
-              "nota_precio": "No se devuelve."},
+              "nota_precio": "No se devuelve.", "reparto": 80, "reembolso": False},
     "orion_std": {"nombre": "Orion Standard", "fases": [6, 6], "diaria": 3, "maxima": 6, "trailing": False, "min_dias": 4, "mejor_dia": 30,
                   "moneda": "$", "precios": {"5K": 49, "10K": 99, "25K": 209, "50K": 329, "100K": 629, "200K": 1149},
-                  "nota_precio": "Precio de lista; suele haber descuentos."},
+                  "nota_precio": "Precio de lista; suele haber descuentos.", "reparto": 80, "reembolso": False},
     "orion_swing": {"nombre": "Orion Swing", "fases": [8, 5], "diaria": 5, "maxima": 8, "trailing": False, "min_dias": 4, "mejor_dia": 30,
                     "moneda": "$", "precios": {"5K": 49, "10K": 99, "25K": 209, "50K": 329},
-                    "nota_precio": "Precio de lista; suele haber descuentos."},
+                    "nota_precio": "Precio de lista; suele haber descuentos.", "reparto": 80, "reembolso": False},
     "orion_nova": {"nombre": "Orion Nova 1 fase", "fases": [4], "diaria": 4, "maxima": 8, "trailing": True, "min_dias": 0, "mejor_dia": None,
                    "moneda": "$", "precios": {"10K": 7, "25K": 7, "50K": 7, "100K": 7},
-                   "nota_precio": "Se paga una entrada pequeña y el resto solo si se aprueba (comprueba ese segundo pago en su web)."},
+                   "nota_precio": "Se paga una entrada pequeña y el resto solo si se aprueba (comprueba ese segundo pago en su web).", "reparto": 80, "reembolso": False},
 }
 
 
@@ -107,6 +107,74 @@ def simular(t_exit, r, regla, riesgo, d0, d1):
             "dias_rapido": int(np.percentile(dur, 10)) if dur else None}
 
 
+def dias_y_pnl(t_exit, r, d0, d1):
+    days_all = (t_exit // 86400).astype(np.int64)
+    days = [d for d in range(d0 // 86400, d1 // 86400 + 1) if ((d + 3) % 7) < 5]
+    idx = {d: i for i, d in enumerate(days)}
+    pnl = [[] for _ in days]
+    o = np.argsort(t_exit, kind="stable")
+    for t, rv in zip(days_all[o], r[o]):
+        if t in idx:
+            pnl[idx[t]].append(float(rv))
+    return days, pnl
+
+
+def ciclo(days, pnl, regla, riesgo):
+    """Compra exámenes hasta aprobar, opera la cuenta financiada cobrando cada mes y, si la pierde, vuelve a empezar.
+    Devuelve cifras en % de la cuenta (el euro lo pone la página según el tamaño)."""
+    compras = reembolsos = 0
+    cobrado = 0.0          # % de la cuenta ya cobrado (con el reparto aplicado)
+    dias_fin = 0
+    cuentas = 0
+    d = 0
+    n = len(days)
+    while d < n:
+        compras += 1
+        cur, ok = d, True
+        for obj in regla["fases"]:
+            out, end = fase(days, pnl, cur, obj, regla["diaria"], regla["maxima"], regla["trailing"],
+                            regla["min_dias"], regla["mejor_dia"], riesgo)
+            if out != "aprobada":
+                ok = False
+                d = end + 1
+                break
+            cur = end + 1
+        if not ok:
+            if out == "sin_terminar":
+                break
+            continue
+        # cuenta financiada
+        cuentas += 1
+        bal, peak, primer = 100.0, 100.0, True
+        mes = (days[cur] + 3) // 30 if cur < n else None
+        perdida = False
+        j = cur
+        while j < n:
+            ds = bal
+            for rv in pnl[j]:
+                bal += rv * riesgo
+                peak = max(peak, bal)
+                floor = min(peak - regla["maxima"], 100.0) if regla["trailing"] else 100.0 - regla["maxima"]
+                if bal <= ds - regla["diaria"] or bal <= floor:
+                    perdida = True
+                    break
+            dias_fin += 1
+            if perdida:
+                break
+            m = days[j] // 30
+            if j + 1 >= n or days[j + 1] // 30 != m:        # fin de mes: cobrar
+                if bal > 100.0:
+                    cobrado += (bal - 100.0) * regla["reparto"] / 100.0
+                    if primer and regla["reembolso"]:
+                        reembolsos += 1
+                    primer = False
+                    bal = peak = 100.0
+            j += 1
+        d = j + 1
+    return {"compras": compras, "reembolsos": reembolsos, "cobrado_pct": round(cobrado, 2),
+            "cuentas": cuentas, "dias_financiado": dias_fin, "dias": n}
+
+
 def fuentes():
     """Operaciones (fecha de cierre, R) del portfolio global y de cada portfolio por activo."""
     out = {}
@@ -159,8 +227,8 @@ def main():
         return
     ts = lambda d: int(datetime.strptime(d, "%Y-%m-%d").replace(tzinfo=UTC).timestamp())
     fin = max(int(v["tr"][0].max()) for v in src.values())
-    periodos = {"examen": ("Último año (no usado para elegir)", ts(cortes["reserva"]), fin),
-                "todo": ("Todos los años (optimista: incluye los años de elección)", ts(cortes["muestra"]), fin)}
+    periodos = {"examen": ("Este año (no usado para elegir)", ts(cortes["reserva"]), fin),
+                "todo": (f"Desde {cortes['muestra'][:4]} (optimista: incluye los años de elección)", ts(cortes["muestra"]), fin)}
     res = {}
     for k, v in src.items():
         t, r = v["tr"]
@@ -168,6 +236,9 @@ def main():
         for pk, (pn, a, b) in periodos.items():
             res[k]["periodos"][pk] = {rk: {f"{rg:g}": simular(t, r, regla, rg, a, b) for rg in RIESGOS}
                                       for rk, regla in REGLAS.items()}
+            dy, pn = dias_y_pnl(t, r, a, b)
+            res[k].setdefault("ciclo", {})[pk] = {rk: {f"{rg:g}": ciclo(dy, pn, regla, rg) for rg in RIESGOS}
+                                                 for rk, regla in REGLAS.items()}
     out = {"actualizado": datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ"), "riesgos": RIESGOS,
            "reglas": REGLAS, "periodos": {k: v[0] for k, v in periodos.items()}, "fuentes": res}
     (M.DATA / "fondeo.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

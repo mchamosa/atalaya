@@ -124,6 +124,7 @@ table.fd th,table.fd td{padding:6px 8px;border-bottom:1px solid var(--line);text
 table.fd th:first-child,table.fd td:first-child{text-align:left}
 .best{background:rgba(34,197,94,.12)}
 .reg{font-size:12px;color:var(--mut);margin:-4px 0 8px}
+.up{color:var(--up)}.dn{color:var(--dn)}
 </style>
 </head>
 <body>
@@ -153,6 +154,7 @@ table.fd th:first-child,table.fd td:first-child{text-align:left}
     Arriesgar más acorta el examen, pero acerca los límites: la fila verde es la que más aprueba.
     «Coste total hasta aprobar» = precio de la cuenta × intentos que harían falta de media (100 ÷ % de aprobados). Es lo que te costaría, de media,
     conseguir la cuenta financiada; no incluye que en la cuenta financiada también se puede perder. Precios de lista comprobados en diciembre de 2026: pueden cambiar.
+    En «Costes frente a beneficios», la cuenta financiada sigue las mismas reglas de pérdida que el examen; el reparto es el inicial (80 %).
     Orion aplica, según su web, una regla de que ningún día pase del 30 % del beneficio; aquí está metida, compruébala.
   </div>
 </main>
@@ -169,6 +171,16 @@ async function load(){
   $('#per').innerHTML=Object.entries(D.periodos).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   $('#src').onchange=$('#per').onchange=$('#tam').onchange=draw; draw();
 }
+function cicloTabla(rk,R,pr,mon,tam){
+  const C=(D.fuentes[$('#src').value].ciclo||{})[$('#per').value]; if(!C||pr==null) return '';
+  const size=parseFloat(tam)*1000, rows=D.riesgos.map(rg=>[rg,C[rk][String(rg)]]);
+  const val=x=>{const pag=x.compras*pr, cob=x.cobrado_pct*size/100+x.reembolsos*pr; return [pag,cob,cob-pag];};
+  const best=Math.max(...rows.map(([,x])=>val(x)[2]));
+  return `<p class="reg" style="margin-top:12px"><b>Costes frente a beneficios</b> (${$('#per').selectedOptions[0].text.toLowerCase()}): se compra el examen el primer día; si se suspende, se compra otro al día siguiente; si se aprueba, se opera la cuenta financiada con el mismo riesgo y se cobra el ${R.reparto} % del beneficio cada 30 días; si se pierde la cuenta, vuelta a empezar.</p>
+   <div class="wrap"><table class="fd"><tr><th>Riesgo por operación</th><th>Exámenes comprados</th><th>Pagado</th><th>Cobrado</th><th>Resultado</th><th>Cuentas financiadas</th><th>Días financiado</th></tr>
+   ${rows.map(([rg,x])=>{const [pag,cob,net]=val(x);return `<tr class="${net===best&&best>0?'best':''}"><td>${nf(rg,2)} %</td><td>${x.compras}</td><td>${nf(pag)} ${mon}</td><td>${nf(cob)} ${mon}</td><td class="${net>=0?'up':'dn'}"><b>${net>=0?'+':''}${nf(net)} ${mon}</b></td><td>${x.cuentas}</td><td>${x.dias_financiado} de ${x.dias}</td></tr>`}).join('')}
+   </table></div>`;
+}
 function draw(){
   const F=D.fuentes[$('#src').value].periodos[$('#per').value];
   $('#tablas').innerHTML=Object.entries(D.reglas).map(([rk,R])=>{
@@ -183,7 +195,7 @@ function draw(){
       <p class="reg">Precio inicial: ${precio}</p>
       <div class="wrap"><table class="fd"><tr><th>Riesgo por operación</th><th>Aprobados</th><th>Suspende por día</th><th>Suspende por máxima</th><th>Sin terminar</th><th>Días (mediana)</th><th>10 % más rápido</th><th>Intentos de media</th><th>Coste total hasta aprobar</th></tr>
       ${rows.map(([rg,x])=>`<tr class="${x.aprobada===best&&best>0?'best':''}"><td>${nf(rg,2)} %</td><td><b>${nf(x.aprobada,1)} %</b></td><td>${nf(x.diaria,1)} %</td><td>${nf(x.maxima,1)} %</td><td>${nf(x.sin_terminar,1)} %</td><td>${nf(x.dias_mediana)}</td><td>${nf(x.dias_rapido)}</td><td>${intentos(x)}</td><td><b>${coste(x)}</b></td></tr>`).join('')}
-      </table></div></div>`}).join('');
+      </table></div>${cicloTabla(rk,R,pr,mon,tam)}</div>`}).join('');
 }
 load();
 </script>
