@@ -190,6 +190,12 @@ table.t td.n,table.t th.n{text-align:right}
   </div>
 
   <div class="panel">
+    <h2>Tus modelos, ya rellenos</h2>
+    <p class="sub" id="msub"></p>
+    <div id="modelos"></div>
+  </div>
+
+  <div class="panel">
     <h2>Qué hay que presentar y cuándo</h2>
     <div class="wrap"><table class="t">
       <tr><th>Qué</th><th>Cuándo</th><th>Para qué</th></tr>
@@ -220,9 +226,11 @@ function fromReg(){
   REG.filter(r=>r.f&&r.f.startsWith(String(y))).forEach(r=>{if(r.t==='cobro')c+=r.i;else g+=r.i;});
   if(REG.length){$('#cob').value=Math.round(c*100)/100;$('#gas').value=Math.round(g*100)/100;}
 }
-function calc(){
+var calc=function(){
   const base=+$('#base').value||0, cob=+$('#cob').value||0, gas=+$('#gas').value||0, reta=(+$('#reta').value||0)*(+$('#mes').value||0), aho=+$('#aho').value||0;
-  const rend=cob-gas-reta;                      // la cuota de autónomo es gasto deducible
+  const rend0=cob-gas-reta;                     // la cuota de autónomo es gasto deducible
+  const dj=rend0>0?Math.min(rend0*0.05,2000):0; // estimación directa simplificada: 5 % de difícil justificación (máx. 2.000 €)
+  const rend=rend0-dj;
   const extraGen=gen(base+Math.max(rend,0))-gen(base)-(rend<0?0:0);
   const neg=rend<0?gen(base)-gen(base+rend):0;  // pérdida de la actividad: rebaja la base general
   const irpfFondeo=rend>=0?extraGen:-neg;
@@ -231,7 +239,7 @@ function calc(){
   const marg=rend>0?(gen(base+rend)-gen(base+rend-100))/100*100:0;
   const p130=Math.max(0,rend)*0.20;
   $('#res').innerHTML=[
-    ['Beneficio de la actividad',`${nf(rend)} €`,'cobros − gastos − cuota de autónomo'],
+    ['Beneficio de la actividad',`${nf(rend)} €`,'cobros − gastos − autónomo − 5 % de difícil justificación'],
     ['IRPF por el fondeo',`${nf(irpfFondeo)} €`,rend>0?`tipo medio ${nf(irpfFondeo/rend*100,1)} % · marginal ${nf(marg,1)} %`:'una pérdida rebaja tu IRPF'],
     ['IRPF de tus ganancias',`${nf(irpfAho)} €`,'base del ahorro (19 % a 30 %)'],
     ['Te queda limpio',`<span class="${neto>=0?'up':'dn'}">${nf(neto)} €</span>`,'después de gastos, autónomo e IRPF'],
@@ -240,6 +248,7 @@ function calc(){
     <tr><td>Cobros de fondeo</td><td class="n">${nf(cob)} €</td></tr>
     <tr><td>Gastos de la actividad</td><td class="n">−${nf(gas)} €</td></tr>
     <tr><td>Cuota de autónomo (${$('#mes').value} meses)</td><td class="n">−${nf(reta)} €</td></tr>
+    <tr><td>5 % de gastos de difícil justificación (no es dinero que salga: solo rebaja la base)</td><td class="n">${nf(dj)} €</td></tr>
     <tr><td>IRPF extra por sumar el beneficio a tu sueldo</td><td class="n">−${nf(irpfFondeo)} €</td></tr>
     <tr><td>Pagos a cuenta en los modelos 130 del año (20 %)</td><td class="n">${nf(p130)} € (se descuentan en la renta)</td></tr>
     <tr><td>Ganancias con tu propio dinero</td><td class="n">${nf(aho)} €</td></tr>
@@ -293,6 +302,56 @@ function apply(){
   ].map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
   calc();
 }
+
+// ---- modelos rellenos por trimestre
+function eventosAno(){
+  const y=String(new Date().getFullYear()), ev={};   // mes: {ing, gas}
+  const add=(m,k,v)=>{(ev[m]=ev[m]||{ing:0,gas:0})[k]+=v;};
+  const reales=REG.filter(r=>r.f&&r.f.startsWith(y));
+  let fuente, ue=false;
+  if(reales.length){ fuente='tu registro de cobros y gastos'; reales.forEach(r=>add(r.f.slice(0,7),r.t==='cobro'?'ing':'gas',r.i)); ue=reales.some(r=>/ftmo/i.test(r.c||'')); }
+  else if(FD){
+    const R=FD.reglas[$('#pexa').value], x=FD.fuentes[$('#psrc').value].ciclo.examen[$('#pexa').value][$('#prsk').value];
+    const pr=R.precios[$('#ptam').value]||0, size=parseFloat($('#ptam').value)*1000;
+    Object.entries(x.por_mes||{}).forEach(([m,v])=>{add(m,'gas',v.compras*pr-v.reembolsos*pr); add(m,'ing',v.cobro_pct*size/100);   // la devolución del examen resta gasto, no es un cobro por servicios});
+    fuente=`la simulación (${R.nombre}, cuenta ${$('#ptam').value}, riesgo ${String($('#prsk').value).replace('.',',')} %)`; ue=$('#pexa').value.startsWith('ftmo');
+  } else return null;
+  const meses=Object.keys(ev).sort(); const alta=meses[0]||null;
+  return {ev,alta,fuente,ue,y};
+}
+function modelos(){
+  const E=eventosAno(); if(!E){$('#modelos').innerHTML='';return;}
+  const cuota=+$('#reta').value||0, T=[['1T','01','03','del 1 al 20 de abril'],['2T','04','06','del 1 al 20 de julio'],['3T','07','09','del 1 al 20 de octubre'],['4T','10','12','del 1 al 30 de enero']];
+  let ingA=0,gasA=0,pagados=0; const filas=[], f349=[];
+  T.forEach(([q,m0,m1,plazo])=>{
+    let ingQ=0;
+    for(let m=+m0;m<=+m1;m++){const k=`${E.y}-${String(m).padStart(2,'0')}`, v=E.ev[k]||{ing:0,gas:0};
+      ingA+=v.ing; ingQ+=v.ing; gasA+=v.gas; if(E.alta&&k>=E.alta) gasA+=cuota; }
+    const c03=ingA-gasA, c04=Math.max(0,c03*0.2), c07=Math.max(0,c04-pagados);
+    filas.push(`<tr><td><b>${q}</b><br><span class="mut">${plazo}</span></td><td class="n">${nf(ingA,2)}</td><td class="n">${nf(gasA,2)}</td><td class="n">${nf(c03,2)}</td><td class="n">${nf(c04,2)}</td><td class="n">${nf(pagados,2)}</td><td class="n"><b>${nf(c07,2)}</b></td></tr>`);
+    pagados+=c07; if(E.ue&&ingQ>0) f349.push([q,ingQ,plazo]);
+  });
+  const rn=ingA-gasA, dj=rn>0?Math.min(rn*0.05,2000):0;
+  $('#msub').textContent=`Con ${E.fuente}${E.alta?`; alta en autónomos desde ${E.alta}`:''}. Importes en euros, acumulados desde enero como pide el modelo 130.`;
+  $('#modelos').innerHTML=`
+   <h3 style="margin:8px 0 4px">Modelo 130 (pago a cuenta del IRPF)</h3>
+   <div class="wrap"><table class="t"><tr><th>Trimestre</th><th class="n">[01] Ingresos</th><th class="n">[02] Gastos</th><th class="n">[03] Rendimiento</th><th class="n">[04] 20 %</th><th class="n">[05] Ya pagado</th><th class="n">[07] A ingresar</th></tr>${filas.join('')}</table></div>
+   ${E.ue?`<h3 style="margin:14px 0 4px">Modelo 349 (servicios a empresas de la UE)</h3>
+   <div class="wrap"><table class="t"><tr><th>Trimestre</th><th>Clave</th><th>Destinatario</th><th class="n">Base imponible</th></tr>
+   ${f349.map(([q,v,pl])=>`<tr><td><b>${q}</b><br><span class="mut">${pl}</span></td><td>S (servicios)</td><td>Empresa de fondeo (su NIF-IVA, en sus facturas)</td><td class="n"><b>${nf(v,2)}</b></td></tr>`).join('')}</table></div>
+   <p class="sub">Solo se presenta en los trimestres con importe; en los demás no hay que presentar nada.</p>`:''}
+   <h3 style="margin:14px 0 4px">Declaración de la renta (actividad económica, estimación directa simplificada)</h3>
+   <div class="wrap"><table class="t">
+    <tr><td>Ingresos íntegros</td><td class="n">${nf(ingA,2)}</td></tr>
+    <tr><td>Gastos deducibles (exámenes, plataformas, cuota de autónomo…)</td><td class="n">${nf(gasA,2)}</td></tr>
+    <tr><td>Diferencia</td><td class="n">${nf(rn,2)}</td></tr>
+    <tr><td>Gastos de difícil justificación (5 %, máx. 2.000 €)</td><td class="n">${nf(dj,2)}</td></tr>
+    <tr><td><b>Rendimiento neto de la actividad</b></td><td class="n"><b>${nf(rn-dj,2)}</b></td></tr>
+    <tr><td>Pagos fraccionados ya hechos (modelos 130)</td><td class="n">${nf(pagados,2)}</td></tr>
+    <tr><td>Ganancias patrimoniales con tu dinero (base del ahorro)</td><td class="n">${nf(+$('#aho').value||0,2)}</td></tr>
+   </table></div>`;
+}
+const _calc=calc; calc=function(){_calc(); modelos();};
 drawReg(); if(REG.length){fromReg();calc();} else { calc(); loadPort(); }
 </script>
 <script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

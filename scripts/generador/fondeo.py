@@ -124,12 +124,18 @@ def ciclo(days, pnl, regla, riesgo):
     Devuelve cifras en % de la cuenta (el euro lo pone la página según el tamaño)."""
     compras = reembolsos = 0
     cobrado = 0.0          # % de la cuenta ya cobrado (con el reparto aplicado)
+    mes_de = lambda i: datetime.fromtimestamp(int(days[min(i, len(days) - 1)]) * 86400, UTC).strftime("%Y-%m")
+    por_mes = {}           # mes: {"compras": n, "cobro_pct": x, "reembolsos": n}
+    def anota(i, k, v):
+        m = por_mes.setdefault(mes_de(i), {"compras": 0, "cobro_pct": 0.0, "reembolsos": 0})
+        m[k] += v
     dias_fin = 0
     cuentas = 0
     d = 0
     n = len(days)
     while d < n:
         compras += 1
+        anota(d, "compras", 1)
         cur, ok = d, True
         for obj in regla["fases"]:
             out, end = fase(days, pnl, cur, obj, regla["diaria"], regla["maxima"], regla["trailing"],
@@ -165,14 +171,16 @@ def ciclo(days, pnl, regla, riesgo):
             if j + 1 >= n or days[j + 1] // 30 != m:        # fin de mes: cobrar
                 if bal > 100.0:
                     cobrado += (bal - 100.0) * regla["reparto"] / 100.0
+                    anota(j, "cobro_pct", round((bal - 100.0) * regla["reparto"] / 100.0, 3))
                     if primer and regla["reembolso"]:
                         reembolsos += 1
+                        anota(j, "reembolsos", 1)
                     primer = False
                     bal = peak = 100.0
             j += 1
         d = j + 1
     return {"compras": compras, "reembolsos": reembolsos, "cobrado_pct": round(cobrado, 2),
-            "cuentas": cuentas, "dias_financiado": dias_fin, "dias": n}
+            "cuentas": cuentas, "dias_financiado": dias_fin, "dias": n, "por_mes": por_mes}
 
 
 def fuentes():
