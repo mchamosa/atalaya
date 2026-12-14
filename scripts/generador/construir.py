@@ -113,7 +113,10 @@ def worker(args):
             cnt[name] += 1
         if ok:
             found.append({"g": g, "muestra": {"ops": int(n), "r": round(net, 2), "pf": round(pf, 2), "dd": round(dd, 2)},
-                          "pruebas": det})
+                          "pruebas": det, "_sc": sc})
+            if len(found) > 600:   # el modo genético genera familias enteras de casi gemelas: se guardan las mejores
+                found.sort(key=lambda f: -f["_sc"])
+                del found[400:]
     return cnt, found
 
 
@@ -162,6 +165,7 @@ def main():
         res = pool.map(worker, jobs)
 
     cnt = {k: sum(r[0][k] for r in res) for k in res[0][0]}
+    cnt["aprobadas"] = sum(r[0].get(M.TEST_ORDER[-1], 0) for r in res)
     found = [f for r in res for f in r[1]]
     secs = time.time() - t_start
     out = {"activo": a.activo, "tanda": a.tanda, "ruido": bool(a.ruido), "con_plata": ENG2 is not None, "segundos": round(secs, 1), "procesos": procs, "cortes": cuts,

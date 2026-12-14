@@ -91,7 +91,7 @@ def main():
     def total(tt):
         keys = ["intentos", "geneticos", "construir"] + M.TEST_ORDER
         c = {k: sum(t["contadores"].get(k, 0) for t in tt) for k in keys}
-        c["aprobadas"] = sum(len(t["candidatas"]) for t in tt)
+        c["aprobadas"] = sum(t["contadores"].get("aprobadas", len(t["candidatas"])) for t in tt)
         return c
     reales = [t for t in tandas if not t.get("ruido")]
     ruido = [t for t in tandas if t.get("ruido")]
@@ -114,7 +114,15 @@ def main():
 
     nuevas = 0
     objetivo = cfg["objetivo_pool"]
-    cands = sorted((c for t in reales for c in t["candidatas"]), key=lambda c: -score(c["g"]))
+    # sin repetidas y, como mucho, las 1.500 mejores por la muestra (evita quedarse sin memoria ni tiempo)
+    uniq = {}
+    for t in reales:
+        for c in t["candidatas"]:
+            uniq.setdefault(M.key(c["g"]), c)
+    pre = sorted(uniq.values(), key=lambda c: -(c.get("_sc") or c["muestra"]["r"] / max(c["muestra"]["dd"], 1.0)))[:1500]
+    for t in tandas:
+        t["candidatas"] = []   # liberar memoria
+    cands = sorted(pre, key=lambda c: -score(c["g"]))
     for c in cands:
         g = c["g"]
         k = M.key(g)
