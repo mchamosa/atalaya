@@ -118,7 +118,7 @@ jobs:
     needs: [datos, construir]
     if: always() && needs.datos.result == 'success' && needs.datos.outputs.completo != 'true' && needs.datos.outputs.listo == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
