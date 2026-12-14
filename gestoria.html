@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atalaya · Gestoría</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0b0f17;--panel:#121826;--panel2:#182032;--line:#253049;--txt:#e6ebf5;--mut:#8a96ad;
+  --acc:#f0b429;--up:#22c55e;--dn:#ef4444;--blue:#3b82f6;--vio:#a78bfa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#111827,#0b0f17)}
+header h1{margin:0;font-size:22px;letter-spacing:.5px}
+header h1 span{color:var(--acc)}
+header .by{color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.tabs a{font-weight:600;font-size:14px;text-decoration:none;color:var(--mut);padding:5px 14px;border-radius:999px;border:1px solid var(--line)}
+.tabs a[aria-current="page"]{background:var(--acc);color:#1a1405;border-color:var(--acc)}
+.tabs a:hover:not([aria-current]){color:var(--txt);border-color:var(--mut)}
+@media (max-width:600px){.tabs{margin-left:0}}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-size:15px;color:var(--acc);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel .sub{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+.panel h2 .count{background:var(--panel2);border:1px solid var(--line);color:var(--txt);font-size:12px;border-radius:999px;padding:1px 9px;font-weight:600}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.jump a{font-size:13px;text-decoration:none;color:var(--txt);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+.jump a b{color:var(--acc);margin-left:4px}
+.note{color:var(--mut);font-size:12.5px;background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.note strong{color:var(--txt)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;user-select:none}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#1a1405;font-weight:600}
+.chip b{font-weight:700;margin-left:3px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input[type=search]{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:7px 9px;font-size:14px;min-width:200px}
+label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--txt)}
+.wrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--mut);font-weight:600;font-size:12px;position:sticky;top:0;cursor:pointer}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+th[data-dir="asc"]::after{content:" ▲";font-size:9px}
+th[data-dir="desc"]::after{content:" ▼";font-size:9px}
+tbody tr:hover{background:#151d2e}
+td.wrapcell{white-space:normal;min-width:220px}
+.tk{font-weight:700;color:var(--txt);text-decoration:none;cursor:pointer;border-bottom:1px dotted var(--mut)}
+.tk:hover{color:var(--acc)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);margin:1px 3px 1px 0;color:var(--txt);background:var(--panel2)}
+.tag.breakout_20d,.tag.orb,.tag.high_52w,.tag.ath{border-color:#1f6f43;color:#86efac}
+.tag.bull_flag{border-color:#1e4f8f;color:#93c5fd}
+.tag.reclaim_ma20{border-color:#5b4a9e;color:#c4b5fd}
+.tag.oversold,.tag.oversold_bounce{border-color:#8f3a3a;color:#fca5a5}
+.tag.cong{border-color:#8a6a10;color:var(--acc)}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+.empty{color:var(--mut);padding:16px;text-align:center}
+.news{list-style:none;margin:0;padding:0 4px 0 0;max-height:620px;overflow-y:auto}
+.news li{padding:9px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.news li:last-child{border-bottom:0}
+.news .meta{color:var(--mut);font-size:12px;grid-column:2}
+.news a.t{color:var(--txt);text-decoration:none;font-weight:500}
+.news a.t:hover{color:var(--acc)}
+.news .imp{color:var(--acc);font-weight:700}
+.moves{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.moves span{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--mut);font-size:13px}
+details ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:12.5px;columns:2;column-gap:24px}
+@media (max-width:700px){details ul{columns:1}}
+details a{color:var(--blue)}
+.status{color:var(--mut);font-size:13px}
+.status.err{color:var(--dn)}
+.btn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.rules{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-size:13px}
+.rules label{display:flex;gap:6px;align-items:center;color:var(--txt)}
+.rules input[type=number]{width:64px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:5px 6px;font-size:13px}
+.sem{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.sem.g{background:var(--up)}.sem.a{background:var(--acc)}.sem.r{background:var(--dn)}.sem.x{background:var(--line)}
+.lv{font-size:12px;color:var(--mut)}
+.lv b{color:var(--txt);font-weight:600}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:50}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--line);overflow-y:auto;z-index:51;transform:translateX(100%);transition:transform .2s;padding:0 0 30px}
+.drawer.open{transform:none}.drawer-bg.open{display:block}
+.drawer .dh{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px;z-index:2}
+.drawer .dh h3{margin:0;font-size:20px}
+.drawer .dh .x{margin-left:auto;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px}
+.drawer .blk{margin:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.drawer .blk h4{margin:0 0 8px;font-size:13px;color:var(--acc);font-weight:600}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px}
+.kv span:nth-child(odd){color:var(--mut)}.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 10px;margin-bottom:10px}
+.calc label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mut)}
+.calc input{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 7px;font-size:13px;width:100%}
+.chk{list-style:none;margin:8px 0 0;padding:0;font-size:13px}
+.chk li{padding:3px 0}
+.pass{color:var(--up);font-weight:700}.block{color:var(--dn);font-weight:700}
+.big{font-size:18px;font-weight:700;margin:6px 0}
+.bar3{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0 4px}
+.bar3 i{display:block}
+.dnews{list-style:none;margin:0;padding:0;font-size:13px}
+.dnews li{padding:6px 0;border-bottom:1px solid var(--line)}.dnews li:last-child{border:0}
+.dnews a{color:var(--txt);text-decoration:none}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 16px 28px}
+footer a{color:var(--mut)}
+</style>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)}
+.card b{font-size:16px}.card p{margin:6px 0 0;color:var(--mut);font-size:13px;line-height:1.4}
+.card .st{margin-top:10px;font-size:13px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+</style>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.f input,.f select{background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:14px}
+.f small{color:var(--mut)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.t td.n,table.t th.n{text-align:right}
+.big{font-size:22px;font-weight:700}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.btn{background:var(--acc);color:#111;border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--panel2);color:inherit;border:1px solid var(--line)}
+.warn{border-left:3px solid var(--acc);padding:8px 12px;background:var(--panel2);border-radius:6px;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>ATALAYA <span>· Gestoría</span></h1>
+  <div class="by">Por Marcos Chamosa</div>
+  <nav class="tabs" aria-label="Secciones"><a href="index.html">Mercados</a><a href="crypto.html">Cripto</a><a href="valoracion.html">Valoración</a><a href="opciones.html">Opciones</a><a href="escaner.html">Escáner</a><a href="generador.html">Generador</a><a href="fondeo.html">Fondeo</a><a href="gestoria.html" aria-current="page">Gestoría</a><a href="laboratorio.html">Laboratorio</a></nav>
+</header>
+<main>
+  <div class="panel">
+    <h2>Impuestos del trading</h2>
+    <div class="warn">
+      Orientativo, no es asesoramiento fiscal. Los cobros de cuentas de fondeo no tienen todavía una consulta vinculante de Hacienda que diga
+      cómo tributan; el criterio más extendido entre asesores es tratarlos como <b>actividad económica</b> (estás prestando un servicio a la empresa
+      de fondeo). Lo que ganes operando <b>tu propio dinero</b> en un bróker son <b>ganancias patrimoniales</b>, que van a la base del ahorro.
+      Antes de cobrar el primer pago, confírmalo con un gestor.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Calculadora del año</h2>
+    <div class="grid2">
+      <label class="f">Base liquidable general sin el trading (€)<input type="number" id="base" value="40000" step="500">
+        <small>Casilla 0505 de tu última declaración: sueldo y demás, ya restados gastos y reducciones.</small></label>
+      <label class="f">Cobros de empresas de fondeo en el año (€)<input type="number" id="cob" value="0" step="100">
+        <small>Lo que te ingresan (tu parte del reparto). Se rellena solo con el registro de abajo.</small></label>
+      <label class="f">Gastos de la actividad (€)<input type="number" id="gas" value="0" step="10">
+        <small>Exámenes comprados, plataformas, datos, gestor… Se rellena con el registro.</small></label>
+      <label class="f">Cuota de autónomo al mes (€)<input type="number" id="reta" value="80" step="10">
+        <small>80 € con tarifa plana el primer año; después depende de lo que ganes.</small></label>
+      <label class="f">Meses de alta como autónomo<input type="number" id="mes" value="12" min="0" max="12"></label>
+      <label class="f">Ganancias netas operando tu propio dinero (€)<input type="number" id="aho" value="0" step="100">
+        <small>Bróker propio: ganancias menos pérdidas del año. Van a la base del ahorro.</small></label>
+    </div>
+    <div class="kpis" id="res" style="margin-top:14px"></div>
+    <div class="wrap" style="margin-top:10px"><table class="t" id="det"></table></div>
+  </div>
+
+  <div class="panel">
+    <h2>Registro de cobros y gastos</h2>
+    <p class="sub">Se guarda solo en este navegador. Apunta cada cobro y cada gasto con su fecha; sirve para el modelo 130 y para justificar los gastos.</p>
+    <div class="grid2">
+      <label class="f">Fecha<input type="date" id="rf"></label>
+      <label class="f">Tipo<select id="rt"><option value="cobro">Cobro de fondeo</option><option value="gasto">Gasto (examen, plataforma…)</option></select></label>
+      <label class="f">Empresa o concepto<input type="text" id="rc" placeholder="FTMO, Orion, examen 50K…"></label>
+      <label class="f">Importe (€)<input type="number" id="ri" step="0.01"></label>
+    </div>
+    <p style="margin-top:10px"><button class="btn" id="add">Añadir</button> <button class="btn sec" id="csv">Descargar CSV</button></p>
+    <div class="wrap"><table class="t" id="reg"></table></div>
+  </div>
+
+  <div class="panel">
+    <h2>Qué hay que presentar y cuándo</h2>
+    <div class="wrap"><table class="t">
+      <tr><th>Qué</th><th>Cuándo</th><th>Para qué</th></tr>
+      <tr><td>Modelo 036 o 037 (alta en Hacienda)</td><td>Antes de empezar a cobrar</td><td>Darte de alta en la actividad (epígrafe a acordar con el gestor).</td></tr>
+      <tr><td>Alta en autónomos (RETA)</td><td>Hasta 60 días antes y como tarde el mismo día de empezar</td><td>Cotizar a la Seguridad Social. Compatible con tu trabajo por cuenta ajena (pluriactividad).</td></tr>
+      <tr><td>Factura a cada empresa de fondeo</td><td>Con cada cobro</td><td>Sin IVA: es un servicio a una empresa de fuera de España.</td></tr>
+      <tr><td>Modelo 130 (pago a cuenta del IRPF)</td><td>Del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero</td><td>Adelantar el 20 % del beneficio acumulado del año (cobros menos gastos), menos lo ya pagado.</td></tr>
+      <tr><td>Modelo 349 (operaciones con la UE)</td><td>En los mismos plazos, si cobras de una empresa de la UE (FTMO es checa)</td><td>Declarar los servicios prestados a empresas de otros países de la UE. Necesitas estar en el registro de operadores intracomunitarios (en el 036).</td></tr>
+      <tr><td>Declaración de la renta</td><td>De abril a finales de junio del año siguiente</td><td>Los cobros van como actividad económica; las ganancias con tu dinero, en la base del ahorro. Se descuenta lo pagado en los 130.</td></tr>
+    </table></div>
+  </div>
+</main>
+<footer>Atalaya · Gestoría. Cálculo aproximado con las escalas de 2026 (estatal y de Galicia), sin mínimos personales ni deducciones.</footer>
+<script>
+const $=s=>document.querySelector(s);
+const nf=(x,d=0)=>Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+// escalas 2026: estatal y Galicia (base general) y base del ahorro
+const EST=[[12450,9.5],[20200,12],[35200,15],[60000,18.5],[300000,22.5],[Infinity,24.5]];
+const GAL=[[12985.35,9],[21068.60,11.65],[35200,14.9],[47000,18.4],[Infinity,22.5]];
+const AHO=[[6000,19],[50000,21],[200000,23],[300000,27],[Infinity,30]];
+const esc=(b,E)=>{let t=0,prev=0;for(const [lim,p] of E){if(b>prev){t+=(Math.min(b,lim)-prev)*p/100;}prev=lim;}return t;};
+const gen=b=>esc(Math.max(0,b),EST)+esc(Math.max(0,b),GAL);
+let REG=[];
+try{REG=JSON.parse(localStorage.getItem('atalaya_gestoria')||'[]');}catch(_){REG=[];}
+const save=()=>{try{localStorage.setItem('atalaya_gestoria',JSON.stringify(REG));}catch(_){}};
+function fromReg(){
+  const y=new Date().getFullYear(); let c=0,g=0;
+  REG.filter(r=>r.f&&r.f.startsWith(String(y))).forEach(r=>{if(r.t==='cobro')c+=r.i;else g+=r.i;});
+  if(REG.length){$('#cob').value=Math.round(c*100)/100;$('#gas').value=Math.round(g*100)/100;}
+}
+function calc(){
+  const base=+$('#base').value||0, cob=+$('#cob').value||0, gas=+$('#gas').value||0, reta=(+$('#reta').value||0)*(+$('#mes').value||0), aho=+$('#aho').value||0;
+  const rend=cob-gas-reta;                      // la cuota de autónomo es gasto deducible
+  const extraGen=gen(base+Math.max(rend,0))-gen(base)-(rend<0?0:0);
+  const neg=rend<0?gen(base)-gen(base+rend):0;  // pérdida de la actividad: rebaja la base general
+  const irpfFondeo=rend>=0?extraGen:-neg;
+  const irpfAho=esc(Math.max(0,aho),AHO);
+  const neto=cob-gas-reta-irpfFondeo + aho-irpfAho;
+  const marg=rend>0?(gen(base+rend)-gen(base+rend-100))/100*100:0;
+  const p130=Math.max(0,rend)*0.20;
+  $('#res').innerHTML=[
+    ['Beneficio de la actividad',`${nf(rend)} €`,'cobros − gastos − cuota de autónomo'],
+    ['IRPF por el fondeo',`${nf(irpfFondeo)} €`,rend>0?`tipo medio ${nf(irpfFondeo/rend*100,1)} % · marginal ${nf(marg,1)} %`:'una pérdida rebaja tu IRPF'],
+    ['IRPF de tus ganancias',`${nf(irpfAho)} €`,'base del ahorro (19 % a 30 %)'],
+    ['Te queda limpio',`<span class="${neto>=0?'up':'dn'}">${nf(neto)} €</span>`,'después de gastos, autónomo e IRPF'],
+  ].map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v big">${v}</div><div class="s">${s}</div></div>`).join('');
+  $('#det').innerHTML=`<tr><th>Concepto</th><th class="n">Importe</th></tr>
+    <tr><td>Cobros de fondeo</td><td class="n">${nf(cob)} €</td></tr>
+    <tr><td>Gastos de la actividad</td><td class="n">−${nf(gas)} €</td></tr>
+    <tr><td>Cuota de autónomo (${$('#mes').value} meses)</td><td class="n">−${nf(reta)} €</td></tr>
+    <tr><td>IRPF extra por sumar el beneficio a tu sueldo</td><td class="n">−${nf(irpfFondeo)} €</td></tr>
+    <tr><td>Pagos a cuenta en los modelos 130 del año (20 %)</td><td class="n">${nf(p130)} € (se descuentan en la renta)</td></tr>
+    <tr><td>Ganancias con tu propio dinero</td><td class="n">${nf(aho)} €</td></tr>
+    <tr><td>IRPF de esas ganancias</td><td class="n">−${nf(irpfAho)} €</td></tr>`;
+}
+function drawReg(){
+  const rows=[...REG].sort((a,b)=>(a.f<b.f?1:-1));
+  $('#reg').innerHTML=`<tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th class="n">Importe</th><th></th></tr>`+
+    (rows.length?rows.map(r=>`<tr><td>${r.f}</td><td>${r.t==='cobro'?'Cobro':'Gasto'}</td><td>${r.c||''}</td><td class="n ${r.t==='cobro'?'up':'dn'}">${r.t==='cobro'?'+':'−'}${nf(r.i,2)} €</td><td><a href="#" data-id="${r.id}">quitar</a></td></tr>`).join(''):'<tr><td colspan="5" class="mut">Sin apuntes todavía.</td></tr>');
+  document.querySelectorAll('#reg a[data-id]').forEach(a=>a.onclick=e=>{e.preventDefault();REG=REG.filter(r=>r.id!=a.dataset.id);save();drawReg();fromReg();calc();});
+}
+$('#add').onclick=()=>{const i=parseFloat($('#ri').value);if(!$('#rf').value||!(i>0))return;
+  REG.push({id:Date.now(),f:$('#rf').value,t:$('#rt').value,c:$('#rc').value.trim(),i});save();$('#ri').value='';$('#rc').value='';drawReg();fromReg();calc();};
+$('#csv').onclick=()=>{const lines=['fecha;tipo;concepto;importe'].concat(REG.map(r=>`${r.f};${r.t};${(r.c||'').replace(/;/g,',')};${String(r.i).replace('.',',')}`));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download='registro trading.csv';a.click();};
+['base','cob','gas','reta','mes','aho'].forEach(k=>$('#'+k).oninput=calc);
+$('#rf').value=new Date().toISOString().slice(0,10);
+fromReg(); drawReg(); calc();
+</script>
+<script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
