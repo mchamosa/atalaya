@@ -90,10 +90,18 @@ def main():
         dd = float((np.maximum.accumulate(np.maximum(eq, 0)) - eq).max())
         return tt, rr, float(eq[-1]), dd
 
-    def score(ids):
-        _, _, net, dd = stats(ids)
-        return net / max(dd, 1.0)
+    tb = np.linspace(t_is, t_ho, 4)
 
+    def score(ids):
+        """El peor de 3 tramos seguidos (ganancia / caída)."""
+        w = None
+        for a, b in zip(tb[:-1], tb[1:]):
+            _, _, net, dd = stats(ids, False, a, b)
+            v = net / max(dd, 1.0)
+            w = v if w is None else min(w, v)
+        return w
+
+    data = {i: d for i, d in data.items() if score([i]) > 0} or data   # solo las que ganan en los 3 tramos
     chosen = [max(data, key=lambda i: score([i]))]
     while len(chosen) < MAX_N:
         best = None

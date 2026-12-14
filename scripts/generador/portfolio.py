@@ -48,12 +48,19 @@ def build(eng, cut, estrategias, cfg, max_n=8, max_corr=0.5):
         np.add.at(mv, (months[x] - m0).astype(int), r)
         data[s["id"]] = (x, r, mv)
 
+    bounds = np.linspace(cut.is0, cut.ho0, 4).astype(int)   # 3 tramos seguidos
+
     def score(ids):
+        """El peor de los 3 tramos (ganancia / caída): premia lo que funciona siempre, no lo que brilla en uno."""
         xs = np.concatenate([data[i][0] for i in ids]); rs = np.concatenate([data[i][1] for i in ids])
         net, dd = _stats(xs, rs)
-        return net / max(dd, 1.0), net, dd
+        worst = min(_stats(xs[(xs >= a) & (xs < b)], rs[(xs >= a) & (xs < b)])[0] /
+                    max(_stats(xs[(xs >= a) & (xs < b)], rs[(xs >= a) & (xs < b)])[1], 1.0)
+                    for a, b in zip(bounds[:-1], bounds[1:]))
+        return worst, net, dd
 
     dirs = {s["id"]: s["g"]["dir"] for s in cands}
+    data = {i: d for i, d in data.items() if score([i])[0] > 0} or data   # solo las que ganan en los 3 tramos
     chosen = [max(data, key=lambda i: score([i])[0])]
     while len(chosen) < max_n:
         best = None
