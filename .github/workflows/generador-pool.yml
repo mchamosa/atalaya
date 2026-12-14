@@ -1,0 +1,64 @@
+name: Generador · juntar pools de una vuelta
+
+# Recoge las candidatas de una vuelta ya terminada (por su número de ejecución) y las mete en los pools.
+# Sirve para recuperar una vuelta cuyo paso de juntar se quedó sin tiempo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids:
+        description: "Números de ejecución del generador, separados por espacios"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: generador-pool
+  cancel-in-progress: false
+
+jobs:
+  pool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy numba
+      - name: Bajar candidatas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/tandas
+          for r in ${{ inputs.run_ids }}; do
+            gh run download $r -R ${{ github.repository }} -p 'candidatas-*' -D /tmp/tandas/$r || echo "sin candidatas en $r"
+          done
+          find /tmp/tandas -name 'candidatas*.json' | wc -l
+      - name: Juntar
+        run: |
+          for a in $(python -c "import sys,json;sys.path.insert(0,'scripts/generador');import motor as M;print(' '.join(k for k,v in M.activos().items() if v.get('activo',True) and M.datos_listos(k)))"); do
+            echo "== $a"; python scripts/generador/fusionar.py --activo $a --entrada /tmp/tandas || echo "fallo en $a"
+          done
+          python scripts/generador/portfolio_global.py || echo "fallo en el portfolio global"
+      - name: Guardar
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/salida && mkdir -p /tmp/salida/res
+          cp data/generador/pool.json data/generador/estado.json data/generador/portfolio.json data/generador/portfolio_global.json /tmp/salida/ 2>/dev/null || true
+          [ -d data/generador/res ] && cp -r data/generador/res/. /tmp/salida/res/
+          for i in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            cp /tmp/salida/*.json data/generador/ 2>/dev/null || true
+            mkdir -p data/generador/res && cp -r /tmp/salida/res/. data/generador/res/
+            git add data/generador
+            git diff --cached --quiet && break
+            git commit -m "Generador: pools recuperados $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push && break
+            sleep 10
+          done
