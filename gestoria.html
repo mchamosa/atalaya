@@ -143,14 +143,29 @@ table.t td.n,table.t th.n{text-align:right}
   </div>
 
   <div class="panel">
+    <h2>Con los datos del portfolio</h2>
+    <p class="sub" id="psub">Rellena la calculadora con lo que habría dado el portfolio este año (el año que no se usó para elegir las estrategias).</p>
+    <div class="grid2">
+      <label class="f">Estrategias<select id="psrc"></select></label>
+      <label class="f">Examen de fondeo<select id="pexa"></select></label>
+      <label class="f">Cuenta<select id="ptam"></select></label>
+      <label class="f">Riesgo por operación<select id="prsk"></select></label>
+      <label class="f">Además, tu propio dinero en un bróker (€)<input type="number" id="pcap" value="0" step="1000">
+        <small>Capital propio operando el mismo portfolio (0 = no).</small></label>
+      <label class="f">Riesgo con tu dinero (%)<input type="number" id="prsk2" value="1" step="0.25" min="0.1"></label>
+    </div>
+    <div class="kpis" id="pres" style="margin-top:12px"></div>
+  </div>
+
+  <div class="panel">
     <h2>Calculadora del año</h2>
     <div class="grid2">
       <label class="f">Base liquidable general sin el trading (€)<input type="number" id="base" value="40000" step="500">
         <small>Casilla 0505 de tu última declaración: sueldo y demás, ya restados gastos y reducciones.</small></label>
       <label class="f">Cobros de empresas de fondeo en el año (€)<input type="number" id="cob" value="0" step="100">
-        <small>Lo que te ingresan (tu parte del reparto). Se rellena solo con el registro de abajo.</small></label>
+        <small>Se rellena con el portfolio de arriba o, si apuntas cobros reales, con el registro de abajo.</small></label>
       <label class="f">Gastos de la actividad (€)<input type="number" id="gas" value="0" step="10">
-        <small>Exámenes comprados, plataformas, datos, gestor… Se rellena con el registro.</small></label>
+        <small>Exámenes comprados, plataformas, datos, gestor… Igual que los cobros.</small></label>
       <label class="f">Cuota de autónomo al mes (€)<input type="number" id="reta" value="80" step="10">
         <small>80 € con tarifa plana el primer año; después depende de lo que ganes.</small></label>
       <label class="f">Meses de alta como autónomo<input type="number" id="mes" value="12" min="0" max="12"></label>
@@ -242,7 +257,43 @@ $('#csv').onclick=()=>{const lines=['fecha;tipo;concepto;importe'].concat(REG.ma
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download='registro trading.csv';a.click();};
 ['base','cob','gas','reta','mes','aho'].forEach(k=>$('#'+k).oninput=calc);
 $('#rf').value=new Date().toISOString().slice(0,10);
-fromReg(); drawReg(); calc();
+
+// ---- datos del portfolio (simulación de la pestaña Fondeo)
+let FD=null, PG=null;
+async function loadPort(){
+  const g=f=>fetch(f+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+  [FD,PG]=await Promise.all([g('data/generador/fondeo.json'),g('data/generador/portfolio_global.json')]);
+  if(!FD){$('#psub').textContent='Aún no hay simulaciones del portfolio.';return;}
+  $('#psrc').innerHTML=Object.entries(FD.fuentes).map(([k,v])=>`<option value="${k}">${v.nombre}</option>`).join('');
+  $('#pexa').innerHTML=Object.entries(FD.reglas).map(([k,v])=>`<option value="${k}">${v.nombre}</option>`).join('');
+  const sizes=()=>{const R=FD.reglas[$('#pexa').value];$('#ptam').innerHTML=Object.keys(R.precios).map(t=>`<option ${t==='50K'?'selected':''}>${t}</option>`).join('');};
+  const riesgos=()=>{ // por defecto, el riesgo que más deja este año
+    const C=FD.fuentes[$('#psrc').value].ciclo.examen[$('#pexa').value], R=FD.reglas[$('#pexa').value], pr=R.precios[$('#ptam').value]||0, size=parseFloat($('#ptam').value)*1000;
+    let best=null; const opts=FD.riesgos.map(rg=>{const x=C[String(rg)], net=x.cobrado_pct*size/100+x.reembolsos*pr-x.compras*pr; if(best==null||net>best[1])best=[rg,net]; return rg;});
+    $('#prsk').innerHTML=opts.map(rg=>`<option value="${rg}" ${best&&rg===best[0]?'selected':''}>${String(rg).replace('.',',')} %${best&&rg===best[0]?' (el que más deja)':''}</option>`).join('');
+  };
+  $('#psrc').onchange=()=>{riesgos();apply();}; $('#pexa').onchange=()=>{sizes();riesgos();apply();}; $('#ptam').onchange=()=>{riesgos();apply();};
+  $('#prsk').onchange=apply; $('#pcap').oninput=apply; $('#prsk2').oninput=apply;
+  sizes(); riesgos(); apply();
+}
+function apply(){
+  const R=FD.reglas[$('#pexa').value], x=FD.fuentes[$('#psrc').value].ciclo.examen[$('#pexa').value][$('#prsk').value];
+  const pr=R.precios[$('#ptam').value]||0, size=parseFloat($('#ptam').value)*1000, mon=R.moneda;
+  const cobro=x.cobrado_pct*size/100, reemb=x.reembolsos*pr, pagado=x.compras*pr;
+  // los dólares se toman 1 a 1 con el euro (aproximado)
+  $('#cob').value=Math.round(cobro+reemb); $('#gas').value=Math.round(pagado);
+  $('#mes').value=x.cuentas>0?Math.min(12,Math.max(1,Math.round(x.dias_financiado/21)+1)):0;
+  const cap=+$('#pcap').value||0, r2=+$('#prsk2').value||0;
+  const rRes=PG&&PG.reserva?PG.reserva.r:0;
+  $('#aho').value=Math.round(cap*r2/100*rRes);
+  $('#pres').innerHTML=[
+    ['Exámenes comprados',`${x.compras}`,`${nf(pagado)} ${mon} pagados${reemb?` · ${nf(reemb)} ${mon} devueltos`:''}`],
+    ['Cobrado de la empresa',`${nf(cobro)} ${mon}`,`${x.cuentas} ${x.cuentas==1?'cuenta financiada':'cuentas financiadas'} · ${x.dias_financiado} días operando`],
+    ['Con tu dinero',`${nf(cap*r2/100*rRes)} €`,cap?`${nf(rRes,1)} R del portfolio global este año`:'sin capital propio'],
+  ].map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  calc();
+}
+drawReg(); if(REG.length){fromReg();calc();} else { calc(); loadPort(); }
 </script>
 <script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
