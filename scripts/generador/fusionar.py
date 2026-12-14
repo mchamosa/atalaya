@@ -69,7 +69,9 @@ def main():
     pool_doc = M.load_json(RES / "pool.json", {})
     pool = pool_doc.get("estrategias", [])
 
-    files = sorted(glob.glob(os.path.join(a.entrada, "**", "candidatas*.json"), recursive=True)) if a.entrada else []
+    files = sorted(glob.glob(os.path.join(a.entrada, "**", f"candidatas-{a.activo}-*.json"), recursive=True)) if a.entrada else []
+    if a.entrada and not files:   # vueltas antiguas (solo oro): candidatas-N.json
+        files = sorted(glob.glob(os.path.join(a.entrada, "**", "candidatas-[0-9]*.json"), recursive=True)) if a.activo == "oro" else []
     tandas = [M.load_json(f, None) for f in files]
     tandas = [t for t in tandas if t and t.get("activo", "oro") == a.activo]
 

@@ -1,7 +1,7 @@
 name: Generador · juntar pools de una vuelta
 
-# Recoge las candidatas de una vuelta ya terminada (por su número de ejecución) y las mete en los pools.
-# Sirve para recuperar una vuelta cuyo paso de juntar se quedó sin tiempo.
+# Recoge las candidatas de vueltas ya terminadas (por su número de ejecución) y las mete en los pools.
+# Cada activo se junta en su propio trabajo; al final, el portfolio global.
 
 on:
   workflow_dispatch:
@@ -9,19 +9,21 @@ on:
       run_ids:
         description: "Números de ejecución del generador, separados por espacios"
         required: true
+  workflow_call:
+    inputs:
+      run_ids:
+        type: string
+        required: true
 
 permissions:
   contents: write
   actions: read
 
-concurrency:
-  group: generador-pool
-  cancel-in-progress: false
-
 jobs:
-  pool:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    outputs:
+      activos: ${{ steps.p.outputs.activos }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,19 +32,77 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q numpy numba
-      - name: Bajar candidatas
+      - id: p
+        run: |
+          python - <<'PY' >> $GITHUB_OUTPUT
+          import sys, json
+          sys.path.insert(0, "scripts/generador")
+          import motor as M
+          print("activos=" + json.dumps([k for k, v in M.activos().items() if v.get("activo", True) and M.datos_listos(k)]))
+          PY
+
+  activo:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        activo: ${{ fromJSON(needs.plan.outputs.activos) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy numba
+      - name: Bajar candidatas de ${{ matrix.activo }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/tandas
           for r in ${{ inputs.run_ids }}; do
-            gh run download $r -R ${{ github.repository }} -p 'candidatas-*' -D /tmp/tandas/$r || echo "sin candidatas en $r"
+            gh run download $r -R ${{ github.repository }} -p "candidatas-${{ matrix.activo }}-*" -D /tmp/tandas/$r || true
+            if [ "${{ matrix.activo }}" = "oro" ]; then gh run download $r -R ${{ github.repository }} -p "candidatas-[0-9]*" -D /tmp/tandas/$r || true; fi
           done
-          find /tmp/tandas -name 'candidatas*.json' | wc -l
-      - name: Juntar
+          find /tmp/tandas -name '*.json' | wc -l
+      - name: Juntar ${{ matrix.activo }}
         run: |
-          for a in $(python -c "import sys,json;sys.path.insert(0,'scripts/generador');import motor as M;print(' '.join(k for k,v in M.activos().items() if v.get('activo',True) and M.datos_listos(k)))"); do
-            echo "== $a"; python scripts/generador/fusionar.py --activo $a --entrada /tmp/tandas || echo "fallo en $a"
+          /usr/bin/time -v python scripts/generador/fusionar.py --activo ${{ matrix.activo }} --entrada /tmp/tandas 2>&1 | grep -E "Pool|Portfolio|Maximum resident|Elapsed|Error|Traceback" || true
+          mkdir -p /tmp/out
+          if [ "${{ matrix.activo }}" = "oro" ]; then cp data/generador/pool.json data/generador/estado.json data/generador/portfolio.json /tmp/out/ 2>/dev/null || true
+          else cp data/generador/res/${{ matrix.activo }}/*.json /tmp/out/ 2>/dev/null || true; fi
+          ls -la /tmp/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: res-${{ matrix.activo }}
+          path: /tmp/out
+          retention-days: 2
+
+  global:
+    needs: [plan, activo]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy numba
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: res-*
+          path: /tmp/res
+      - name: Colocar resultados y portfolio global
+        run: |
+          for d in /tmp/res/res-*; do
+            a=${d##*/res-}
+            if [ "$a" = "oro" ]; then cp $d/*.json data/generador/; else mkdir -p data/generador/res/$a && cp $d/*.json data/generador/res/$a/; fi
           done
           python scripts/generador/portfolio_global.py || echo "fallo en el portfolio global"
       - name: Guardar
@@ -58,7 +118,7 @@ jobs:
             mkdir -p data/generador/res && cp -r /tmp/salida/res/. data/generador/res/
             git add data/generador
             git diff --cached --quiet && break
-            git commit -m "Generador: pools recuperados $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git commit -m "Generador: pools $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push && break
             sleep 10
           done
