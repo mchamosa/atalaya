@@ -314,10 +314,10 @@ function eventosAno(){
   const reales=REG.filter(r=>r.f&&r.f.startsWith(y));
   let fuente, ue=false;
   if(reales.length){ fuente='tu registro de cobros y gastos'; reales.forEach(r=>add(r.f.slice(0,7),r.t==='cobro'?'ing':'gas',r.i)); ue=reales.some(r=>/ftmo/i.test(r.c||'')); }
-  else if(FD){
+  else if(FD&&FD.fuentes&&$('#prsk').value){
     const R=FD.reglas[$('#pexa').value], x=FD.fuentes[$('#psrc').value].ciclo.examen[$('#pexa').value][$('#prsk').value];
     const pr=R.precios[$('#ptam').value]||0, size=parseFloat($('#ptam').value)*1000;
-    Object.entries(x.por_mes||{}).forEach(([m,v])=>{add(m,'gas',v.compras*pr-v.reembolsos*pr); add(m,'ing',v.cobro_pct*size/100);   // la devolución del examen resta gasto, no es un cobro por servicios});
+    Object.entries(x.por_mes||{}).forEach(([m,v])=>{add(m,'gas',v.compras*pr-v.reembolsos*pr); add(m,'ing',v.cobro_pct*size/100);});   /* la devolución del examen resta gasto, no es un cobro por servicios */
     fuente=`la simulación (${R.nombre}, cuenta ${$('#ptam').value}, riesgo ${String($('#prsk').value).replace('.',',')} %)`; ue=$('#pexa').value.startsWith('ftmo');
   } else return null;
   const meses=Object.keys(ev).sort(); const alta=meses[0]||null;
