@@ -326,34 +326,52 @@ function eventosAno(){
 function modelos(){
   const E=eventosAno(); if(!E){$('#modelos').innerHTML='';return;}
   const cuota=+$('#reta').value||0, T=[['1T','01','03','del 1 al 20 de abril'],['2T','04','06','del 1 al 20 de julio'],['3T','07','09','del 1 al 20 de octubre'],['4T','10','12','del 1 al 30 de enero']];
-  let ingA=0,gasA=0,pagados=0; const filas=[], f349=[];
+  const prevAnt=$('#rant')?+$('#rant').value:0;   // beneficio de actividades del año anterior
+  const c13q=prevAnt<=9000?100:prevAnt<=10000?75:prevAnt<=11000?50:prevAnt<=12000?25:0;
+  let ingA=0,gasA=0,ssA=0,c05=0,neg=0,pag=0; const filas=[], f349=[];
+  const n=(x)=>nf(x,2), cel=(x)=>`<td class="n">${n(x)}</td>`;
   T.forEach(([q,m0,m1,plazo])=>{
     let ingQ=0;
     for(let m=+m0;m<=+m1;m++){const k=`${E.y}-${String(m).padStart(2,'0')}`, v=E.ev[k]||{ing:0,gas:0};
-      ingA+=v.ing; ingQ+=v.ing; gasA+=v.gas; if(E.alta&&k>=E.alta) gasA+=cuota; }
-    const c03=ingA-gasA, c04=Math.max(0,c03*0.2), c07=Math.max(0,c04-pagados);
-    filas.push(`<tr><td><b>${q}</b><br><span class="mut">${plazo}</span></td><td class="n">${nf(ingA,2)}</td><td class="n">${nf(gasA,2)}</td><td class="n">${nf(c03,2)}</td><td class="n">${nf(c04,2)}</td><td class="n">${nf(pagados,2)}</td><td class="n"><b>${nf(c07,2)}</b></td></tr>`);
-    pagados+=c07; if(E.ue&&ingQ>0) f349.push([q,ingQ,plazo]);
+      ingA+=v.ing; ingQ+=v.ing; gasA+=v.gas; if(E.alta&&k>=E.alta){gasA+=cuota; ssA+=cuota;} }
+    const c01=ingA, c02=gasA, c03=c01-c02, c04=c03>0?c03*0.2:0, c06=0, c07=c04-c05-c06;
+    const c12=c07, c13=c12>0?Math.min(c13q,c12):0, c14=c12-c13, c15=c14>0?Math.min(neg,c14):0, c16=0, c17=c14-c15-c16, c19=c17;
+    neg=neg-c15+(c19<0?-c19:0);
+    filas.push(`<tr><td><b>${q}</b><br><span class="mut">${plazo}</span></td>${[c01,c02,c03,c04,c05,c06,c07,c12,c13,c14,c15,c16,c17].map(cel).join('')}<td class="n"><b>${n(c19)}</b><br><span class="mut">${c19>0?'a ingresar':c19<0?'a compensar':'sin pago'}</span></td></tr>`);
+    if(c07>0) c05+=c07; if(c19>0) pag+=c19;
+    if(E.ue&&ingQ>0) f349.push([q,ingQ,plazo]);
   });
-  const rn=ingA-gasA, dj=rn>0?Math.min(rn*0.05,2000):0;
-  $('#msub').textContent=`Con ${E.fuente}${E.alta?`; alta en autónomos desde ${E.alta}`:''}. Importes en euros, acumulados desde enero como pide el modelo 130.`;
+  const ext=gasA-ssA, rn=ingA-gasA, dj=rn>0?Math.min(rn*0.05,2000):0;
+  $('#msub').textContent=`Con ${E.fuente}${E.alta?`; alta en autónomos desde ${E.alta}`:''}. Importes en euros.`;
+  const H=['[01] Ingresos','[02] Gastos','[03] Rendimiento','[04] 20 %','[05] Pagos anteriores','[06] Retenciones','[07] Pago previo','[12] Suma','[13] Minoración','[14] Diferencia','[15] Negativos anteriores','[16] Vivienda','[17] Total','[19] Resultado'];
   $('#modelos').innerHTML=`
-   <h3 style="margin:8px 0 4px">Modelo 130 (pago a cuenta del IRPF)</h3>
-   <div class="wrap"><table class="t"><tr><th>Trimestre</th><th class="n">[01] Ingresos</th><th class="n">[02] Gastos</th><th class="n">[03] Rendimiento</th><th class="n">[04] 20 %</th><th class="n">[05] Ya pagado</th><th class="n">[07] A ingresar</th></tr>${filas.join('')}</table></div>
-   ${E.ue?`<h3 style="margin:14px 0 4px">Modelo 349 (servicios a empresas de la UE)</h3>
-   <div class="wrap"><table class="t"><tr><th>Trimestre</th><th>Clave</th><th>Destinatario</th><th class="n">Base imponible</th></tr>
-   ${f349.map(([q,v,pl])=>`<tr><td><b>${q}</b><br><span class="mut">${pl}</span></td><td>S (servicios)</td><td>Empresa de fondeo (su NIF-IVA, en sus facturas)</td><td class="n"><b>${nf(v,2)}</b></td></tr>`).join('')}</table></div>
-   <p class="sub">Solo se presenta en los trimestres con importe; en los demás no hay que presentar nada.</p>`:''}
-   <h3 style="margin:14px 0 4px">Declaración de la renta (actividad económica, estimación directa simplificada)</h3>
-   <div class="wrap"><table class="t">
-    <tr><td>Ingresos íntegros</td><td class="n">${nf(ingA,2)}</td></tr>
-    <tr><td>Gastos deducibles (exámenes, plataformas, cuota de autónomo…)</td><td class="n">${nf(gasA,2)}</td></tr>
-    <tr><td>Diferencia</td><td class="n">${nf(rn,2)}</td></tr>
-    <tr><td>Gastos de difícil justificación (5 %, máx. 2.000 €)</td><td class="n">${nf(dj,2)}</td></tr>
-    <tr><td><b>Rendimiento neto de la actividad</b></td><td class="n"><b>${nf(rn-dj,2)}</b></td></tr>
-    <tr><td>Pagos fraccionados ya hechos (modelos 130)</td><td class="n">${nf(pagados,2)}</td></tr>
-    <tr><td>Ganancias patrimoniales con tu dinero (base del ahorro)</td><td class="n">${nf(+$('#aho').value||0,2)}</td></tr>
-   </table></div>`;
+   <h3 style="margin:8px 0 4px">Modelo 130, casilla por casilla</h3>
+   <div class="wrap"><table class="t"><tr><th>Trimestre</th>${H.map(h=>`<th class="n">${h}</th>`).join('')}</tr>${filas.join('')}</table></div>
+   <p class="sub">[01] y [02] son acumulados desde enero. [05] suma los [07] positivos de los trimestres anteriores. [06] es 0 porque las empresas de fondeo no retienen.
+   [13] es la minoración de 100 € por trimestre si tu beneficio de actividades del año anterior fue de 9.000 € o menos (o no tenías actividad); con más, baja hasta 0 por encima de 12.000 €.
+   [16] solo para la deducción por vivienda antigua: 0. Las casillas [08] a [11] son de actividades agrícolas: vacías.</p>
+   <label class="f" style="max-width:320px">Beneficio de actividades del año anterior (€)<input type="number" id="rant" value="${prevAnt}" step="500"></label>
+   ${E.ue?`<h3 style="margin:14px 0 4px">Modelo 349, casilla por casilla</h3>
+   <div class="wrap"><table class="t"><tr><th>Periodo</th><th>NIF del operador comunitario</th><th>Nombre</th><th>Clave</th><th class="n">Base imponible</th><th class="n">Nº total de operadores</th><th class="n">Importe total</th></tr>
+   ${f349.map(([q,v,pl])=>`<tr><td><b>${q}</b><br><span class="mut">${pl}</span></td><td>El NIF-IVA de la empresa con prefijo del país (CZ… para FTMO), en sus facturas</td><td>FTMO</td><td>S</td><td class="n"><b>${n(v)}</b></td><td class="n">1</td><td class="n">${n(v)}</td></tr>`).join('')}</table></div>
+   <p class="sub">Solo en los trimestres con importe; en los demás no se presenta.</p>`:''}
+   <h3 style="margin:14px 0 4px">Renta (modelo 100), apartado de actividades económicas en estimación directa</h3>
+   <div class="wrap"><table class="t"><tr><th>Casilla</th><th>Concepto</th><th class="n">Importe</th></tr>
+    <tr><td>0166 / 0167</td><td>Tipo de actividad y epígrafe del IAE</td><td class="n">los del alta (modelo 036)</td></tr>
+    <tr><td>0171</td><td>Ingresos de explotación</td>${cel(ingA)}</tr>
+    <tr><td>0180</td><td>Total ingresos computables</td>${cel(ingA)}</tr>
+    <tr><td>0186</td><td>Seguridad Social del titular (cuota de autónomo)</td>${cel(ssA)}</tr>
+    <tr><td>0202</td><td>Otros servicios exteriores (exámenes, plataformas, datos, gestor)</td>${cel(ext)}</tr>
+    <tr><td>0218</td><td>Suma de gastos</td>${cel(gasA)}</tr>
+    <tr><td>0221</td><td>Diferencia (estimación directa simplificada)</td>${cel(rn)}</tr>
+    <tr><td>0222</td><td>Provisiones y gastos de difícil justificación (5 %, máx. 2.000 €)</td>${cel(dj)}</tr>
+    <tr><td>0224</td><td><b>Rendimiento neto</b></td><td class="n"><b>${n(rn-dj)}</b></td></tr>
+    <tr><td>0226 / 0235</td><td>Rendimiento neto reducido (igual al anterior si no aplicas reducciones)</td>${cel(rn-dj)}</tr>
+    <tr><td>Pagos fraccionados</td><td>Suma de los modelos 130 ingresados (en el apartado de retenciones y pagos a cuenta)</td>${cel(pag)}</tr>
+   </table></div>
+   <p class="sub">Números de casilla del modelo 100 de la renta 2025; Hacienda los suele mantener, pero compruébalos en la de 2026 al hacerla.
+   Las ganancias operando tu propio dinero (${n(+$('#aho').value||0)} €) van en el apartado de ganancias y pérdidas patrimoniales; la casilla depende del producto (acciones, futuros, CFD…).</p>`;
+  const ra=$('#rant'); if(ra) ra.oninput=()=>{ const v=ra.value, pos=ra.selectionStart; modelos(); const r2=$('#rant'); r2.value=v; r2.focus(); };
 }
 const _calc=calc; calc=function(){_calc(); modelos();};
 drawReg(); fromReg(); calc(); loadPort();
