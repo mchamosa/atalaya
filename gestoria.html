@@ -272,7 +272,7 @@ let FD=null, PG=null;
 async function loadPort(){
   const g=f=>fetch(f+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
   [FD,PG]=await Promise.all([g('data/generador/fondeo.json'),g('data/generador/portfolio_global.json')]);
-  if(!FD){$('#psub').textContent='Aún no hay simulaciones del portfolio.';return;}
+  if(!FD||!FD.fuentes){$('#psub').textContent='No he podido cargar la simulación del portfolio; recarga la página en un momento.';return;}
   $('#psrc').innerHTML=Object.entries(FD.fuentes).map(([k,v])=>`<option value="${k}">${v.nombre}</option>`).join('');
   $('#pexa').innerHTML=Object.entries(FD.reglas).map(([k,v])=>`<option value="${k}">${v.nombre}</option>`).join('');
   const sizes=()=>{const R=FD.reglas[$('#pexa').value];$('#ptam').innerHTML=Object.keys(R.precios).map(t=>`<option ${t==='50K'?'selected':''}>${t}</option>`).join('');};
@@ -289,9 +289,13 @@ function apply(){
   const R=FD.reglas[$('#pexa').value], x=FD.fuentes[$('#psrc').value].ciclo.examen[$('#pexa').value][$('#prsk').value];
   const pr=R.precios[$('#ptam').value]||0, size=parseFloat($('#ptam').value)*1000, mon=R.moneda;
   const cobro=x.cobrado_pct*size/100, reemb=x.reembolsos*pr, pagado=x.compras*pr;
-  // los dólares se toman 1 a 1 con el euro (aproximado)
-  $('#cob').value=Math.round(cobro+reemb); $('#gas').value=Math.round(pagado);
-  $('#mes').value=x.cuentas>0?Math.min(12,Math.max(1,Math.round(x.dias_financiado/21)+1)):0;
+  // los dólares se toman 1 a 1 con el euro (aproximado). Si hay cobros reales apuntados este año, mandan esos.
+  const y=String(new Date().getFullYear()), reales=REG.some(r=>r.f&&r.f.startsWith(y));
+  if(!reales){
+    $('#cob').value=Math.round(cobro+reemb); $('#gas').value=Math.round(pagado);
+    $('#mes').value=x.cuentas>0?Math.min(12,Math.max(1,Math.round(x.dias_financiado/21)+1)):0;
+  }
+  $('#psub').textContent=reales?'Tienes cobros apuntados en el registro: la calculadora y los modelos usan esos. Aquí ves lo que habría dado la simulación.':'Rellena la calculadora con lo que habría dado el portfolio este año (el año que no se usó para elegir las estrategias).';
   const cap=+$('#pcap').value||0, r2=+$('#prsk2').value||0;
   const rRes=PG&&PG.reserva?PG.reserva.r:0;
   $('#aho').value=Math.round(cap*r2/100*rRes);
@@ -352,7 +356,7 @@ function modelos(){
    </table></div>`;
 }
 const _calc=calc; calc=function(){_calc(); modelos();};
-drawReg(); if(REG.length){fromReg();calc();} else { calc(); loadPort(); }
+drawReg(); fromReg(); calc(); loadPort();
 </script>
 <script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
