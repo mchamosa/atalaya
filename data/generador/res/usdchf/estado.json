@@ -1,0 +1,121 @@
+{
+ "cortes": {
+  "muestra": "2012-01-12",
+  "fuera_de_muestra": "2022-01-01",
+  "reserva": "2026-01-01"
+ },
+ "inicio": "2026-12-15",
+ "totales": {
+  "intentos": 94046666,
+  "construir": 112656,
+  "aprobadas": 10590,
+  "horas": 1.86,
+  "ruido_intentos": 33333333,
+  "ruido_aprobadas": 0,
+  "vueltas": 1,
+  "azar_intentos": 47361448,
+  "azar_aprobadas": 64,
+  "ruido_azar_intentos": 17465057,
+  "ruido_azar_aprobadas": 0
+ },
+ "vueltas": [
+  {
+   "fecha": "2026-12-15T13:32Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.86,
+   "real": {
+    "intentos": 94046666,
+    "geneticos": 46685218,
+    "construir": 112656,
+    "aprobadas_azar": 64,
+    "fuera_de_muestra": 18819,
+    "costes_x2": 18739,
+    "vecinos": 18739,
+    "anos": 18739,
+    "sin_tendencia": 18739,
+    "monte_carlo": 18739,
+    "plata": 10590,
+    "aprobadas": 10590,
+    "intentos_azar": 47361448
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 15868276,
+    "construir": 3644,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 3,
+    "costes_x2": 3,
+    "vecinos": 3,
+    "anos": 3,
+    "sin_tendencia": 3,
+    "monte_carlo": 3,
+    "plata": 0,
+    "aprobadas": 0,
+    "intentos_azar": 17465057
+   },
+   "nuevas_en_pool": 67,
+   "minutos_max": 30.0
+  }
+ ],
+ "semillas_barajado": [],
+ "actualizado": "2026-12-15T13:32Z",
+ "pool": 67,
+ "objetivo_pool": 500,
+ "max_horas": 1000,
+ "intentos_por_vuelta": 100000000,
+ "completo": false,
+ "datos": {
+  "simbolo": "USDCHF",
+  "marco": "H1",
+  "fuente": "Dukascopy (USDCHF, BID)",
+  "desde": "2012-01-01",
+  "hasta": "2026-12-14 23:00",
+  "velas": 93217,
+  "huecos": [],
+  "actualizado": "2026-12-15T11:01:03Z"
+ },
+ "activo": "usdchf",
+ "nombre": "USD/CHF",
+ "confirma": "usdjpy",
+ "confirma_nombre": "USD/JPY",
+ "filtros": {
+  "construir": {
+   "min_ops": 100,
+   "min_pf": 1.25,
+   "min_esperanza_r": 0.08,
+   "min_ret_dd": 4.0,
+   "min_t": 3.0
+  },
+  "pruebas": {
+   "fuera_de_muestra": {
+    "min_ops": 30,
+    "min_pf": 1.2,
+    "min_t": 2.0
+   },
+   "costes_x2": {
+    "min_pf": 1.1
+   },
+   "vecinos": {
+    "min_fraccion": 0.66,
+    "min_pf": 1.05
+   },
+   "anos": {
+    "min_fraccion": 0.6,
+    "min_ops_ano": 5
+   },
+   "monte_carlo": {
+    "simulaciones": 300,
+    "percentil": 5
+   },
+   "sin_tendencia": {
+    "min_pf": 1.1
+   },
+   "plata": {
+    "min_pf": 1.1,
+    "min_ops": 60
+   }
+  }
+ },
+ "senales": 134
+}

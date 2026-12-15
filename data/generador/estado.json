@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-12",
  "totales": {
-  "intentos": 788275832,
-  "construir": 577139,
-  "aprobadas": 13599,
-  "horas": 14.74,
-  "ruido_intentos": 123214333,
-  "ruido_aprobadas": 1515,
-  "vueltas": 8,
-  "azar_intentos": 45110884,
-  "azar_aprobadas": 107,
-  "ruido_azar_intentos": 14942394,
-  "ruido_azar_aprobadas": 11
+  "intentos": 883001998,
+  "construir": 699231,
+  "aprobadas": 23103,
+  "horas": 16.47,
+  "ruido_intentos": 156547666,
+  "ruido_aprobadas": 1912,
+  "vueltas": 9,
+  "azar_intentos": 92466341,
+  "azar_aprobadas": 221,
+  "ruido_azar_intentos": 31604114,
+  "ruido_azar_aprobadas": 20
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-15T13:32Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.73,
+   "real": {
+    "intentos": 94726166,
+    "geneticos": 47370709,
+    "construir": 122092,
+    "aprobadas_azar": 114,
+    "fuera_de_muestra": 9869,
+    "costes_x2": 9869,
+    "vecinos": 9869,
+    "anos": 9869,
+    "sin_tendencia": 9869,
+    "monte_carlo": 9869,
+    "plata": 9504,
+    "aprobadas": 9504,
+    "intentos_azar": 47355457
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 16671613,
+    "construir": 24387,
+    "aprobadas_azar": 9,
+    "fuera_de_muestra": 740,
+    "costes_x2": 740,
+    "vecinos": 740,
+    "anos": 740,
+    "sin_tendencia": 740,
+    "monte_carlo": 740,
+    "plata": 397,
+    "aprobadas": 397,
+    "intentos_azar": 16661720
+   },
+   "nuevas_en_pool": 3,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-14T17:15Z",
    "tandas": 3,
@@ -268,8 +306,8 @@
    "minutos_max": 15.5
   }
  ],
- "actualizado": "2026-12-14T17:27Z",
- "pool": 80,
+ "actualizado": "2026-12-15T13:32Z",
+ "pool": 81,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -279,12 +317,12 @@
   "marco": "H1",
   "fuente": "Dukascopy (XAUUSD, BID)",
   "desde": "2012-01-01",
-  "hasta": "2026-12-13 23:00",
-  "velas": 89090,
+  "hasta": "2026-12-14 23:00",
+  "velas": 89113,
   "huecos": [
    "2026-12"
   ],
-  "actualizado": "2026-12-14T08:00:45Z"
+  "actualizado": "2026-12-15T11:04:53Z"
  },
  "coste_usd_onza": 0.35,
  "filtros": {

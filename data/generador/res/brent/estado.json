@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-14",
  "totales": {
-  "intentos": 281607831,
-  "construir": 90640,
-  "aprobadas": 590,
-  "horas": 4.39,
-  "ruido_intentos": 99999999,
-  "ruido_aprobadas": 196,
-  "vueltas": 2,
-  "azar_intentos": 46816387,
-  "azar_aprobadas": 2,
-  "ruido_azar_intentos": 17344501,
-  "ruido_azar_aprobadas": 0
+  "intentos": 373431831,
+  "construir": 120563,
+  "aprobadas": 891,
+  "horas": 6.39,
+  "ruido_intentos": 129863499,
+  "ruido_aprobadas": 283,
+  "vueltas": 3,
+  "azar_intentos": 92722528,
+  "azar_aprobadas": 3,
+  "ruido_azar_intentos": 32272425,
+  "ruido_azar_aprobadas": 3
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-15T13:32Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 2.0,
+   "real": {
+    "intentos": 91824000,
+    "geneticos": 45917859,
+    "construir": 29923,
+    "aprobadas_azar": 1,
+    "fuera_de_muestra": 658,
+    "costes_x2": 658,
+    "vecinos": 658,
+    "anos": 658,
+    "sin_tendencia": 658,
+    "monte_carlo": 658,
+    "plata": 301,
+    "aprobadas": 301,
+    "intentos_azar": 45906141
+   },
+   "ruido": {
+    "intentos": 29863500,
+    "geneticos": 14935576,
+    "construir": 73879,
+    "aprobadas_azar": 3,
+    "fuera_de_muestra": 98,
+    "costes_x2": 98,
+    "vecinos": 98,
+    "anos": 98,
+    "sin_tendencia": 98,
+    "monte_carlo": 98,
+    "plata": 87,
+    "aprobadas": 87,
+    "intentos_azar": 14927924
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-14T17:15Z",
    "tandas": 3,
@@ -2158,7 +2196,7 @@
    "tr": 0
   }
  ],
- "actualizado": "2026-12-14T17:27Z",
+ "actualizado": "2026-12-15T13:32Z",
  "pool": 3,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -2169,10 +2207,10 @@
   "marco": "H1",
   "fuente": "Dukascopy (BRENTCMDUSD, BID)",
   "desde": "2012-01-03",
-  "hasta": "2026-12-11 21:00",
-  "velas": 80100,
+  "hasta": "2026-12-14 21:00",
+  "velas": 80121,
   "huecos": [],
-  "actualizado": "2026-12-14T08:02:13Z"
+  "actualizado": "2026-12-15T11:08:05Z"
  },
  "activo": "brent",
  "nombre": "Brent",

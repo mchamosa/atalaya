@@ -6,19 +6,19 @@
  },
  "inicio": "2026-12-13",
  "totales": {
-  "intentos": 178767666,
-  "construir": 10086,
+  "intentos": 267041999,
+  "construir": 15006,
   "aprobadas": 0,
-  "horas": 3.21,
-  "ruido_intentos": 49668833,
-  "ruido_aprobadas": 0,
-  "vueltas": 2,
-  "azar_intentos": 51622079,
+  "horas": 5.01,
+  "ruido_intentos": 83002166,
+  "ruido_aprobadas": 106,
+  "vueltas": 3,
+  "azar_intentos": 102390564,
   "azar_aprobadas": 0,
-  "ruido_azar_intentos": 13731577,
-  "ruido_azar_aprobadas": 0
+  "ruido_azar_intentos": 30529770,
+  "ruido_azar_aprobadas": 2
  },
- "actualizado": "2026-12-14T17:15Z",
+ "actualizado": "2026-12-15T13:32Z",
  "pool": 0,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -29,10 +29,12 @@
   "marco": "H1",
   "fuente": "Dukascopy (XAGUSD, BID)",
   "desde": "2012-01-01",
-  "hasta": "2026-12-13 23:00",
-  "velas": 88877,
-  "huecos": [],
-  "actualizado": "2026-12-14T08:02:00Z"
+  "hasta": "2026-12-14 23:00",
+  "velas": 88900,
+  "huecos": [
+   "2026-12"
+  ],
+  "actualizado": "2026-12-15T10:55:06Z"
  },
  "activo": "plata",
  "nombre": "Plata",
@@ -78,6 +80,44 @@
  },
  "senales": 134,
  "vueltas": [
+  {
+   "fecha": "2026-12-15T13:32Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.8,
+   "real": {
+    "intentos": 88274333,
+    "geneticos": 37505848,
+    "construir": 4920,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 0,
+    "costes_x2": 0,
+    "vecinos": 0,
+    "anos": 0,
+    "sin_tendencia": 0,
+    "monte_carlo": 0,
+    "plata": 0,
+    "aprobadas": 0,
+    "intentos_azar": 50768485
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 16535140,
+    "construir": 25668,
+    "aprobadas_azar": 2,
+    "fuera_de_muestra": 106,
+    "costes_x2": 106,
+    "vecinos": 106,
+    "anos": 106,
+    "sin_tendencia": 106,
+    "monte_carlo": 106,
+    "plata": 106,
+    "aprobadas": 106,
+    "intentos_azar": 16798193
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-14T17:15Z",
    "tandas": 3,
