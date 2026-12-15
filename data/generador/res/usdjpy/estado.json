@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 88414500,
-  "construir": 934118,
-  "aprobadas": 3958,
-  "horas": 2.0,
-  "ruido_intentos": 27856000,
-  "ruido_aprobadas": 517,
-  "vueltas": 1,
-  "azar_intentos": 44217974,
-  "azar_aprobadas": 285,
-  "ruido_azar_intentos": 13999355,
-  "ruido_azar_aprobadas": 8
+  "intentos": 184869500,
+  "construir": 1887562,
+  "aprobadas": 9899,
+  "horas": 4.0,
+  "ruido_intentos": 54309500,
+  "ruido_aprobadas": 616,
+  "vueltas": 2,
+  "azar_intentos": 92446429,
+  "azar_aprobadas": 599,
+  "ruido_azar_intentos": 27295398,
+  "ruido_azar_aprobadas": 14
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-15T17:56Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 2.0,
+   "real": {
+    "intentos": 96455000,
+    "geneticos": 48226545,
+    "construir": 953444,
+    "aprobadas_azar": 314,
+    "fuera_de_muestra": 239368,
+    "costes_x2": 239368,
+    "vecinos": 239368,
+    "anos": 238936,
+    "sin_tendencia": 238936,
+    "monte_carlo": 238936,
+    "plata": 5941,
+    "aprobadas": 5941,
+    "intentos_azar": 48228455
+   },
+   "ruido": {
+    "intentos": 26453500,
+    "geneticos": 13157457,
+    "construir": 38580,
+    "aprobadas_azar": 6,
+    "fuera_de_muestra": 415,
+    "costes_x2": 415,
+    "vecinos": 415,
+    "anos": 413,
+    "sin_tendencia": 413,
+    "monte_carlo": 413,
+    "plata": 99,
+    "aprobadas": 99,
+    "intentos_azar": 13296043
+   },
+   "nuevas_en_pool": 96,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-15T13:32Z",
    "tandas": 3,
@@ -59,8 +97,8 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2026-12-15T13:32Z",
- "pool": 218,
+ "actualizado": "2026-12-15T17:56Z",
+ "pool": 273,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -72,8 +110,11 @@
   "desde": "2012-01-01",
   "hasta": "2026-12-14 23:00",
   "velas": 93224,
-  "huecos": [],
-  "actualizado": "2026-12-15T11:15:09Z"
+  "huecos": [
+   "2026-11",
+   "2026-12"
+  ],
+  "actualizado": "2026-12-15T15:10:02Z"
  },
  "activo": "usdjpy",
  "nombre": "USD/JPY",
