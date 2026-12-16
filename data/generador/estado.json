@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-12",
  "totales": {
-  "intentos": 973794331,
-  "construir": 815362,
-  "aprobadas": 32758,
-  "horas": 18.37,
-  "ruido_intentos": 189880999,
-  "ruido_aprobadas": 1918,
-  "vueltas": 10,
-  "azar_intentos": 137868326,
-  "azar_aprobadas": 334,
-  "ruido_azar_intentos": 48273098,
-  "ruido_azar_aprobadas": 20
+  "intentos": 1061899164,
+  "construir": 930860,
+  "aprobadas": 42480,
+  "horas": 20.1,
+  "ruido_intentos": 223214332,
+  "ruido_aprobadas": 2340,
+  "vueltas": 11,
+  "azar_intentos": 181924296,
+  "azar_aprobadas": 446,
+  "ruido_azar_intentos": 64947210,
+  "ruido_azar_aprobadas": 25
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-16T11:46Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.73,
+   "real": {
+    "intentos": 88104833,
+    "geneticos": 44048863,
+    "construir": 115498,
+    "aprobadas_azar": 112,
+    "fuera_de_muestra": 10117,
+    "costes_x2": 10117,
+    "vecinos": 10117,
+    "anos": 10117,
+    "sin_tendencia": 10117,
+    "monte_carlo": 10117,
+    "plata": 9722,
+    "aprobadas": 9722,
+    "intentos_azar": 44055970
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 16659221,
+    "construir": 20923,
+    "aprobadas_azar": 5,
+    "fuera_de_muestra": 1506,
+    "costes_x2": 1506,
+    "vecinos": 1506,
+    "anos": 1504,
+    "sin_tendencia": 1504,
+    "monte_carlo": 1504,
+    "plata": 422,
+    "aprobadas": 422,
+    "intentos_azar": 16674112
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-15T17:56Z",
    "tandas": 3,
@@ -344,7 +382,7 @@
    "minutos_max": 15.5
   }
  ],
- "actualizado": "2026-12-15T17:56Z",
+ "actualizado": "2026-12-16T11:46Z",
  "pool": 82,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -355,12 +393,10 @@
   "marco": "H1",
   "fuente": "Dukascopy (XAUUSD, BID)",
   "desde": "2012-01-01",
-  "hasta": "2026-12-14 23:00",
-  "velas": 89113,
-  "huecos": [
-   "2026-12"
-  ],
-  "actualizado": "2026-12-15T14:50:42Z"
+  "hasta": "2026-12-15 23:00",
+  "velas": 89136,
+  "huecos": [],
+  "actualizado": "2026-12-16T09:12:54Z"
  },
  "coste_usd_onza": 0.35,
  "filtros": {
