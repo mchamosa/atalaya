@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-12",
  "totales": {
-  "intentos": 1161899163,
-  "construir": 1051246,
-  "aprobadas": 52288,
-  "horas": 21.72,
-  "ruido_intentos": 250661332,
-  "ruido_aprobadas": 3429,
-  "vueltas": 12,
-  "azar_intentos": 231920475,
-  "azar_aprobadas": 564,
-  "ruido_azar_intentos": 78671076,
-  "ruido_azar_aprobadas": 33
+  "intentos": 1256413329,
+  "construir": 1170711,
+  "aprobadas": 61712,
+  "horas": 23.45,
+  "ruido_intentos": 283994665,
+  "ruido_aprobadas": 4006,
+  "vueltas": 13,
+  "azar_intentos": 279179311,
+  "azar_aprobadas": 677,
+  "ruido_azar_intentos": 95337015,
+  "ruido_azar_aprobadas": 35
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-18T00:55Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.73,
+   "real": {
+    "intentos": 94514166,
+    "geneticos": 47255330,
+    "construir": 119465,
+    "aprobadas_azar": 113,
+    "fuera_de_muestra": 9815,
+    "costes_x2": 9815,
+    "vecinos": 9815,
+    "anos": 9815,
+    "sin_tendencia": 9815,
+    "monte_carlo": 9815,
+    "plata": 9424,
+    "aprobadas": 9424,
+    "intentos_azar": 47258836
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 16667394,
+    "construir": 44465,
+    "aprobadas_azar": 2,
+    "fuera_de_muestra": 1320,
+    "costes_x2": 1320,
+    "vecinos": 1320,
+    "anos": 1320,
+    "sin_tendencia": 1320,
+    "monte_carlo": 1320,
+    "plata": 577,
+    "aprobadas": 577,
+    "intentos_azar": 16665939
+   },
+   "nuevas_en_pool": 1,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-17T04:25Z",
    "tandas": 3,
@@ -420,7 +458,7 @@
    "minutos_max": 15.5
   }
  ],
- "actualizado": "2026-12-17T04:25Z",
+ "actualizado": "2026-12-18T00:55Z",
  "pool": 83,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -433,8 +471,11 @@
   "desde": "2012-01-01",
   "hasta": "2026-12-16 23:00",
   "velas": 89159,
-  "huecos": [],
-  "actualizado": "2026-12-17T01:55:56Z"
+  "huecos": [
+   "2026-11",
+   "2026-12"
+  ],
+  "actualizado": "2026-12-17T22:33:12Z"
  },
  "coste_usd_onza": 0.35,
  "filtros": {
