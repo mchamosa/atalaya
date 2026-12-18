@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 555892330,
-  "construir": 1083540,
-  "aprobadas": 2539,
-  "horas": 10.54,
-  "ruido_intentos": 193722165,
+  "intentos": 650309996,
+  "construir": 1267163,
+  "aprobadas": 3074,
+  "horas": 12.34,
+  "ruido_intentos": 227055498,
   "ruido_aprobadas": 984,
-  "vueltas": 6,
-  "azar_intentos": 278057831,
-  "azar_aprobadas": 10,
-  "ruido_azar_intentos": 97972680,
+  "vueltas": 7,
+  "azar_intentos": 325262943,
+  "azar_aprobadas": 12,
+  "ruido_azar_intentos": 114725892,
   "ruido_azar_aprobadas": 5
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-18T23:34Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.8,
+   "real": {
+    "intentos": 94417666,
+    "geneticos": 47212554,
+    "construir": 183623,
+    "aprobadas_azar": 2,
+    "fuera_de_muestra": 616,
+    "costes_x2": 616,
+    "vecinos": 616,
+    "anos": 616,
+    "sin_tendencia": 616,
+    "monte_carlo": 616,
+    "plata": 535,
+    "aprobadas": 535,
+    "intentos_azar": 47205112
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 16580121,
+    "construir": 15592,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 21,
+    "costes_x2": 21,
+    "vecinos": 21,
+    "anos": 21,
+    "sin_tendencia": 21,
+    "monte_carlo": 21,
+    "plata": 0,
+    "aprobadas": 0,
+    "intentos_azar": 16753212
+   },
+   "nuevas_en_pool": 1,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-18T03:22Z",
    "tandas": 3,
@@ -249,8 +287,8 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2026-12-18T03:22Z",
- "pool": 12,
+ "actualizado": "2026-12-18T23:34Z",
+ "pool": 13,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -260,12 +298,12 @@
   "marco": "H1",
   "fuente": "Dukascopy (EURUSD, BID)",
   "desde": "2012-01-01",
-  "hasta": "2026-12-16 23:00",
-  "velas": 93274,
+  "hasta": "2026-12-17 23:00",
+  "velas": 93298,
   "huecos": [
    "2026-12"
   ],
-  "actualizado": "2026-12-18T00:48:15Z"
+  "actualizado": "2026-12-18T21:27:56Z"
  },
  "activo": "eurusd",
  "nombre": "EUR/USD",
