@@ -180,6 +180,11 @@ def main():
             "ret_dd": round(score(g), 2), "por_ano": por_ano, "por_mes": por_mes, "curva": cv,
             "ultima_entrada": ultima, "abierta": abierta, "plata": plata(g),
         })
+    # lo que hoy suspende alguna prueba (p. ej. tras corregir el simulador) sale del pool
+    antes = len(out)
+    out = [s for s in out if all(v.get("ok", True) for v in (s.get("pruebas_hoy") or {}).values())]
+    if antes != len(out):
+        print(f"Quitadas del pool {antes - len(out)} que ya no pasan las pruebas")
     out.sort(key=lambda s: -s["ret_dd"])
     import portfolio as PF
     try:

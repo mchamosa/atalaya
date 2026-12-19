@@ -324,8 +324,11 @@ def build_signals(t, o, h, l, c):
 # ---------------------------------------------------------------- simulación
 @njit(cache=True)
 def simulate(mat, conds, direction, o, h, l, c, a14, ksl, ktp, mb, cost, cost_rel, i0, i1,
-             out_e, out_x, out_r, ktr):
-    """Recorre las velas [i0, i1). Devuelve el número de operaciones escritas en out_*."""
+             out_e, out_x, out_r, ktr, hr):
+    """Recorre las velas [i0, i1). Devuelve el número de operaciones escritas en out_*.
+    Cambio de día (velas que abren a las 20, 21 y 22 UTC, las 17:00 de Nueva York en verano e invierno):
+    el diferencial se dispara y los datos de solo BID dan precios falsos. Ahí no se entra, no se sale
+    y no se miran stops ni objetivos; se espera a la primera vela normal."""
     n_tr = 0
     i = i0
     nc = conds.shape[0]
@@ -344,6 +347,9 @@ def simulate(mat, conds, direction, o, h, l, c, a14, ksl, ktp, mb, cost, cost_re
             i += 1
             continue
         e = i + 1
+        if hr[e] >= 20 and hr[e] <= 22:
+            i += 1
+            continue
         ent = o[e]
         if direction == 1:
             sl = ent - risk
@@ -356,6 +362,9 @@ def simulate(mat, conds, direction, o, h, l, c, a14, ksl, ktp, mb, cost, cost_re
         trd = ktr * a14[i]
         best = ent
         while True:
+            if hr[j] >= 20 and hr[j] <= 22 and j < i1 - 1:   # cambio de día: precios no fiables
+                j += 1
+                continue
             if trd > 0.0:   # stop dinámico: sigue al mejor precio de las velas ya cerradas
                 if direction == 1:
                     if best - trd > sl:
@@ -463,6 +472,7 @@ class Engine:
             self.noise_ref = shuffle_bars.last_ref
         self.mat, self.names, self.a14 = build_signals(self.t, self.o, self.h, self.l, self.c)
         self.n = len(self.t)
+        self.hr = ((self.t % 86400) // 3600).astype(np.int64)
         first_new = self.names.index("Cierre por encima del cierre de ayer")
         self.niveles = np.arange(first_new, len(self.names))   # niveles de sesión, de ayer, semana y horas
         self.cost = cost
@@ -480,7 +490,7 @@ class Engine:
         m = simulate(self.mat, conds, int(g["dir"]), self.o, self.h, self.l, self.c, self.a14,
                      SL_OPTS[g["sl"]], TP_OPTS[g["tp"]], MB_OPTS[g["mb"]],
                      self.cost * mult, self.cost_rel * mult, i0, i1, self.e, self.x, self.r,
-                     TR_OPTS[g.get("tr", 0)])
+                     TR_OPTS[g.get("tr", 0)], self.hr)
         if copy:
             return self.e[:m].copy(), self.x[:m].copy(), self.r[:m].copy()
         return m
