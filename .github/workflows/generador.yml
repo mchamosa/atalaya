@@ -143,18 +143,19 @@ jobs:
           done
           python scripts/generador/portfolio_global.py || echo "fallo en el portfolio global"
           python scripts/generador/fondeo.py || echo "fallo en el simulador de fondeo"
+          python scripts/generador/ideas.py || echo "fallo en las ideas"
       - name: Guardar pool
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf /tmp/salida && mkdir -p /tmp/salida/res
-          cp data/generador/pool.json data/generador/estado.json data/generador/portfolio.json data/generador/portfolio_global.json data/generador/fondeo.json /tmp/salida/ 2>/dev/null || true
+          cp data/generador/pool.json data/generador/estado.json data/generador/portfolio.json data/generador/portfolio_global.json data/generador/fondeo.json data/generador/ideas.json /tmp/salida/ 2>/dev/null || true
           [ -d data/generador/res ] && cp -r data/generador/res/. /tmp/salida/res/
           for i in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
             cp /tmp/salida/*.json data/generador/ 2>/dev/null || true
             mkdir -p data/generador/res && cp -r /tmp/salida/res/. data/generador/res/
-            git add data/generador/pool.json data/generador/estado.json data/generador/portfolio.json data/generador/portfolio_global.json data/generador/fondeo.json data/generador/res
+            git add data/generador/pool.json data/generador/estado.json data/generador/portfolio.json data/generador/portfolio_global.json data/generador/fondeo.json data/generador/ideas.json data/generador/res
             git diff --cached --quiet && break
             git commit -m "Generador: pool $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push && break
