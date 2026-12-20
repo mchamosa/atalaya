@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 787956327,
-  "construir": 167461,
-  "aprobadas": 852,
-  "horas": 13.15,
-  "ruido_intentos": 254670998,
-  "ruido_aprobadas": 61,
-  "vueltas": 8,
-  "azar_intentos": 396441061,
-  "azar_aprobadas": 0,
-  "ruido_azar_intentos": 139403066,
-  "ruido_azar_aprobadas": 2
+  "intentos": 885767493,
+  "construir": 186447,
+  "aprobadas": 952,
+  "horas": 14.78,
+  "ruido_intentos": 282982498,
+  "ruido_aprobadas": 64,
+  "vueltas": 9,
+  "azar_intentos": 445343049,
+  "azar_aprobadas": 2,
+  "ruido_azar_intentos": 155696233,
+  "ruido_azar_aprobadas": 3
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-20T01:41Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.63,
+   "real": {
+    "intentos": 97811166,
+    "geneticos": 48909178,
+    "construir": 18986,
+    "aprobadas_azar": 2,
+    "fuera_de_muestra": 100,
+    "costes_x2": 100,
+    "vecinos": 100,
+    "anos": 100,
+    "sin_tendencia": 100,
+    "monte_carlo": 100,
+    "plata": 100,
+    "aprobadas": 100,
+    "intentos_azar": 48901988
+   },
+   "ruido": {
+    "intentos": 28311500,
+    "geneticos": 12018333,
+    "construir": 723,
+    "aprobadas_azar": 1,
+    "fuera_de_muestra": 3,
+    "costes_x2": 3,
+    "vecinos": 3,
+    "anos": 3,
+    "sin_tendencia": 3,
+    "monte_carlo": 3,
+    "plata": 3,
+    "aprobadas": 3,
+    "intentos_azar": 16293167
+   },
+   "nuevas_en_pool": 4,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-19T03:19Z",
    "tandas": 3,
@@ -325,8 +363,8 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2026-12-19T14:16Z",
- "pool": 2,
+ "actualizado": "2026-12-20T01:41Z",
+ "pool": 5,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -338,11 +376,8 @@
   "desde": "2012-09-02",
   "hasta": "2026-12-18 21:00",
   "velas": 85115,
-  "huecos": [
-   "2026-11",
-   "2026-12"
-  ],
-  "actualizado": "2026-12-19T13:14:39Z"
+  "huecos": [],
+  "actualizado": "2026-12-19T23:45:48Z"
  },
  "activo": "gas",
  "nombre": "Gas natural",
