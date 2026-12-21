@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-14",
  "totales": {
-  "intentos": 1245912492,
-  "construir": 384178,
-  "aprobadas": 3863,
-  "horas": 21.38,
-  "ruido_intentos": 423833997,
-  "ruido_aprobadas": 709,
-  "vueltas": 12,
-  "azar_intentos": 528969459,
+  "intentos": 1345912491,
+  "construir": 414018,
+  "aprobadas": 4248,
+  "horas": 22.92,
+  "ruido_intentos": 454739497,
+  "ruido_aprobadas": 813,
+  "vueltas": 13,
+  "azar_intentos": 578979253,
   "azar_aprobadas": 14,
-  "ruido_azar_intentos": 179260437,
-  "ruido_azar_aprobadas": 9
+  "ruido_azar_intentos": 194713076,
+  "ruido_azar_aprobadas": 11
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-21T02:15Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.54,
+   "real": {
+    "intentos": 99999999,
+    "geneticos": 49990205,
+    "construir": 29840,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 625,
+    "costes_x2": 625,
+    "vecinos": 625,
+    "anos": 625,
+    "sin_tendencia": 625,
+    "monte_carlo": 625,
+    "plata": 385,
+    "aprobadas": 385,
+    "intentos_azar": 50009794
+   },
+   "ruido": {
+    "intentos": 30905500,
+    "geneticos": 15452861,
+    "construir": 40165,
+    "aprobadas_azar": 2,
+    "fuera_de_muestra": 107,
+    "costes_x2": 107,
+    "vecinos": 107,
+    "anos": 107,
+    "sin_tendencia": 107,
+    "monte_carlo": 107,
+    "plata": 104,
+    "aprobadas": 104,
+    "intentos_azar": 15452639
+   },
+   "nuevas_en_pool": 1,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-20T03:33Z",
    "tandas": 3,
@@ -2538,8 +2576,8 @@
    "tr": 0
   }
  ],
- "actualizado": "2026-12-20T03:33Z",
- "pool": 4,
+ "actualizado": "2026-12-21T02:15Z",
+ "pool": 5,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -2551,10 +2589,8 @@
   "desde": "2012-01-03",
   "hasta": "2026-12-18 21:00",
   "velas": 80205,
-  "huecos": [
-   "2026-12"
-  ],
-  "actualizado": "2026-12-19T23:29:32Z"
+  "huecos": [],
+  "actualizado": "2026-12-20T23:56:33Z"
  },
  "activo": "brent",
  "nombre": "Brent",

@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-12",
  "totales": {
-  "intentos": 1738242992,
-  "construir": 1867003,
-  "aprobadas": 94258,
-  "horas": 31.74,
-  "ruido_intentos": 432967831,
-  "ruido_aprobadas": 4121,
-  "vueltas": 18,
-  "azar_intentos": 520081173,
-  "azar_aprobadas": 1141,
-  "ruido_azar_intentos": 169818068,
-  "ruido_azar_aprobadas": 39
+  "intentos": 1828911325,
+  "construir": 2032591,
+  "aprobadas": 96001,
+  "horas": 33.46,
+  "ruido_intentos": 466301164,
+  "ruido_aprobadas": 4198,
+  "vueltas": 19,
+  "azar_intentos": 565420746,
+  "azar_aprobadas": 1161,
+  "ruido_azar_intentos": 186477229,
+  "ruido_azar_aprobadas": 42
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-21T02:15Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.72,
+   "real": {
+    "intentos": 90668333,
+    "geneticos": 45328760,
+    "construir": 165588,
+    "aprobadas_azar": 20,
+    "fuera_de_muestra": 1909,
+    "costes_x2": 1909,
+    "vecinos": 1909,
+    "anos": 1798,
+    "sin_tendencia": 1798,
+    "monte_carlo": 1798,
+    "plata": 1743,
+    "aprobadas": 1743,
+    "intentos_azar": 45339573
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 16674172,
+    "construir": 18907,
+    "aprobadas_azar": 3,
+    "fuera_de_muestra": 204,
+    "costes_x2": 204,
+    "vecinos": 204,
+    "anos": 204,
+    "sin_tendencia": 204,
+    "monte_carlo": 204,
+    "plata": 77,
+    "aprobadas": 77,
+    "intentos_azar": 16659161
+   },
+   "nuevas_en_pool": 3,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-20T03:33Z",
    "tandas": 3,
@@ -648,8 +686,8 @@
    "minutos_max": 15.5
   }
  ],
- "actualizado": "2026-12-20T03:33Z",
- "pool": 60,
+ "actualizado": "2026-12-21T02:15Z",
+ "pool": 62,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -661,11 +699,8 @@
   "desde": "2012-01-01",
   "hasta": "2026-12-18 21:00",
   "velas": 89204,
-  "huecos": [
-   "2026-11",
-   "2026-12"
-  ],
-  "actualizado": "2026-12-19T23:34:42Z"
+  "huecos": [],
+  "actualizado": "2026-12-20T23:56:19Z"
  },
  "coste_usd_onza": 0.35,
  "filtros": {

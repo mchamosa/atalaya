@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 957492659,
-  "construir": 1004927,
-  "aprobadas": 102574,
-  "horas": 17.48,
-  "ruido_intentos": 310860998,
-  "ruido_aprobadas": 28,
-  "vueltas": 10,
-  "azar_intentos": 479070012,
-  "azar_aprobadas": 570,
-  "ruido_azar_intentos": 159138230,
+  "intentos": 1052781825,
+  "construir": 1078713,
+  "aprobadas": 103079,
+  "horas": 19.15,
+  "ruido_intentos": 344194331,
+  "ruido_aprobadas": 34,
+  "vueltas": 11,
+  "azar_intentos": 526710032,
+  "azar_aprobadas": 571,
+  "ruido_azar_intentos": 176246447,
   "ruido_azar_aprobadas": 0
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-21T02:15Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.67,
+   "real": {
+    "intentos": 95289166,
+    "geneticos": 47649146,
+    "construir": 73786,
+    "aprobadas_azar": 1,
+    "fuera_de_muestra": 2182,
+    "costes_x2": 2182,
+    "vecinos": 2182,
+    "anos": 2182,
+    "sin_tendencia": 2182,
+    "monte_carlo": 2182,
+    "plata": 505,
+    "aprobadas": 505,
+    "intentos_azar": 47640020
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 16225116,
+    "construir": 2862,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 15,
+    "costes_x2": 15,
+    "vecinos": 15,
+    "anos": 15,
+    "sin_tendencia": 15,
+    "monte_carlo": 15,
+    "plata": 6,
+    "aprobadas": 6,
+    "intentos_azar": 17108217
+   },
+   "nuevas_en_pool": 3,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-20T03:33Z",
    "tandas": 3,
@@ -401,8 +439,8 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2026-12-20T03:33Z",
- "pool": 13,
+ "actualizado": "2026-12-21T02:15Z",
+ "pool": 10,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -415,9 +453,10 @@
   "hasta": "2026-12-18 21:00",
   "velas": 93311,
   "huecos": [
+   "2026-11",
    "2026-12"
   ],
-  "actualizado": "2026-12-19T23:40:49Z"
+  "actualizado": "2026-12-21T00:04:49Z"
  },
  "activo": "usdchf",
  "nombre": "USD/CHF",
