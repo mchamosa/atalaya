@@ -91,6 +91,56 @@ def tramo(E, g, i0, i1):
             "dd": round(float(dd), 2), "r_ano": round(float(net / yrs), 2)}
 
 
+def evaluar(E, C, sig, ideas):
+    """Prueba cada idea (señales de compra y venta) con sus ajustes fijos en un motor ya cargado."""
+    out = {}
+    base = E.mat
+    for k, idea in ideas.items():
+        lg, sh = sig[k]
+        E.mat = np.ascontiguousarray(np.vstack([np.nan_to_num(lg).astype(np.uint8), np.nan_to_num(sh).astype(np.uint8)]))
+        E.mat[:, :210] = 0
+        filas = []
+        for sl, tp, mb, tr in idea["ajustes"]:
+            fila = {}
+            for nombre, (i0, i1) in (("muestra", (C.is0, C.oos0)), ("fuera", (C.oos0, C.ho0)), ("reserva", (C.ho0, E.n))):
+                L = tramo(E, {"dir": 1, "c": [0], "sl": sl, "tp": tp, "mb": mb, "tr": tr}, i0, i1)
+                S = tramo(E, {"dir": -1, "c": [1], "sl": sl, "tp": tp, "mb": mb, "tr": tr}, i0, i1)
+                yrs = max((E.t[min(i1, E.n) - 1] - E.t[i0]) / (365.25 * 86400), 1e-9)
+                fila[nombre] = {"ops": L["ops"] + S["ops"], "r": round(L["r"] + S["r"], 2),
+                                "r_ano": round((L["r"] + S["r"]) / yrs, 2), "compras": L["r"], "ventas": S["r"]}
+            filas.append(fila)
+
+        def rop(cm):   # R por operación (muestra + fuera de muestra), mediana de los ajustes
+            vals = []
+            for sl, tp, mb, tr in idea["ajustes"]:
+                r = n = 0
+                for d, ci in ((1, 0), (-1, 1)):
+                    x = E.stats({"dir": d, "c": [ci], "sl": sl, "tp": tp, "mb": mb, "tr": tr}, C.is0, C.ho0, cost=cm)
+                    r += x[1]; n += x[0]
+                vals.append(r / max(n, 1))
+            return round(float(np.median(vals)), 3)
+        med = {n: {"r_ano": round(float(np.median([f[n]["r_ano"] for f in filas])), 2),
+                   "ops": int(np.median([f[n]["ops"] for f in filas])),
+                   "positivos": sum(f[n]["r"] > 0 for f in filas)} for n in ("muestra", "fuera", "reserva")}
+        out[k] = {"mediana": med, "ajustes": filas, "r_op_sin_costes": rop(0.0), "r_op_con_costes": rop(1.0)}
+    E.mat = base
+    return out
+
+
+def resumen(res):
+    for v in res.values():
+        tabla = list(v["activos"].values())
+        v["resumen"] = {n: {"activos_positivos": sum(x["mediana"][n]["r_ano"] > 0 for x in tabla), "activos": len(tabla),
+                            "r_ano_medio": round(float(np.mean([x["mediana"][n]["r_ano"] for x in tabla])), 2) if tabla else 0}
+                        for n in ("muestra", "fuera", "reserva")}
+
+
+def ajustes_txt(ideas):
+    return {k: [f"stop {M.fmt(M.SL_OPTS[s])} ATR, " + (f"objetivo {M.fmt(M.TP_OPTS[t])} ATR" if M.TP_OPTS[t] else "sin objetivo")
+                + f", máx. {M.MB_OPTS[m]} velas" + (f", stop dinámico {M.fmt(M.TR_OPTS[r])} ATR" if r else "")
+                for s, t, m, r in v["ajustes"]] for k, v in ideas.items()}
+
+
 def main():
     acts = {k: v for k, v in M.activos().items() if v.get("activo", True) and M.datos_listos(k)}
     cortes = M.load_json(M.DATA / "estado.json", {}).get("cortes")
@@ -99,48 +149,13 @@ def main():
         E = M.engine_for(a)
         C = M.Cuts(E, cortes or M.default_cuts(E, M.load_config()))
         sig = señales(E)
-        base = E.mat
-        for k, idea in IDEAS.items():
-            lg, sh = sig[k]
-            E.mat = np.ascontiguousarray(np.vstack([np.nan_to_num(lg).astype(np.uint8), np.nan_to_num(sh).astype(np.uint8)]))
-            E.mat[:, :210] = 0
-            filas = []
-            for sl, tp, mb, tr in idea["ajustes"]:
-                fila = {}
-                for nombre, (i0, i1) in (("muestra", (C.is0, C.oos0)), ("fuera", (C.oos0, C.ho0)), ("reserva", (C.ho0, E.n))):
-                    L = tramo(E, {"dir": 1, "c": [0], "sl": sl, "tp": tp, "mb": mb, "tr": tr}, i0, i1)
-                    S = tramo(E, {"dir": -1, "c": [1], "sl": sl, "tp": tp, "mb": mb, "tr": tr}, i0, i1)
-                    yrs = max((E.t[min(i1, E.n) - 1] - E.t[i0]) / (365.25 * 86400), 1e-9)
-                    fila[nombre] = {"ops": L["ops"] + S["ops"], "r": round(L["r"] + S["r"], 2),
-                                    "r_ano": round((L["r"] + S["r"]) / yrs, 2), "compras": L["r"], "ventas": S["r"]}
-                filas.append(fila)
-            # ventaja por operación antes y después de costes (muestra + fuera de muestra), mediana de los ajustes
-            def rop(cm):
-                vals = []
-                for sl, tp, mb, tr in idea["ajustes"]:
-                    r = n = 0
-                    for d, ci in ((1, 0), (-1, 1)):
-                        x = E.stats({"dir": d, "c": [ci], "sl": sl, "tp": tp, "mb": mb, "tr": tr}, C.is0, C.ho0, cost=cm)
-                        r += x[1]; n += x[0]
-                    vals.append(r / max(n, 1))
-                return round(float(np.median(vals)), 3)
-            bruto, neto = rop(0.0), rop(1.0)
-            med = {n: {"r_ano": round(float(np.median([f[n]["r_ano"] for f in filas])), 2),
-                       "ops": int(np.median([f[n]["ops"] for f in filas])),
-                       "positivos": sum(f[n]["r"] > 0 for f in filas)} for n in ("muestra", "fuera", "reserva")}
-            res[k]["activos"][a] = {"nombre": info["nombre"], "mediana": med, "ajustes": filas,
-                                    "r_op_sin_costes": bruto, "r_op_con_costes": neto}
-        E.mat = base
+        for k, v in evaluar(E, C, sig, IDEAS).items():
+            v["nombre"] = info["nombre"]
+            res[k]["activos"][a] = v
         print(a, "hecho", flush=True)
-    for k, v in res.items():
-        tabla = list(v["activos"].values())
-        v["resumen"] = {n: {"activos_positivos": sum(x["mediana"][n]["r_ano"] > 0 for x in tabla), "activos": len(tabla),
-                            "r_ano_medio": round(float(np.mean([x["mediana"][n]["r_ano"] for x in tabla])), 2) if tabla else 0}
-                        for n in ("muestra", "fuera", "reserva")}
+    resumen(res)
     out = {"actualizado": datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ"), "cortes": cortes,
-           "ajustes_txt": {k: [f"stop {M.fmt(M.SL_OPTS[s])} ATR, " + (f"objetivo {M.fmt(M.TP_OPTS[t])} ATR" if M.TP_OPTS[t] else "sin objetivo")
-                               + f", máx. {M.MB_OPTS[m]} velas" + (f", stop dinámico {M.fmt(M.TR_OPTS[r])} ATR" if r else "")
-                               for s, t, m, r in v["ajustes"]] for k, v in IDEAS.items()},
+           "ajustes_txt": ajustes_txt(IDEAS),
            "ideas": res}
     (M.DATA / "ideas.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for k, v in res.items():

@@ -142,6 +142,9 @@ table.fd th:first-child,table.fd td:first-child{text-align:left}
       lo que cuenta es la <b>mediana</b> de los 4. Compras y ventas van juntas. Mismo simulador que el generador (costes, huecos y sin operar en el cambio de día).
       R/año = ganancia por año en R (1 R = lo arriesgado por operación). «Antes de costes» dice si la idea tiene algo de verdad aunque los costes se la coman.</p>
     <p class="sub" id="upd"></p>
+    <p class="sub">En velas de 1 hora el stop queda cerca y el coste pesa mucho por operación. En velas de 4 horas y diarias el stop está más lejos
+      y el mismo coste pesa varias veces menos, así que ahí se ve mejor si la idea tiene algo.</p>
+    <div class="chips" id="marcos"><span class="chip on" data-m="H1">1 hora</span><span class="chip" data-m="H4">4 horas</span><span class="chip" data-m="D1">Diario</span></div>
   </div>
   <div id="ideas"></div>
 </main>
@@ -150,20 +153,32 @@ table.fd th:first-child,table.fd td:first-child{text-align:left}
 const $=s=>document.querySelector(s);
 const nf=(x,d=1)=>x==null?'–':Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
 const cl=x=>x>0?'up':x<0?'dn':'';
-(async()=>{
-  const D=await fetch('data/generador/ideas.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
-  if(!D){$('#ideas').innerHTML='<div class="panel"><p class="sub">Aún no hay resultados.</p></div>';return;}
-  $('#upd').textContent='Actualizado '+new Date(D.actualizado.replace('Z',':00Z')).toLocaleString('es-ES')+' · reserva (examen) desde '+D.cortes.reserva;
-  $('#ideas').innerHTML=Object.entries(D.ideas).map(([k,I])=>{
+function pinta(ideas,txt){
+  return Object.entries(ideas).map(([k,I])=>{
     const rs=I.resumen, A=Object.values(I.activos);
+    const tres=A.filter(x=>x.mediana.muestra.r_ano>0&&x.mediana.fuera.r_ano>0&&x.mediana.reserva.r_ano>0).map(x=>x.nombre);
     const ver=rs.reserva.activos_positivos>rs.reserva.activos/2&&rs.fuera.activos_positivos>rs.fuera.activos/2?'<b class="up">Funciona en la mayoría de activos</b>':'<b class="dn">No funciona de forma general</b>';
     return `<div class="panel"><h2>${I.nombre}</h2><p class="sub">${I.porque}</p>
-     <p class="sub">${ver}: positiva en ${rs.muestra.activos_positivos} de ${rs.muestra.activos} activos en muestra, ${rs.fuera.activos_positivos} fuera de muestra y ${rs.reserva.activos_positivos} en el último año.</p>
+     <p class="sub">${ver}: positiva en ${rs.muestra.activos_positivos} de ${rs.muestra.activos} activos en muestra, ${rs.fuera.activos_positivos} fuera de muestra y ${rs.reserva.activos_positivos} en el último año.
+     ${tres.length?`Gana en los tres tramos en: <b>${tres.join(', ')}</b>.`:'No gana en los tres tramos en ningún activo.'}</p>
      <div class="wrap"><table class="fd"><tr><th>Activo</th><th>Muestra R/año</th><th>Fuera R/año</th><th>Último año R/año</th><th>R por operación antes de costes</th><th>Después de costes</th><th>Ops. al año</th></tr>
      ${A.map(x=>`<tr><td>${x.nombre}</td><td class="c ${cl(x.mediana.muestra.r_ano)}">${nf(x.mediana.muestra.r_ano)}</td><td class="c ${cl(x.mediana.fuera.r_ano)}">${nf(x.mediana.fuera.r_ano)}</td><td class="c ${cl(x.mediana.reserva.r_ano)}"><b>${nf(x.mediana.reserva.r_ano)}</b></td><td class="c ${cl(x.r_op_sin_costes)}">${nf(x.r_op_sin_costes,3)}</td><td class="c ${cl(x.r_op_con_costes)}">${nf(x.r_op_con_costes,3)}</td><td class="c">${x.mediana.reserva.ops}</td></tr>`).join('')}
      <tr><td><b>Media</b></td><td class="c ${cl(rs.muestra.r_ano_medio)}"><b>${nf(rs.muestra.r_ano_medio)}</b></td><td class="c ${cl(rs.fuera.r_ano_medio)}"><b>${nf(rs.fuera.r_ano_medio)}</b></td><td class="c ${cl(rs.reserva.r_ano_medio)}"><b>${nf(rs.reserva.r_ano_medio)}</b></td><td></td><td></td><td></td></tr>
      </table></div>
-     <details style="margin-top:8px"><summary>Los 4 ajustes de esta idea</summary><ul class="sub">${D.ajustes_txt[k].map(a=>`<li>${a}</li>`).join('')}</ul></details></div>`}).join('');
+     <details style="margin-top:8px"><summary>Los 4 ajustes de esta idea</summary><ul class="sub">${txt[k].map(a=>`<li>${a}</li>`).join('')}</ul></details></div>`}).join('');
+}
+(async()=>{
+  const get=f=>fetch('data/generador/'+f+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+  const [D,L]=await Promise.all([get('ideas.json'),get('ideas_lentas.json')]);
+  if(!D){$('#ideas').innerHTML='<div class="panel"><p class="sub">Aún no hay resultados.</p></div>';return;}
+  $('#upd').textContent='Actualizado '+new Date(D.actualizado.replace('Z',':00Z')).toLocaleString('es-ES')+' · reserva (examen) desde '+D.cortes.reserva;
+  const ver=m=>{
+    document.querySelectorAll('#marcos .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));
+    if(m==='H1') $('#ideas').innerHTML=pinta(D.ideas,D.ajustes_txt);
+    else $('#ideas').innerHTML=L&&L.marcos[m]?pinta(L.marcos[m],L.ajustes_txt):'<div class="panel"><p class="sub">Aún no hay resultados.</p></div>';
+  };
+  document.querySelectorAll('#marcos .chip').forEach(c=>c.onclick=()=>ver(c.dataset.m));
+  ver(L?'H4':'H1');
 })();
 </script>
 <script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
