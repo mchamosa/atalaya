@@ -541,7 +541,7 @@ def default_config():
             "vecinos": {"min_fraccion": 0.66, "min_pf": 1.05},
             "anos": {"min_fraccion": 0.6, "min_ops_ano": 5},
             "monte_carlo": {"simulaciones": 300, "percentil": 5},
-            "sin_tendencia": {"min_pf": 1.10},
+            "sin_tendencia": {"min_pf": 1.15},
             "plata": {"min_pf": 1.10, "min_ops": 60},
         },
         "coste_plata_usd_onza": 0.03,
@@ -642,10 +642,11 @@ def run_tests(eng, g, cut, cfg, rng=None, stop_early=True, eng2=None):
     det["anos"] = {"positivos": int(pos), "total": int(tot), "por_ano": by_year, "ok": bool(ok)}
     if not ok and stop_early:
         return False, "anos", det
-    # 4 bis. sin la tendencia: a cada operación se le quita lo que el mercado se movió de media mientras estuvo abierta
+    # 4 bis. frente a comprar y mantener: a cada operación se le quita lo que subió o bajó el mercado de media
+    # en los ~3 meses de alrededor (tendencia local, no la media de 14 años), por el tiempo que estuvo abierta.
+    # Así una regla que solo «compra oro mientras el oro sube» no aprueba.
     if len(r):
-        lc = np.log(eng.c[cut.is0:cut.ho0])
-        mu = (lc[-1] - lc[0]) / max(len(lc) - 1, 1)              # deriva media por vela (logarítmica)
+        mu = local_drift(eng)[e]
         risk = SL_OPTS[g["sl"]] * eng.a14[e - 1]
         hold = (x - e + 1).astype(np.float64)
         drift = eng.o[e] * (np.exp(mu * hold) - 1.0) * g["dir"]
@@ -680,6 +681,18 @@ def run_tests(eng, g, cut, cfg, rng=None, stop_early=True, eng2=None):
         if not ok and stop_early:
             return False, "plata", det
     return all(v["ok"] for v in det.values()), None, det
+
+
+def local_drift(eng, w=1500):
+    """Deriva logarítmica media por vela en una ventana centrada de ±w velas (~3 meses en H1)."""
+    d = getattr(eng, "_drift", None)
+    if d is None or len(d) != eng.n:
+        lc = np.log(eng.c)
+        i = np.arange(eng.n)
+        a, b = np.maximum(i - w, 0), np.minimum(i + w, eng.n - 1)
+        d = (lc[b] - lc[a]) / np.maximum(b - a, 1)
+        eng._drift = d
+    return d
 
 
 TEST_ORDER = ["fuera_de_muestra", "costes_x2", "vecinos", "anos", "sin_tendencia", "monte_carlo", "plata"]
