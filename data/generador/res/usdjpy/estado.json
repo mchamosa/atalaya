@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-21",
  "totales": {
-  "intentos": 257226832,
-  "construir": 3204976,
-  "aprobadas": 16022,
-  "horas": 5.59,
-  "ruido_intentos": 90210333,
-  "ruido_aprobadas": 1936,
-  "vueltas": 3,
-  "azar_intentos": 128624255,
-  "azar_aprobadas": 976,
-  "ruido_azar_intentos": 45302860,
-  "ruido_azar_aprobadas": 39
+  "intentos": 345869832,
+  "construir": 4279644,
+  "aprobadas": 22440,
+  "horas": 7.39,
+  "ruido_intentos": 123543666,
+  "ruido_aprobadas": 2265,
+  "vueltas": 4,
+  "azar_intentos": 172949500,
+  "azar_aprobadas": 1341,
+  "ruido_azar_intentos": 62050736,
+  "ruido_azar_aprobadas": 43
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-22T05:14Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.8,
+   "real": {
+    "intentos": 88643000,
+    "geneticos": 44317755,
+    "construir": 1074668,
+    "aprobadas_azar": 365,
+    "fuera_de_muestra": 368941,
+    "costes_x2": 368887,
+    "vecinos": 368887,
+    "anos": 368164,
+    "sin_tendencia": 350578,
+    "monte_carlo": 350578,
+    "plata": 6418,
+    "aprobadas": 6418,
+    "intentos_azar": 44325245
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 16585457,
+    "construir": 31386,
+    "aprobadas_azar": 4,
+    "fuera_de_muestra": 1553,
+    "costes_x2": 1553,
+    "vecinos": 1553,
+    "anos": 1553,
+    "sin_tendencia": 1553,
+    "monte_carlo": 1553,
+    "plata": 329,
+    "aprobadas": 329,
+    "intentos_azar": 16747876
+   },
+   "nuevas_en_pool": 45,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-22T01:27Z",
    "tandas": 3,
@@ -135,8 +173,8 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2026-12-22T01:27Z",
- "pool": 454,
+ "actualizado": "2026-12-22T05:14Z",
+ "pool": 483,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -148,8 +186,10 @@
   "desde": "2012-01-01",
   "hasta": "2026-12-20 23:00",
   "velas": 93320,
-  "huecos": [],
-  "actualizado": "2026-12-21T23:16:16Z"
+  "huecos": [
+   "2026-12"
+  ],
+  "actualizado": "2026-12-22T01:49:51Z"
  },
  "activo": "usdjpy",
  "nombre": "USD/JPY",
