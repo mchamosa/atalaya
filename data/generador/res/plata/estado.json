@@ -6,19 +6,19 @@
  },
  "inicio": "2026-12-13",
  "totales": {
-  "intentos": 1223971327,
-  "construir": 62327,
+  "intentos": 1323971326,
+  "construir": 66439,
   "aprobadas": 0,
-  "horas": 25.56,
-  "ruido_intentos": 406945998,
+  "horas": 27.43,
+  "ruido_intentos": 440279331,
   "ruido_aprobadas": 268,
-  "vueltas": 14,
-  "azar_intentos": 701345669,
+  "vueltas": 15,
+  "azar_intentos": 761831256,
   "azar_aprobadas": 0,
-  "ruido_azar_intentos": 223829799,
+  "ruido_azar_intentos": 241640748,
   "ruido_azar_aprobadas": 2
  },
- "actualizado": "2026-12-21T04:09Z",
+ "actualizado": "2026-12-22T01:27Z",
  "pool": 0,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -31,8 +31,10 @@
   "desde": "2012-01-01",
   "hasta": "2026-12-20 23:00",
   "velas": 88992,
-  "huecos": [],
-  "actualizado": "2026-12-21T00:15:26Z"
+  "huecos": [
+   "2026-12"
+  ],
+  "actualizado": "2026-12-21T23:20:38Z"
  },
  "activo": "plata",
  "nombre": "Plata",
@@ -68,7 +70,7 @@
     "percentil": 5
    },
    "sin_tendencia": {
-    "min_pf": 1.1
+    "min_pf": 1.15
    },
    "plata": {
     "min_pf": 1.1,
@@ -78,6 +80,44 @@
  },
  "senales": 134,
  "vueltas": [
+  {
+   "fecha": "2026-12-22T01:27Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.87,
+   "real": {
+    "intentos": 99999999,
+    "geneticos": 39514412,
+    "construir": 4112,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 0,
+    "costes_x2": 0,
+    "vecinos": 0,
+    "anos": 0,
+    "sin_tendencia": 0,
+    "monte_carlo": 0,
+    "plata": 0,
+    "aprobadas": 0,
+    "intentos_azar": 60485587
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 15522384,
+    "construir": 2972,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 4,
+    "costes_x2": 4,
+    "vecinos": 4,
+    "anos": 4,
+    "sin_tendencia": 4,
+    "monte_carlo": 4,
+    "plata": 0,
+    "aprobadas": 0,
+    "intentos_azar": 17810949
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 29.6
+  },
   {
    "fecha": "2026-12-21T04:09Z",
    "tandas": 3,

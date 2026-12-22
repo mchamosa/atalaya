@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 1119160993,
-  "construir": 1357133,
-  "aprobadas": 234338,
-  "horas": 21.16,
-  "ruido_intentos": 378798831,
+  "intentos": 1206711993,
+  "construir": 1464498,
+  "aprobadas": 239062,
+  "horas": 23.16,
+  "ruido_intentos": 406597831,
   "ruido_aprobadas": 1099,
-  "vueltas": 12,
-  "azar_intentos": 559953700,
-  "azar_aprobadas": 1141,
-  "ruido_azar_intentos": 191065036,
+  "vueltas": 13,
+  "azar_intentos": 603727740,
+  "azar_aprobadas": 1174,
+  "ruido_azar_intentos": 205244357,
   "ruido_azar_aprobadas": 9
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-22T01:27Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 2.0,
+   "real": {
+    "intentos": 87551000,
+    "geneticos": 43776960,
+    "construir": 107365,
+    "aprobadas_azar": 33,
+    "fuera_de_muestra": 4836,
+    "costes_x2": 4836,
+    "vecinos": 4836,
+    "anos": 4836,
+    "sin_tendencia": 4836,
+    "monte_carlo": 4836,
+    "plata": 4724,
+    "aprobadas": 4724,
+    "intentos_azar": 43774040
+   },
+   "ruido": {
+    "intentos": 27799000,
+    "geneticos": 13619679,
+    "construir": 14188,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 7,
+    "costes_x2": 7,
+    "vecinos": 7,
+    "anos": 7,
+    "sin_tendencia": 7,
+    "monte_carlo": 7,
+    "plata": 0,
+    "aprobadas": 0,
+    "intentos_azar": 14179321
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-21T04:09Z",
    "tandas": 3,
@@ -477,7 +515,7 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2026-12-21T04:09Z",
+ "actualizado": "2026-12-22T01:27Z",
  "pool": 35,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -488,12 +526,12 @@
   "marco": "H1",
   "fuente": "Dukascopy (AUDUSD, BID)",
   "desde": "2012-01-01",
-  "hasta": "2026-12-18 21:00",
-  "velas": 93311,
+  "hasta": "2026-12-20 23:00",
+  "velas": 93313,
   "huecos": [
-   "2026-12"
+   "2026-11"
   ],
-  "actualizado": "2026-12-21T00:10:45Z"
+  "actualizado": "2026-12-21T23:36:54Z"
  },
  "activo": "audusd",
  "nombre": "AUD/USD",
@@ -529,7 +567,7 @@
     "percentil": 5
    },
    "sin_tendencia": {
-    "min_pf": 1.1
+    "min_pf": 1.15
    },
    "plata": {
     "min_pf": 1.1,

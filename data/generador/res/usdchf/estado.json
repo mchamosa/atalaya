@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 1147961991,
-  "construir": 1158548,
-  "aprobadas": 103663,
-  "horas": 20.83,
-  "ruido_intentos": 377527664,
-  "ruido_aprobadas": 54,
-  "vueltas": 12,
-  "azar_intentos": 574307581,
+  "intentos": 1233284491,
+  "construir": 1235133,
+  "aprobadas": 104243,
+  "horas": 22.83,
+  "ruido_intentos": 405466664,
+  "ruido_aprobadas": 68,
+  "vueltas": 13,
+  "azar_intentos": 616964454,
   "azar_aprobadas": 571,
-  "ruido_azar_intentos": 193354424,
-  "ruido_azar_aprobadas": 0
+  "ruido_azar_intentos": 207709546,
+  "ruido_azar_aprobadas": 1
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-22T01:27Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 2.0,
+   "real": {
+    "intentos": 85322500,
+    "geneticos": 42665627,
+    "construir": 76585,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 2063,
+    "costes_x2": 2063,
+    "vecinos": 2063,
+    "anos": 2063,
+    "sin_tendencia": 2063,
+    "monte_carlo": 2063,
+    "plata": 580,
+    "aprobadas": 580,
+    "intentos_azar": 42656873
+   },
+   "ruido": {
+    "intentos": 27939000,
+    "geneticos": 13583878,
+    "construir": 8441,
+    "aprobadas_azar": 1,
+    "fuera_de_muestra": 49,
+    "costes_x2": 49,
+    "vecinos": 49,
+    "anos": 49,
+    "sin_tendencia": 49,
+    "monte_carlo": 49,
+    "plata": 14,
+    "aprobadas": 14,
+    "intentos_azar": 14355122
+   },
+   "nuevas_en_pool": 1,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-21T04:09Z",
    "tandas": 3,
@@ -477,8 +515,8 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2026-12-21T04:09Z",
- "pool": 11,
+ "actualizado": "2026-12-22T01:27Z",
+ "pool": 12,
  "objetivo_pool": 500,
  "max_horas": 1000,
  "intentos_por_vuelta": 100000000,
@@ -488,13 +526,10 @@
   "marco": "H1",
   "fuente": "Dukascopy (USDCHF, BID)",
   "desde": "2012-01-01",
-  "hasta": "2026-12-18 21:00",
-  "velas": 93311,
-  "huecos": [
-   "2026-11",
-   "2026-12"
-  ],
-  "actualizado": "2026-12-21T00:04:49Z"
+  "hasta": "2026-12-20 23:00",
+  "velas": 93313,
+  "huecos": [],
+  "actualizado": "2026-12-21T23:16:29Z"
  },
  "activo": "usdchf",
  "nombre": "USD/CHF",
@@ -530,7 +565,7 @@
     "percentil": 5
    },
    "sin_tendencia": {
-    "min_pf": 1.1
+    "min_pf": 1.15
    },
    "plata": {
     "min_pf": 1.1,
