@@ -1,32 +1,32 @@
 {
- "updated": "2026-12-23T00:30:14Z",
+ "updated": "2026-12-23T11:29:16Z",
  "sim": {
   "media50": {
    "coins": 70,
    "coins_pos": 38,
-   "n": 2725,
-   "closed": 2715,
-   "win": 17.4,
-   "eur": 60243.09,
-   "per_trade": 22.11
+   "n": 2884,
+   "closed": 2874,
+   "win": 17.2,
+   "eur": 51654.46,
+   "per_trade": 17.91
   },
   "rupturas": {
    "coins": 70,
-   "coins_pos": 36,
-   "n": 2581,
-   "closed": 2560,
-   "win": 32.8,
-   "eur": 36801.86,
-   "per_trade": 14.26
+   "coins_pos": 39,
+   "n": 2745,
+   "closed": 2721,
+   "win": 32.9,
+   "eur": 36641.28,
+   "per_trade": 13.35
   },
   "zona4h": {
    "coins": 70,
-   "coins_pos": 17,
-   "n": 2576,
-   "closed": 2576,
-   "win": 33.8,
-   "eur": -15412.74,
-   "per_trade": -5.98
+   "coins_pos": 19,
+   "n": 2584,
+   "closed": 2583,
+   "win": 34.0,
+   "eur": -13161.87,
+   "per_trade": -5.09
   }
  },
  "go_live": "2026-11-10T10:40:18Z",
@@ -47,7 +47,7 @@
   {
    "symbol": "BTC",
    "pair": "BTCUSDT",
-   "price": 47668.4,
+   "price": 47234.66,
    "close": 48033.77,
    "close_date": "2026-12-22",
    "sma50": 58430.17360000005,
@@ -128,7 +128,7 @@
   {
    "symbol": "ETH",
    "pair": "ETHUSDT",
-   "price": 1538.01,
+   "price": 1518.07,
    "close": 1546.79,
    "close_date": "2026-12-22",
    "sma50": 1709.8228000000017,
@@ -209,7 +209,7 @@
   {
    "symbol": "ZEC",
    "pair": "ZECUSDT",
-   "price": 769.6,
+   "price": 710.0,
    "close": 782.1,
    "close_date": "2026-12-22",
    "sma50": 855.3809999999993,
@@ -290,7 +290,7 @@
   {
    "symbol": "SOL",
    "pair": "SOLUSDT",
-   "price": 60.07,
+   "price": 58.99,
    "close": 60.41,
    "close_date": "2026-12-22",
    "sma50": 69.7767999999998,
@@ -371,7 +371,7 @@
   {
    "symbol": "XRP",
    "pair": "XRPUSDT",
-   "price": 0.7761,
+   "price": 0.7666,
    "close": 0.7795,
    "close_date": "2026-12-22",
    "sma50": 0.9178300000000051,
@@ -452,7 +452,7 @@
   {
    "symbol": "BNB",
    "pair": "BNBUSDT",
-   "price": 458.4,
+   "price": 450.3,
    "close": 461.2,
    "close_date": "2026-12-22",
    "sma50": 544.2687999999989,
@@ -533,7 +533,7 @@
   {
    "symbol": "NEAR",
    "pair": "NEARUSDT",
-   "price": 2.221,
+   "price": 2.168,
    "close": 2.241,
    "close_date": "2026-12-22",
    "sma50": 3.0052000000000034,
@@ -612,93 +612,115 @@
    }
   },
   {
-   "symbol": "HOME",
-   "pair": "HOMEUSDT",
-   "price": 0.00741,
-   "close": 0.00739,
+   "symbol": "STRK",
+   "pair": "STRKUSDT",
+   "price": 0.05253,
+   "close": 0.05689,
    "close_date": "2026-12-22",
-   "sma50": 0.00422700000000002,
+   "sma50": 0.038520800000000174,
    "media50": {
     "on": true,
-    "since": "2026-12-22T00:00:00Z"
+    "since": "2026-12-14T00:00:00Z"
    },
    "rupturas": {
     "tramos": [
      {
       "n": 20,
       "on": true,
-      "level_in": 0.00739,
-      "level_out": 0.00295
+      "level_in": 0.06362,
+      "level_out": 0.03843
      },
      {
       "n": 55,
-      "on": true,
-      "level_in": 0.00739,
-      "level_out": 0.00295
+      "on": false,
+      "level_in": 0.06362,
+      "level_out": 0.02491
      },
      {
       "n": 100,
-      "on": true,
-      "level_in": 0.00739,
-      "level_out": 0.00295
+      "on": false,
+      "level_in": 0.12316,
+      "level_out": 0.02491
      }
     ]
    },
    "zona4h": {
-    "pending": [
+    "pending": [],
+    "watch": [
      {
-      "zone_ts": "2026-12-21T12:00:00Z",
-      "top": 0.00584,
-      "bot": 0.0031,
-      "mid": 0.00447,
-      "target": 0.00995,
-      "width": 88.39,
-      "touch_ts": "2026-12-22T12:00:00Z",
-      "expires_ts": "2027-01-08T04:00:00Z"
+      "zone_ts": "2026-12-03T08:00:00Z",
+      "top": 0.02713,
+      "bot": 0.02526,
+      "mid": 0.026195000000000003,
+      "target": 0.029935000000000003,
+      "width": 7.4
+     },
+     {
+      "zone_ts": "2026-12-05T04:00:00Z",
+      "top": 0.03585,
+      "bot": 0.03367,
+      "mid": 0.03476,
+      "target": 0.03912,
+      "width": 6.47
+     },
+     {
+      "zone_ts": "2026-12-18T20:00:00Z",
+      "top": 0.04337,
+      "bot": 0.04266,
+      "mid": 0.043015,
+      "target": 0.044435,
+      "width": 1.66
+     },
+     {
+      "zone_ts": "2026-12-23T00:00:00Z",
+      "top": 0.05354,
+      "bot": 0.0514,
+      "mid": 0.05247,
+      "target": 0.056749999999999995,
+      "width": 4.16
      }
     ],
-    "watch": [],
     "open": []
    },
    "sim": {
     "media50": {
-     "n": 16,
-     "closed": 15,
+     "n": 28,
+     "closed": 27,
      "wins": 4,
-     "eur": 371.77,
-     "stake": 16000.0
+     "eur": -492.32,
+     "stake": 28000.0
     },
     "rupturas": {
-     "n": 15,
-     "closed": 12,
-     "wins": 3,
-     "eur": 192.77,
-     "stake": 5000.0
+     "n": 29,
+     "closed": 28,
+     "wins": 4,
+     "eur": -1177.04,
+     "stake": 9666.67
     },
     "zona4h": {
-     "n": 39,
-     "closed": 39,
-     "wins": 14,
-     "eur": 157.95,
-     "stake": 39000.0
+     "n": 57,
+     "closed": 57,
+     "wins": 20,
+     "eur": -465.78,
+     "stake": 57000.0
     }
    },
    "bt": {
-    "from": "2025-09-20",
-    "days": 559,
-    "bh": 0.17,
+    "from": "2024-05-30",
+    "days": 1037,
+    "bh": 0.04,
     "media50": {
-     "mult": 1.34,
-     "dd": -59.8
+     "mult": 0.4,
+     "dd": -78.9
     },
     "rupturas": {
-     "mult": 0.77,
-     "dd": -66.6
+     "mult": 0.28,
+     "dd": -79.8
     },
     "zona4h": {
-     "n": 39,
-     "win": 36,
-     "avgR": -0.05,
+     "n": 57,
+     "win": 35,
+     "avgR": -0.61,
      "from": "2025-08-10"
     }
    }
@@ -706,7 +728,7 @@
   {
    "symbol": "DOGE",
    "pair": "DOGEUSDT",
-   "price": 0.05077,
+   "price": 0.04946,
    "close": 0.05125,
    "close_date": "2026-12-22",
    "sma50": 0.0564532000000004,
@@ -785,115 +807,9 @@
    }
   },
   {
-   "symbol": "STRK",
-   "pair": "STRKUSDT",
-   "price": 0.05628,
-   "close": 0.05689,
-   "close_date": "2026-12-22",
-   "sma50": 0.038520800000000174,
-   "media50": {
-    "on": true,
-    "since": "2026-12-14T00:00:00Z"
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": true,
-      "level_in": 0.06362,
-      "level_out": 0.03843
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.06362,
-      "level_out": 0.02491
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.12316,
-      "level_out": 0.02491
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [
-     {
-      "zone_ts": "2026-12-03T08:00:00Z",
-      "top": 0.02713,
-      "bot": 0.02526,
-      "mid": 0.026195000000000003,
-      "target": 0.029935000000000003,
-      "width": 7.4
-     },
-     {
-      "zone_ts": "2026-12-05T04:00:00Z",
-      "top": 0.03585,
-      "bot": 0.03367,
-      "mid": 0.03476,
-      "target": 0.03912,
-      "width": 6.47
-     },
-     {
-      "zone_ts": "2026-12-18T20:00:00Z",
-      "top": 0.04337,
-      "bot": 0.04266,
-      "mid": 0.043015,
-      "target": 0.044435,
-      "width": 1.66
-     }
-    ],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 28,
-     "closed": 27,
-     "wins": 4,
-     "eur": -394.74,
-     "stake": 28000.0
-    },
-    "rupturas": {
-     "n": 29,
-     "closed": 28,
-     "wins": 4,
-     "eur": -1157.39,
-     "stake": 9666.67
-    },
-    "zona4h": {
-     "n": 57,
-     "closed": 57,
-     "wins": 20,
-     "eur": -465.78,
-     "stake": 57000.0
-    }
-   },
-   "bt": {
-    "from": "2024-05-30",
-    "days": 1037,
-    "bh": 0.04,
-    "media50": {
-     "mult": 0.4,
-     "dd": -78.9
-    },
-    "rupturas": {
-     "mult": 0.28,
-     "dd": -79.8
-    },
-    "zona4h": {
-     "n": 57,
-     "win": 35,
-     "avgR": -0.61,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
    "symbol": "ENA",
    "pair": "ENAUSDT",
-   "price": 0.1214,
+   "price": 0.1202,
    "close": 0.1219,
    "close_date": "2026-12-22",
    "sma50": 0.11613000000000015,
@@ -958,22 +874,22 @@
      "n": 25,
      "closed": 24,
      "wins": 4,
-     "eur": 2240.94,
+     "eur": 2231.94,
      "stake": 25000.0
     },
     "rupturas": {
      "n": 29,
      "closed": 28,
      "wins": 12,
-     "eur": 1146.54,
+     "eur": 1143.08,
      "stake": 9666.67
     },
     "zona4h": {
-     "n": 51,
-     "closed": 51,
-     "wins": 18,
-     "eur": -267.92,
-     "stake": 51000.0
+     "n": 50,
+     "closed": 50,
+     "wins": 17,
+     "eur": -301.3,
+     "stake": 50000.0
     }
    },
    "bt": {
@@ -989,9 +905,9 @@
      "dd": -51.6
     },
     "zona4h": {
-     "n": 51,
-     "win": 35,
-     "avgR": -0.47,
+     "n": 50,
+     "win": 34,
+     "avgR": -0.56,
      "from": "2025-08-10"
     }
    }
@@ -999,7 +915,7 @@
   {
    "symbol": "TRX",
    "pair": "TRXUSDT",
-   "price": 0.2836,
+   "price": 0.2841,
    "close": 0.2833,
    "close_date": "2026-12-22",
    "sma50": 0.29478600000000005,
@@ -1078,82 +994,93 @@
    }
   },
   {
-   "symbol": "ONDO",
-   "pair": "ONDOUSDT",
-   "price": 0.1567,
-   "close": 0.1573,
+   "symbol": "HOME",
+   "pair": "HOMEUSDT",
+   "price": 0.00712,
+   "close": 0.00739,
    "close_date": "2026-12-22",
-   "sma50": 0.2756820000000012,
+   "sma50": 0.00422700000000002,
    "media50": {
-    "on": false,
-    "since": null
+    "on": true,
+    "since": "2026-12-22T00:00:00Z"
    },
    "rupturas": {
     "tramos": [
      {
       "n": 20,
-      "on": false,
-      "level_in": 0.2669,
-      "level_out": 0.1478
+      "on": true,
+      "level_in": 0.00739,
+      "level_out": 0.00295
      },
      {
       "n": 55,
-      "on": false,
-      "level_in": 0.4161,
-      "level_out": 0.1478
+      "on": true,
+      "level_in": 0.00739,
+      "level_out": 0.00295
      },
      {
       "n": 100,
-      "on": false,
-      "level_in": 0.5877,
-      "level_out": 0.1478
+      "on": true,
+      "level_in": 0.00739,
+      "level_out": 0.00295
      }
     ]
    },
    "zona4h": {
-    "pending": [],
+    "pending": [
+     {
+      "zone_ts": "2026-12-21T12:00:00Z",
+      "top": 0.00584,
+      "bot": 0.0031,
+      "mid": 0.00447,
+      "target": 0.00995,
+      "width": 88.39,
+      "touch_ts": "2026-12-22T12:00:00Z",
+      "expires_ts": "2027-01-08T04:00:00Z"
+     }
+    ],
     "watch": [],
     "open": []
    },
    "sim": {
     "media50": {
-     "n": 19,
-     "closed": 19,
-     "wins": 3,
-     "eur": -222.02,
-     "stake": 19000.0
+     "n": 16,
+     "closed": 15,
+     "wins": 4,
+     "eur": 327.22,
+     "stake": 16000.0
     },
     "rupturas": {
-     "n": 17,
-     "closed": 17,
-     "wins": 6,
-     "eur": -220.13,
-     "stake": 5666.67
+     "n": 15,
+     "closed": 12,
+     "wins": 3,
+     "eur": 163.07,
+     "stake": 5000.0
     },
     "zona4h": {
-     "n": 47,
-     "closed": 47,
-     "wins": 11,
-     "eur": -408.13,
-     "stake": 47000.0
+     "n": 39,
+     "closed": 39,
+     "wins": 14,
+     "eur": 157.95,
+     "stake": 39000.0
     }
    },
    "bt": {
-    "from": "2025-07-20",
-    "days": 621,
-    "bh": 0.14,
+    "from": "2025-09-20",
+    "days": 559,
+    "bh": 0.17,
     "media50": {
-     "mult": 0.61,
-     "dd": -54.0
+     "mult": 1.34,
+     "dd": -59.8
     },
     "rupturas": {
-     "mult": 0.74,
-     "dd": -33.9
+     "mult": 0.77,
+     "dd": -66.6
     },
     "zona4h": {
-     "n": 47,
-     "win": 23,
-     "avgR": -1.32,
+     "n": 39,
+     "win": 36,
+     "avgR": -0.05,
      "from": "2025-08-10"
     }
    }
@@ -1161,7 +1088,7 @@
   {
    "symbol": "PEPE",
    "pair": "PEPEUSDT",
-   "price": 4e-06,
+   "price": 3.87e-06,
    "close": 4.02e-06,
    "close_date": "2026-12-22",
    "sma50": 3.875399999999965e-06,
@@ -1210,14 +1137,14 @@
      "n": 36,
      "closed": 35,
      "wins": 10,
-     "eur": 4844.79,
+     "eur": 4811.96,
      "stake": 36000.0
     },
     "rupturas": {
      "n": 41,
      "closed": 40,
      "wins": 21,
-     "eur": 3963.69,
+     "eur": 3952.17,
      "stake": 13666.67
     },
     "zona4h": {
@@ -1249,90 +1176,9 @@
    }
   },
   {
-   "symbol": "WLD",
-   "pair": "WLDUSDT",
-   "price": 0.2508,
-   "close": 0.249,
-   "close_date": "2026-12-22",
-   "sma50": 0.2514980000000026,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": true,
-      "level_in": 0.2624,
-      "level_out": 0.1866
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.4075,
-      "level_out": 0.1866
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.598,
-      "level_out": 0.1866
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 23,
-     "closed": 23,
-     "wins": 8,
-     "eur": 3318.2,
-     "stake": 23000.0
-    },
-    "rupturas": {
-     "n": 40,
-     "closed": 39,
-     "wins": 15,
-     "eur": 70.3,
-     "stake": 13333.33
-    },
-    "zona4h": {
-     "n": 54,
-     "closed": 54,
-     "wins": 19,
-     "eur": -199.86,
-     "stake": 54000.0
-    }
-   },
-   "bt": {
-    "from": "2023-11-01",
-    "days": 1248,
-    "bh": 0.12,
-    "media50": {
-     "mult": 6.39,
-     "dd": -61.9
-    },
-    "rupturas": {
-     "mult": 0.6,
-     "dd": -80.7
-    },
-    "zona4h": {
-     "n": 54,
-     "win": 35,
-     "avgR": -0.36,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
    "symbol": "ADA",
    "pair": "ADAUSDT",
-   "price": 0.1289,
+   "price": 0.127,
    "close": 0.1304,
    "close_date": "2026-12-22",
    "sma50": 0.14655999999999986,
@@ -1411,171 +1257,9 @@
    }
   },
   {
-   "symbol": "BMT",
-   "pair": "BMTUSDT",
-   "price": 0.01497,
-   "close": 0.01545,
-   "close_date": "2026-12-22",
-   "sma50": 0.017720200000000033,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.01568,
-      "level_out": 0.01243
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.02873,
-      "level_out": 0.01187
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.03786,
-      "level_out": 0.01187
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 20,
-     "closed": 20,
-     "wins": 2,
-     "eur": -1276.26,
-     "stake": 20000.0
-    },
-    "rupturas": {
-     "n": 15,
-     "closed": 15,
-     "wins": 2,
-     "eur": -599.11,
-     "stake": 5000.0
-    },
-    "zona4h": {
-     "n": 26,
-     "closed": 26,
-     "wins": 9,
-     "eur": -426.03,
-     "stake": 26000.0
-    }
-   },
-   "bt": {
-    "from": "2025-06-26",
-    "days": 645,
-    "bh": 0.09,
-    "media50": {
-     "mult": 0.32,
-     "dd": -78.1
-    },
-    "rupturas": {
-     "mult": 0.42,
-     "dd": -63.0
-    },
-    "zona4h": {
-     "n": 26,
-     "win": 35,
-     "avgR": -1.66,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "UNI",
-   "pair": "UNIUSDT",
-   "price": 4.36,
-   "close": 4.38,
-   "close_date": "2026-12-22",
-   "sma50": 4.9359399999999996,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 4.558,
-      "level_out": 3.797
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 7.627,
-      "level_out": 3.724
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 10.226,
-      "level_out": 3.724
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 61,
-     "closed": 61,
-     "wins": 11,
-     "eur": 838.07,
-     "stake": 61000.0
-    },
-    "rupturas": {
-     "n": 60,
-     "closed": 60,
-     "wins": 19,
-     "eur": 244.66,
-     "stake": 20000.0
-    },
-    "zona4h": {
-     "n": 46,
-     "closed": 46,
-     "wins": 15,
-     "eur": -461.28,
-     "stake": 46000.0
-    }
-   },
-   "bt": {
-    "from": "2021-10-11",
-    "days": 1999,
-    "bh": 0.18,
-    "media50": {
-     "mult": 1.46,
-     "dd": -61.0
-    },
-    "rupturas": {
-     "mult": 0.99,
-     "dd": -57.2
-    },
-    "zona4h": {
-     "n": 46,
-     "win": 33,
-     "avgR": -0.54,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
    "symbol": "SUI",
    "pair": "SUIUSDT",
-   "price": 0.574,
+   "price": 0.5647,
    "close": 0.5779,
    "close_date": "2026-12-22",
    "sma50": 0.6753460000000032,
@@ -1654,9 +1338,90 @@
    }
   },
   {
+   "symbol": "WLD",
+   "pair": "WLDUSDT",
+   "price": 0.2443,
+   "close": 0.249,
+   "close_date": "2026-12-22",
+   "sma50": 0.2514980000000026,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": true,
+      "level_in": 0.2624,
+      "level_out": 0.1866
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.4075,
+      "level_out": 0.1866
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.598,
+      "level_out": 0.1866
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 23,
+     "closed": 23,
+     "wins": 8,
+     "eur": 3318.2,
+     "stake": 23000.0
+    },
+    "rupturas": {
+     "n": 40,
+     "closed": 39,
+     "wins": 15,
+     "eur": 62.05,
+     "stake": 13333.33
+    },
+    "zona4h": {
+     "n": 54,
+     "closed": 54,
+     "wins": 19,
+     "eur": -199.86,
+     "stake": 54000.0
+    }
+   },
+   "bt": {
+    "from": "2023-11-01",
+    "days": 1248,
+    "bh": 0.12,
+    "media50": {
+     "mult": 6.39,
+     "dd": -61.9
+    },
+    "rupturas": {
+     "mult": 0.6,
+     "dd": -80.7
+    },
+    "zona4h": {
+     "n": 54,
+     "win": 35,
+     "avgR": -0.36,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
    "symbol": "MIRA",
    "pair": "MIRAUSDT",
-   "price": 0.02772,
+   "price": 0.02601,
    "close": 0.02748,
    "close_date": "2026-12-22",
    "sma50": 0.029927200000000136,
@@ -1735,9 +1500,171 @@
    }
   },
   {
+   "symbol": "UNI",
+   "pair": "UNIUSDT",
+   "price": 4.228,
+   "close": 4.38,
+   "close_date": "2026-12-22",
+   "sma50": 4.9359399999999996,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 4.558,
+      "level_out": 3.797
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 7.627,
+      "level_out": 3.724
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 10.226,
+      "level_out": 3.724
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 61,
+     "closed": 61,
+     "wins": 11,
+     "eur": 838.07,
+     "stake": 61000.0
+    },
+    "rupturas": {
+     "n": 60,
+     "closed": 60,
+     "wins": 19,
+     "eur": 244.66,
+     "stake": 20000.0
+    },
+    "zona4h": {
+     "n": 45,
+     "closed": 45,
+     "wins": 15,
+     "eur": -441.24,
+     "stake": 45000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.18,
+    "media50": {
+     "mult": 1.46,
+     "dd": -61.0
+    },
+    "rupturas": {
+     "mult": 0.99,
+     "dd": -57.2
+    },
+    "zona4h": {
+     "n": 45,
+     "win": 33,
+     "avgR": -0.51,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "DIA",
+   "pair": "DIAUSDT",
+   "price": 0.2376,
+   "close": 0.1042,
+   "close_date": "2026-12-22",
+   "sma50": 0.11461599999999994,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.1114,
+      "level_out": 0.0945
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.1474,
+      "level_out": 0.093
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.186,
+      "level_out": 0.093
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 67,
+     "closed": 67,
+     "wins": 9,
+     "eur": -718.79,
+     "stake": 67000.0
+    },
+    "rupturas": {
+     "n": 61,
+     "closed": 61,
+     "wins": 14,
+     "eur": -132.4,
+     "stake": 20333.33
+    },
+    "zona4h": {
+     "n": 44,
+     "closed": 44,
+     "wins": 21,
+     "eur": 170.99,
+     "stake": 44000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.05,
+    "media50": {
+     "mult": 0.24,
+     "dd": -87.1
+    },
+    "rupturas": {
+     "mult": 0.52,
+     "dd": -65.7
+    },
+    "zona4h": {
+     "n": 44,
+     "win": 48,
+     "avgR": 0.48,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
    "symbol": "LTC",
    "pair": "LTCUSDT",
-   "price": 42.23,
+   "price": 41.97,
    "close": 42.53,
    "close_date": "2026-12-22",
    "sma50": 43.24220000000013,
@@ -1816,115 +1743,9 @@
    }
   },
   {
-   "symbol": "INIT",
-   "pair": "INITUSDT",
-   "price": 0.27289,
-   "close": 0.26903,
-   "close_date": "2026-12-22",
-   "sma50": 0.1402763999999993,
-   "media50": {
-    "on": true,
-    "since": "2026-12-09T00:00:00Z"
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": true,
-      "level_in": 0.33554,
-      "level_out": 0.15542
-     },
-     {
-      "n": 55,
-      "on": true,
-      "level_in": 0.33554,
-      "level_out": 0.08858
-     },
-     {
-      "n": 100,
-      "on": true,
-      "level_in": 0.33554,
-      "level_out": 0.08125
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [
-     {
-      "zone_ts": "2026-12-14T12:00:00Z",
-      "top": 0.14215,
-      "bot": 0.12773,
-      "mid": 0.13494,
-      "target": 0.16377999999999998,
-      "width": 11.29
-     },
-     {
-      "zone_ts": "2026-12-17T00:00:00Z",
-      "top": 0.17678,
-      "bot": 0.16464,
-      "mid": 0.17071,
-      "target": 0.19498999999999997,
-      "width": 7.37
-     },
-     {
-      "zone_ts": "2026-12-17T08:00:00Z",
-      "top": 0.18946,
-      "bot": 0.18666,
-      "mid": 0.18806,
-      "target": 0.19366,
-      "width": 1.5
-     }
-    ],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 19,
-     "closed": 18,
-     "wins": 2,
-     "eur": 562.52,
-     "stake": 19000.0
-    },
-    "rupturas": {
-     "n": 19,
-     "closed": 16,
-     "wins": 4,
-     "eur": 223.47,
-     "stake": 6333.33
-    },
-    "zona4h": {
-     "n": 61,
-     "closed": 61,
-     "wins": 20,
-     "eur": -1354.59,
-     "stake": 61000.0
-    }
-   },
-   "bt": {
-    "from": "2025-08-02",
-    "days": 608,
-    "bh": 0.62,
-    "media50": {
-     "mult": 0.6,
-     "dd": -76.8
-    },
-    "rupturas": {
-     "mult": 0.64,
-     "dd": -69.7
-    },
-    "zona4h": {
-     "n": 61,
-     "win": 33,
-     "avgR": -1.27,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
    "symbol": "TAO",
    "pair": "TAOUSDT",
-   "price": 165.8,
+   "price": 163.6,
    "close": 167.7,
    "close_date": "2026-12-22",
    "sma50": 181.57999999999964,
@@ -2003,9 +1824,261 @@
    }
   },
   {
+   "symbol": "ONDO",
+   "pair": "ONDOUSDT",
+   "price": 0.1564,
+   "close": 0.1573,
+   "close_date": "2026-12-22",
+   "sma50": 0.2756820000000012,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.2669,
+      "level_out": 0.1478
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.4161,
+      "level_out": 0.1478
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.5877,
+      "level_out": 0.1478
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 19,
+     "closed": 19,
+     "wins": 3,
+     "eur": -222.02,
+     "stake": 19000.0
+    },
+    "rupturas": {
+     "n": 17,
+     "closed": 17,
+     "wins": 6,
+     "eur": -220.13,
+     "stake": 5666.67
+    },
+    "zona4h": {
+     "n": 47,
+     "closed": 47,
+     "wins": 11,
+     "eur": -408.13,
+     "stake": 47000.0
+    }
+   },
+   "bt": {
+    "from": "2025-07-20",
+    "days": 621,
+    "bh": 0.14,
+    "media50": {
+     "mult": 0.61,
+     "dd": -54.0
+    },
+    "rupturas": {
+     "mult": 0.74,
+     "dd": -33.9
+    },
+    "zona4h": {
+     "n": 47,
+     "win": 23,
+     "avgR": -1.32,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "PUMP",
+   "pair": "PUMPUSDT",
+   "price": 0.002594,
+   "close": 0.002629,
+   "close_date": "2026-12-22",
+   "sma50": 0.002822860000000001,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": true,
+      "level_in": 0.002902,
+      "level_out": 0.002307
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.004326,
+      "level_out": 0.002203
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.006521,
+      "level_out": 0.002203
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 13,
+     "closed": 13,
+     "wins": 1,
+     "eur": 841.08,
+     "stake": 13000.0
+    },
+    "rupturas": {
+     "n": 12,
+     "closed": 11,
+     "wins": 4,
+     "eur": 647.02,
+     "stake": 4000.0
+    },
+    "zona4h": {
+     "n": 39,
+     "closed": 39,
+     "wins": 15,
+     "eur": -83.75,
+     "stake": 39000.0
+    }
+   },
+   "bt": {
+    "from": "2025-12-20",
+    "days": 468,
+    "bh": 1.3,
+    "media50": {
+     "mult": 1.11,
+     "dd": -57.1
+    },
+    "rupturas": {
+     "mult": 1.3,
+     "dd": -43.8
+    },
+    "zona4h": {
+     "n": 39,
+     "win": 38,
+     "avgR": -0.38,
+     "from": "2025-09-11"
+    }
+   }
+  },
+  {
+   "symbol": "MEME",
+   "pair": "MEMEUSDT",
+   "price": 0.000369,
+   "close": 0.00038,
+   "close_date": "2026-12-22",
+   "sma50": 0.00035208000000001974,
+   "media50": {
+    "on": true,
+    "since": "2026-12-23T00:00:00Z"
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.000459,
+      "level_out": 0.000314
+     },
+     {
+      "n": 55,
+      "on": true,
+      "level_in": 0.000605,
+      "level_out": 0.000276
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.00065,
+      "level_out": 0.000276
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [
+     {
+      "zone_ts": "2026-12-22T16:00:00Z",
+      "top": 0.000351,
+      "bot": 0.000343,
+      "mid": 0.000347,
+      "target": 0.00036300000000000004,
+      "width": 2.33
+     }
+    ],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 43,
+     "closed": 42,
+     "wins": 4,
+     "eur": -2926.64,
+     "stake": 43000.0
+    },
+    "rupturas": {
+     "n": 34,
+     "closed": 33,
+     "wins": 4,
+     "eur": -1738.2,
+     "stake": 11333.33
+    },
+    "zona4h": {
+     "n": 38,
+     "closed": 38,
+     "wins": 16,
+     "eur": 241.64,
+     "stake": 38000.0
+    }
+   },
+   "bt": {
+    "from": "2024-02-11",
+    "days": 1146,
+    "bh": 0.01,
+    "media50": {
+     "mult": 0.04,
+     "dd": -98.0
+    },
+    "rupturas": {
+     "mult": 0.14,
+     "dd": -91.4
+    },
+    "zona4h": {
+     "n": 38,
+     "win": 42,
+     "avgR": 0.05,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
    "symbol": "LINK",
    "pair": "LINKUSDT",
-   "price": 7.829,
+   "price": 7.692,
    "close": 7.878,
    "close_date": "2026-12-22",
    "sma50": 8.745900000000008,
@@ -2084,845 +2157,9 @@
    }
   },
   {
-   "symbol": "ALGO",
-   "pair": "ALGOUSDT",
-   "price": 0.1107,
-   "close": 0.1099,
-   "close_date": "2026-12-22",
-   "sma50": 0.0911280000000009,
-   "media50": {
-    "on": true,
-    "since": "2026-12-04T00:00:00Z"
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.131,
-      "level_out": 0.091
-     },
-     {
-      "n": 55,
-      "on": true,
-      "level_in": 0.131,
-      "level_out": 0.0778
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.136,
-      "level_out": 0.0733
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [
-     {
-      "zone_ts": "2026-12-03T08:00:00Z",
-      "top": 0.0859,
-      "bot": 0.0807,
-      "mid": 0.0833,
-      "target": 0.09370000000000002,
-      "width": 6.44
-     },
-     {
-      "zone_ts": "2026-12-22T12:00:00Z",
-      "top": 0.1013,
-      "bot": 0.0976,
-      "mid": 0.09945000000000001,
-      "target": 0.10685,
-      "width": 3.79
-     }
-    ],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 61,
-     "closed": 60,
-     "wins": 9,
-     "eur": 1244.03,
-     "stake": 61000.0
-    },
-    "rupturas": {
-     "n": 54,
-     "closed": 53,
-     "wins": 20,
-     "eur": 1441.82,
-     "stake": 18000.0
-    },
-    "zona4h": {
-     "n": 49,
-     "closed": 49,
-     "wins": 22,
-     "eur": 346.42,
-     "stake": 49000.0
-    }
-   },
-   "bt": {
-    "from": "2021-10-11",
-    "days": 1999,
-    "bh": 0.05,
-    "media50": {
-     "mult": 0.62,
-     "dd": -72.4
-    },
-    "rupturas": {
-     "mult": 1.24,
-     "dd": -58.1
-    },
-    "zona4h": {
-     "n": 49,
-     "win": 45,
-     "avgR": 0.35,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "PUMP",
-   "pair": "PUMPUSDT",
-   "price": 0.002606,
-   "close": 0.002629,
-   "close_date": "2026-12-22",
-   "sma50": 0.002822860000000001,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": true,
-      "level_in": 0.002902,
-      "level_out": 0.002307
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.004326,
-      "level_out": 0.002203
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.006521,
-      "level_out": 0.002203
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 13,
-     "closed": 13,
-     "wins": 1,
-     "eur": 841.08,
-     "stake": 13000.0
-    },
-    "rupturas": {
-     "n": 12,
-     "closed": 11,
-     "wins": 4,
-     "eur": 648.4,
-     "stake": 4000.0
-    },
-    "zona4h": {
-     "n": 39,
-     "closed": 39,
-     "wins": 15,
-     "eur": -83.75,
-     "stake": 39000.0
-    }
-   },
-   "bt": {
-    "from": "2025-12-20",
-    "days": 468,
-    "bh": 1.3,
-    "media50": {
-     "mult": 1.11,
-     "dd": -57.1
-    },
-    "rupturas": {
-     "mult": 1.3,
-     "dd": -43.8
-    },
-    "zona4h": {
-     "n": 39,
-     "win": 38,
-     "avgR": -0.38,
-     "from": "2025-09-11"
-    }
-   }
-  },
-  {
-   "symbol": "AVAX",
-   "pair": "AVAXUSDT",
-   "price": 5.78,
-   "close": 5.82,
-   "close_date": "2026-12-22",
-   "sma50": 6.703419999999985,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 6.239,
-      "level_out": 5.502
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 8.738,
-      "level_out": 5.357
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 11.608,
-      "level_out": 5.357
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 69,
-     "closed": 69,
-     "wins": 15,
-     "eur": 2281.57,
-     "stake": 69000.0
-    },
-    "rupturas": {
-     "n": 55,
-     "closed": 55,
-     "wins": 20,
-     "eur": 2516.43,
-     "stake": 18333.33
-    },
-    "zona4h": {
-     "n": 35,
-     "closed": 35,
-     "wins": 11,
-     "eur": -82.27,
-     "stake": 35000.0
-    }
-   },
-   "bt": {
-    "from": "2021-10-11",
-    "days": 1999,
-    "bh": 0.1,
-    "media50": {
-     "mult": 1.24,
-     "dd": -77.2
-    },
-    "rupturas": {
-     "mult": 2.26,
-     "dd": -57.4
-    },
-    "zona4h": {
-     "n": 35,
-     "win": 31,
-     "avgR": -0.41,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "MEME",
-   "pair": "MEMEUSDT",
-   "price": 0.000366,
-   "close": 0.00038,
-   "close_date": "2026-12-22",
-   "sma50": 0.00035208000000001974,
-   "media50": {
-    "on": true,
-    "since": "2026-12-23T00:00:00Z"
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.000459,
-      "level_out": 0.000314
-     },
-     {
-      "n": 55,
-      "on": true,
-      "level_in": 0.000605,
-      "level_out": 0.000276
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.00065,
-      "level_out": 0.000276
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [
-     {
-      "zone_ts": "2026-12-22T16:00:00Z",
-      "top": 0.000351,
-      "bot": 0.000343,
-      "mid": 0.000347,
-      "target": 0.00036300000000000004,
-      "width": 2.33
-     }
-    ],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 43,
-     "closed": 42,
-     "wins": 4,
-     "eur": -2926.64,
-     "stake": 43000.0
-    },
-    "rupturas": {
-     "n": 34,
-     "closed": 33,
-     "wins": 4,
-     "eur": -1739.86,
-     "stake": 11333.33
-    },
-    "zona4h": {
-     "n": 38,
-     "closed": 38,
-     "wins": 16,
-     "eur": 241.64,
-     "stake": 38000.0
-    }
-   },
-   "bt": {
-    "from": "2024-02-11",
-    "days": 1146,
-    "bh": 0.01,
-    "media50": {
-     "mult": 0.04,
-     "dd": -98.0
-    },
-    "rupturas": {
-     "mult": 0.14,
-     "dd": -91.4
-    },
-    "zona4h": {
-     "n": 38,
-     "win": 42,
-     "avgR": 0.05,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "BCH",
-   "pair": "BCHUSDT",
-   "price": 183.5,
-   "close": 185.0,
-   "close_date": "2026-12-22",
-   "sma50": 205.97599999999994,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 207.7,
-      "level_out": 175.7
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 294.1,
-      "level_out": 158.0
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 345.1,
-      "level_out": 158.0
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 89,
-     "closed": 89,
-     "wins": 10,
-     "eur": -680.41,
-     "stake": 89000.0
-    },
-    "rupturas": {
-     "n": 63,
-     "closed": 63,
-     "wins": 22,
-     "eur": 474.18,
-     "stake": 21000.0
-    },
-    "zona4h": {
-     "n": 36,
-     "closed": 36,
-     "wins": 10,
-     "eur": -410.01,
-     "stake": 36000.0
-    }
-   },
-   "bt": {
-    "from": "2021-10-11",
-    "days": 1999,
-    "bh": 0.3,
-    "media50": {
-     "mult": 0.31,
-     "dd": -69.7
-    },
-    "rupturas": {
-     "mult": 1.25,
-     "dd": -48.8
-    },
-    "zona4h": {
-     "n": 36,
-     "win": 28,
-     "avgR": -0.84,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "BANK",
-   "pair": "BANKUSDT",
-   "price": 0.0137,
-   "close": 0.0137,
-   "close_date": "2026-12-22",
-   "sma50": 0.015875999999999963,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.0137,
-      "level_out": 0.0098
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.0264,
-      "level_out": 0.0098
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.0389,
-      "level_out": 0.0098
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 14,
-     "closed": 14,
-     "wins": 1,
-     "eur": -551.08,
-     "stake": 14000.0
-    },
-    "rupturas": {
-     "n": 13,
-     "closed": 13,
-     "wins": 1,
-     "eur": 149.49,
-     "stake": 4333.33
-    },
-    "zona4h": {
-     "n": 36,
-     "closed": 36,
-     "wins": 15,
-     "eur": 29.78,
-     "stake": 36000.0
-    }
-   },
-   "bt": {
-    "from": "2026-02-21",
-    "days": 405,
-    "bh": 0.27,
-    "media50": {
-     "mult": 0.49,
-     "dd": -88.2
-    },
-    "rupturas": {
-     "mult": 0.73,
-     "dd": -83.9
-    },
-    "zona4h": {
-     "n": 36,
-     "win": 42,
-     "avgR": 0.17,
-     "from": "2025-11-13"
-    }
-   }
-  },
-  {
-   "symbol": "AAVE",
-   "pair": "AAVEUSDT",
-   "price": 92.61,
-   "close": 92.79,
-   "close_date": "2026-12-22",
-   "sma50": 100.8837999999999,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 96.61,
-      "level_out": 85.83
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 134.64,
-      "level_out": 76.43
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 184.08,
-      "level_out": 76.43
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 59,
-     "closed": 59,
-     "wins": 17,
-     "eur": 1135.37,
-     "stake": 59000.0
-    },
-    "rupturas": {
-     "n": 66,
-     "closed": 66,
-     "wins": 24,
-     "eur": 3.2,
-     "stake": 22000.0
-    },
-    "zona4h": {
-     "n": 34,
-     "closed": 34,
-     "wins": 10,
-     "eur": -244.46,
-     "stake": 34000.0
-    }
-   },
-   "bt": {
-    "from": "2021-10-11",
-    "days": 1999,
-    "bh": 0.32,
-    "media50": {
-     "mult": 2.05,
-     "dd": -55.3
-    },
-    "rupturas": {
-     "mult": 0.8,
-     "dd": -59.9
-    },
-    "zona4h": {
-     "n": 34,
-     "win": 29,
-     "avgR": -0.52,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "XPL",
-   "pair": "XPLUSDT",
-   "price": 0.02426,
-   "close": 0.02425,
-   "close_date": "2026-12-22",
-   "sma50": 0.0399567999999996,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.04574,
-      "level_out": 0.02318
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.08134,
-      "level_out": 0.02318
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.11467,
-      "level_out": 0.02318
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 14,
-     "closed": 14,
-     "wins": 2,
-     "eur": -698.49,
-     "stake": 14000.0
-    },
-    "rupturas": {
-     "n": 12,
-     "closed": 12,
-     "wins": 1,
-     "eur": -754.96,
-     "stake": 4000.0
-    },
-    "zona4h": {
-     "n": 27,
-     "closed": 27,
-     "wins": 12,
-     "eur": -82.95,
-     "stake": 27000.0
-    }
-   },
-   "bt": {
-    "from": "2026-01-03",
-    "days": 454,
-    "bh": 0.12,
-    "media50": {
-     "mult": 0.48,
-     "dd": -56.4
-    },
-    "rupturas": {
-     "mult": 0.42,
-     "dd": -58.6
-    },
-    "zona4h": {
-     "n": 27,
-     "win": 44,
-     "avgR": 0.46,
-     "from": "2025-09-25"
-    }
-   }
-  },
-  {
-   "symbol": "FET",
-   "pair": "FETUSDT",
-   "price": 0.0814,
-   "close": 0.082,
-   "close_date": "2026-12-22",
-   "sma50": 0.11367400000000254,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.1176,
-      "level_out": 0.079
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.1667,
-      "level_out": 0.079
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.2546,
-      "level_out": 0.079
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 57,
-     "closed": 57,
-     "wins": 10,
-     "eur": 5388.58,
-     "stake": 57000.0
-    },
-    "rupturas": {
-     "n": 56,
-     "closed": 56,
-     "wins": 21,
-     "eur": 4327.17,
-     "stake": 18666.67
-    },
-    "zona4h": {
-     "n": 40,
-     "closed": 40,
-     "wins": 15,
-     "eur": -45.01,
-     "stake": 40000.0
-    }
-   },
-   "bt": {
-    "from": "2021-10-11",
-    "days": 1999,
-    "bh": 0.1,
-    "media50": {
-     "mult": 5.34,
-     "dd": -66.9
-    },
-    "rupturas": {
-     "mult": 4.7,
-     "dd": -72.6
-    },
-    "zona4h": {
-     "n": 40,
-     "win": 38,
-     "avgR": -0.3,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "INJ",
-   "pair": "INJUSDT",
-   "price": 5.038,
-   "close": 5.046,
-   "close_date": "2026-12-22",
-   "sma50": 6.19570000000003,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 6.3,
-      "level_out": 4.621
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 8.297,
-      "level_out": 4.621
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 8.948,
-      "level_out": 4.621
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 77,
-     "closed": 77,
-     "wins": 12,
-     "eur": 2822.23,
-     "stake": 77000.0
-    },
-    "rupturas": {
-     "n": 67,
-     "closed": 67,
-     "wins": 24,
-     "eur": 2038.78,
-     "stake": 22333.33
-    },
-    "zona4h": {
-     "n": 56,
-     "closed": 56,
-     "wins": 19,
-     "eur": 146.36,
-     "stake": 56000.0
-    }
-   },
-   "bt": {
-    "from": "2021-10-11",
-    "days": 1999,
-    "bh": 0.45,
-    "media50": {
-     "mult": 1.2,
-     "dd": -81.0
-    },
-    "rupturas": {
-     "mult": 1.92,
-     "dd": -70.0
-    },
-    "zona4h": {
-     "n": 56,
-     "win": 34,
-     "avgR": -0.4,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
    "symbol": "TOWNS",
    "pair": "TOWNSUSDT",
-   "price": 0.000626,
+   "price": 0.000719,
    "close": 0.000639,
    "close_date": "2026-12-22",
    "sma50": 0.0008602199999999896,
@@ -3001,325 +2238,456 @@
    }
   },
   {
-   "symbol": "MMT",
-   "pair": "MMTUSDT",
-   "price": 0.1424,
-   "close": 0.1408,
+   "symbol": "AVAX",
+   "pair": "AVAXUSDT",
+   "price": 5.672,
+   "close": 5.82,
    "close_date": "2026-12-22",
-   "sma50": 0.1411179999999998,
+   "sma50": 6.703419999999985,
    "media50": {
     "on": false,
     "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 6.239,
+      "level_out": 5.502
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 8.738,
+      "level_out": 5.357
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 11.608,
+      "level_out": 5.357
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 69,
+     "closed": 69,
+     "wins": 15,
+     "eur": 2281.57,
+     "stake": 69000.0
+    },
+    "rupturas": {
+     "n": 55,
+     "closed": 55,
+     "wins": 20,
+     "eur": 2516.43,
+     "stake": 18333.33
+    },
+    "zona4h": {
+     "n": 35,
+     "closed": 35,
+     "wins": 11,
+     "eur": -82.27,
+     "stake": 35000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.1,
+    "media50": {
+     "mult": 1.24,
+     "dd": -77.2
+    },
+    "rupturas": {
+     "mult": 2.26,
+     "dd": -57.4
+    },
+    "zona4h": {
+     "n": 35,
+     "win": 31,
+     "avgR": -0.41,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "INIT",
+   "pair": "INITUSDT",
+   "price": 0.26157,
+   "close": 0.26903,
+   "close_date": "2026-12-22",
+   "sma50": 0.1402763999999993,
+   "media50": {
+    "on": true,
+    "since": "2026-12-09T00:00:00Z"
    },
    "rupturas": {
     "tramos": [
      {
       "n": 20,
       "on": true,
-      "level_in": 0.1647,
-      "level_out": 0.1058
+      "level_in": 0.33554,
+      "level_out": 0.15542
      },
      {
       "n": 55,
-      "on": false,
-      "level_in": 0.3215,
-      "level_out": 0.0957
+      "on": true,
+      "level_in": 0.33554,
+      "level_out": 0.08858
      },
      {
       "n": 100,
-      "on": false,
-      "level_in": 0.3215,
-      "level_out": 0.0957
+      "on": true,
+      "level_in": 0.33554,
+      "level_out": 0.08125
      }
     ]
    },
    "zona4h": {
     "pending": [],
-    "watch": [],
+    "watch": [
+     {
+      "zone_ts": "2026-12-14T12:00:00Z",
+      "top": 0.14215,
+      "bot": 0.12773,
+      "mid": 0.13494,
+      "target": 0.16377999999999998,
+      "width": 11.29
+     },
+     {
+      "zone_ts": "2026-12-17T00:00:00Z",
+      "top": 0.17678,
+      "bot": 0.16464,
+      "mid": 0.17071,
+      "target": 0.19498999999999997,
+      "width": 7.37
+     },
+     {
+      "zone_ts": "2026-12-17T08:00:00Z",
+      "top": 0.18946,
+      "bot": 0.18666,
+      "mid": 0.18806,
+      "target": 0.19366,
+      "width": 1.5
+     }
+    ],
     "open": []
    },
    "sim": {
     "media50": {
-     "n": 13,
-     "closed": 13,
-     "wins": 1,
-     "eur": -742.12,
-     "stake": 13000.0
+     "n": 19,
+     "closed": 18,
+     "wins": 2,
+     "eur": 483.18,
+     "stake": 19000.0
     },
     "rupturas": {
-     "n": 13,
-     "closed": 12,
-     "wins": 2,
-     "eur": -749.58,
-     "stake": 4333.33
+     "n": 19,
+     "closed": 16,
+     "wins": 4,
+     "eur": 170.15,
+     "stake": 6333.33
     },
     "zona4h": {
-     "n": 52,
-     "closed": 52,
-     "wins": 16,
-     "eur": -1448.32,
-     "stake": 52000.0
+     "n": 61,
+     "closed": 61,
+     "wins": 20,
+     "eur": -1354.59,
+     "stake": 61000.0
     }
    },
    "bt": {
-    "from": "2026-02-12",
-    "days": 414,
-    "bh": 1.02,
+    "from": "2025-08-02",
+    "days": 608,
+    "bh": 0.62,
     "media50": {
-     "mult": 0.54,
-     "dd": -67.7
+     "mult": 0.6,
+     "dd": -76.8
     },
     "rupturas": {
-     "mult": 0.4,
-     "dd": -68.7
+     "mult": 0.64,
+     "dd": -69.7
     },
     "zona4h": {
-     "n": 52,
-     "win": 31,
-     "avgR": -1.47,
-     "from": "2025-11-04"
+     "n": 61,
+     "win": 33,
+     "avgR": -1.27,
+     "from": "2025-08-10"
     }
    }
   },
   {
-   "symbol": "HBAR",
-   "pair": "HBARUSDT",
-   "price": 0.04634,
-   "close": 0.04649,
+   "symbol": "ALGO",
+   "pair": "ALGOUSDT",
+   "price": 0.1069,
+   "close": 0.1099,
    "close_date": "2026-12-22",
-   "sma50": 0.05395500000000044,
+   "sma50": 0.0911280000000009,
    "media50": {
-    "on": false,
-    "since": null
+    "on": true,
+    "since": "2026-12-04T00:00:00Z"
    },
    "rupturas": {
     "tramos": [
      {
       "n": 20,
       "on": false,
-      "level_in": 0.05329,
-      "level_out": 0.04447
+      "level_in": 0.131,
+      "level_out": 0.091
      },
      {
       "n": 55,
-      "on": false,
-      "level_in": 0.07271,
-      "level_out": 0.04404
+      "on": true,
+      "level_in": 0.131,
+      "level_out": 0.0778
      },
      {
       "n": 100,
       "on": false,
-      "level_in": 0.12205,
-      "level_out": 0.04404
+      "level_in": 0.136,
+      "level_out": 0.0733
      }
     ]
    },
    "zona4h": {
     "pending": [],
-    "watch": [],
+    "watch": [
+     {
+      "zone_ts": "2026-12-03T08:00:00Z",
+      "top": 0.0859,
+      "bot": 0.0807,
+      "mid": 0.0833,
+      "target": 0.09370000000000002,
+      "width": 6.44
+     },
+     {
+      "zone_ts": "2026-12-22T12:00:00Z",
+      "top": 0.1013,
+      "bot": 0.0976,
+      "mid": 0.09945000000000001,
+      "target": 0.10685,
+      "width": 3.79
+     },
+     {
+      "zone_ts": "2026-12-23T00:00:00Z",
+      "top": 0.1079,
+      "bot": 0.1067,
+      "mid": 0.1073,
+      "target": 0.10969999999999999,
+      "width": 1.12
+     }
+    ],
     "open": []
    },
    "sim": {
     "media50": {
-     "n": 57,
-     "closed": 57,
-     "wins": 10,
-     "eur": 4267.23,
-     "stake": 57000.0
+     "n": 61,
+     "closed": 60,
+     "wins": 9,
+     "eur": 1203.65,
+     "stake": 61000.0
     },
     "rupturas": {
-     "n": 55,
-     "closed": 55,
-     "wins": 19,
-     "eur": 2895.49,
-     "stake": 18333.33
+     "n": 54,
+     "closed": 53,
+     "wins": 20,
+     "eur": 1432.15,
+     "stake": 18000.0
     },
     "zona4h": {
-     "n": 17,
-     "closed": 17,
-     "wins": 3,
-     "eur": -292.32,
-     "stake": 17000.0
+     "n": 49,
+     "closed": 49,
+     "wins": 22,
+     "eur": 346.42,
+     "stake": 49000.0
     }
    },
    "bt": {
     "from": "2021-10-11",
     "days": 1999,
-    "bh": 0.13,
-    "media50": {
-     "mult": 1.65,
-     "dd": -74.2
-    },
-    "rupturas": {
-     "mult": 1.75,
-     "dd": -59.2
-    },
-    "zona4h": {
-     "n": 17,
-     "win": 18,
-     "avgR": -0.99,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "QNT",
-   "pair": "QNTUSDT",
-   "price": 123.07,
-   "close": 124.17,
-   "close_date": "2026-12-22",
-   "sma50": 144.08879999999988,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 136.29,
-      "level_out": 111.3
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 204.15,
-      "level_out": 111.3
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 287.15,
-      "level_out": 111.3
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 65,
-     "closed": 65,
-     "wins": 11,
-     "eur": 1679.23,
-     "stake": 65000.0
-    },
-    "rupturas": {
-     "n": 56,
-     "closed": 56,
-     "wins": 21,
-     "eur": 1770.6,
-     "stake": 18666.67
-    },
-    "zona4h": {
-     "n": 37,
-     "closed": 37,
-     "wins": 14,
-     "eur": 357.58,
-     "stake": 37000.0
-    }
-   },
-   "bt": {
-    "from": "2021-11-06",
-    "days": 1973,
-    "bh": 0.45,
-    "media50": {
-     "mult": 2.09,
-     "dd": -70.4
-    },
-    "rupturas": {
-     "mult": 2.31,
-     "dd": -53.4
-    },
-    "zona4h": {
-     "n": 37,
-     "win": 38,
-     "avgR": -0.03,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "TRUMP",
-   "pair": "TRUMPUSDT",
-   "price": 0.759,
-   "close": 0.761,
-   "close_date": "2026-12-22",
-   "sma50": 0.8944999999999994,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.818,
-      "level_out": 0.729
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 1.705,
-      "level_out": 0.69
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 2.244,
-      "level_out": 0.69
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 14,
-     "closed": 14,
-     "wins": 1,
-     "eur": -856.66,
-     "stake": 14000.0
-    },
-    "rupturas": {
-     "n": 12,
-     "closed": 12,
-     "wins": 2,
-     "eur": -454.08,
-     "stake": 4000.0
-    },
-    "zona4h": {
-     "n": 23,
-     "closed": 23,
-     "wins": 7,
-     "eur": -216.84,
-     "stake": 23000.0
-    }
-   },
-   "bt": {
-    "from": "2025-04-29",
-    "days": 703,
     "bh": 0.05,
     "media50": {
-     "mult": 0.36,
-     "dd": -68.1
+     "mult": 0.62,
+     "dd": -72.4
     },
     "rupturas": {
-     "mult": 0.6,
-     "dd": -39.9
+     "mult": 1.24,
+     "dd": -58.1
     },
     "zona4h": {
-     "n": 23,
-     "win": 30,
-     "avgR": -0.36,
+     "n": 49,
+     "win": 45,
+     "avgR": 0.35,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "AAVE",
+   "pair": "AAVEUSDT",
+   "price": 90.99,
+   "close": 92.79,
+   "close_date": "2026-12-22",
+   "sma50": 100.8837999999999,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 96.61,
+      "level_out": 85.83
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 134.64,
+      "level_out": 76.43
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 184.08,
+      "level_out": 76.43
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 59,
+     "closed": 59,
+     "wins": 17,
+     "eur": 1135.37,
+     "stake": 59000.0
+    },
+    "rupturas": {
+     "n": 66,
+     "closed": 66,
+     "wins": 24,
+     "eur": 3.2,
+     "stake": 22000.0
+    },
+    "zona4h": {
+     "n": 34,
+     "closed": 34,
+     "wins": 10,
+     "eur": -244.46,
+     "stake": 34000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.32,
+    "media50": {
+     "mult": 2.05,
+     "dd": -55.3
+    },
+    "rupturas": {
+     "mult": 0.8,
+     "dd": -59.9
+    },
+    "zona4h": {
+     "n": 34,
+     "win": 29,
+     "avgR": -0.52,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "BMT",
+   "pair": "BMTUSDT",
+   "price": 0.01426,
+   "close": 0.01545,
+   "close_date": "2026-12-22",
+   "sma50": 0.017720200000000033,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.01568,
+      "level_out": 0.01243
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.02873,
+      "level_out": 0.01187
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.03786,
+      "level_out": 0.01187
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 20,
+     "closed": 20,
+     "wins": 2,
+     "eur": -1276.26,
+     "stake": 20000.0
+    },
+    "rupturas": {
+     "n": 15,
+     "closed": 15,
+     "wins": 2,
+     "eur": -599.11,
+     "stake": 5000.0
+    },
+    "zona4h": {
+     "n": 26,
+     "closed": 26,
+     "wins": 9,
+     "eur": -426.03,
+     "stake": 26000.0
+    }
+   },
+   "bt": {
+    "from": "2025-06-26",
+    "days": 645,
+    "bh": 0.09,
+    "media50": {
+     "mult": 0.32,
+     "dd": -78.1
+    },
+    "rupturas": {
+     "mult": 0.42,
+     "dd": -63.0
+    },
+    "zona4h": {
+     "n": 26,
+     "win": 35,
+     "avgR": -1.66,
      "from": "2025-08-10"
     }
    }
@@ -3327,7 +2695,7 @@
   {
    "symbol": "ARB",
    "pair": "ARBUSDT",
-   "price": 0.108,
+   "price": 0.1058,
    "close": 0.1081,
    "close_date": "2026-12-22",
    "sma50": 0.12187799999999972,
@@ -3406,12 +2774,12 @@
    }
   },
   {
-   "symbol": "GTC",
-   "pair": "GTCUSDT",
-   "price": 0.10014,
-   "close": 0.102,
+   "symbol": "INJ",
+   "pair": "INJUSDT",
+   "price": 4.98,
+   "close": 5.046,
    "close_date": "2026-12-22",
-   "sma50": 0.12592820000000735,
+   "sma50": 6.19570000000003,
    "media50": {
     "on": false,
     "since": null
@@ -3421,20 +2789,20 @@
      {
       "n": 20,
       "on": false,
-      "level_in": 0.11514,
-      "level_out": 0.08595
+      "level_in": 6.3,
+      "level_out": 4.621
      },
      {
       "n": 55,
       "on": false,
-      "level_in": 0.23145,
-      "level_out": 0.08595
+      "level_in": 8.297,
+      "level_out": 4.621
      },
      {
       "n": 100,
       "on": false,
-      "level_in": 0.34191,
-      "level_out": 0.08595
+      "level_in": 8.948,
+      "level_out": 4.621
      }
     ]
    },
@@ -3445,43 +2813,772 @@
    },
    "sim": {
     "media50": {
-     "n": 62,
-     "closed": 62,
-     "wins": 13,
-     "eur": -614.28,
-     "stake": 62000.0
+     "n": 77,
+     "closed": 77,
+     "wins": 12,
+     "eur": 2822.23,
+     "stake": 77000.0
     },
     "rupturas": {
-     "n": 62,
-     "closed": 62,
-     "wins": 15,
-     "eur": -1827.91,
-     "stake": 20666.67
+     "n": 67,
+     "closed": 67,
+     "wins": 24,
+     "eur": 2038.78,
+     "stake": 22333.33
     },
     "zona4h": {
-     "n": 46,
-     "closed": 46,
-     "wins": 20,
-     "eur": 652.32,
-     "stake": 46000.0
+     "n": 56,
+     "closed": 56,
+     "wins": 19,
+     "eur": 146.36,
+     "stake": 56000.0
     }
    },
    "bt": {
     "from": "2021-10-11",
     "days": 1999,
-    "bh": 0.01,
+    "bh": 0.45,
     "media50": {
-     "mult": 0.27,
-     "dd": -94.4
+     "mult": 1.2,
+     "dd": -81.0
     },
     "rupturas": {
-     "mult": 0.07,
-     "dd": -96.6
+     "mult": 1.92,
+     "dd": -70.0
     },
     "zona4h": {
-     "n": 46,
-     "win": 43,
-     "avgR": 0.1,
+     "n": 56,
+     "win": 34,
+     "avgR": -0.4,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "QNT",
+   "pair": "QNTUSDT",
+   "price": 119.93,
+   "close": 124.17,
+   "close_date": "2026-12-22",
+   "sma50": 144.08879999999988,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 136.29,
+      "level_out": 111.3
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 204.15,
+      "level_out": 111.3
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 287.15,
+      "level_out": 111.3
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 65,
+     "closed": 65,
+     "wins": 11,
+     "eur": 1679.23,
+     "stake": 65000.0
+    },
+    "rupturas": {
+     "n": 56,
+     "closed": 56,
+     "wins": 21,
+     "eur": 1770.6,
+     "stake": 18666.67
+    },
+    "zona4h": {
+     "n": 37,
+     "closed": 37,
+     "wins": 14,
+     "eur": 357.58,
+     "stake": 37000.0
+    }
+   },
+   "bt": {
+    "from": "2021-11-06",
+    "days": 1973,
+    "bh": 0.45,
+    "media50": {
+     "mult": 2.09,
+     "dd": -70.4
+    },
+    "rupturas": {
+     "mult": 2.31,
+     "dd": -53.4
+    },
+    "zona4h": {
+     "n": 37,
+     "win": 38,
+     "avgR": -0.03,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "XPL",
+   "pair": "XPLUSDT",
+   "price": 0.02391,
+   "close": 0.02425,
+   "close_date": "2026-12-22",
+   "sma50": 0.0399567999999996,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.04574,
+      "level_out": 0.02318
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.08134,
+      "level_out": 0.02318
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.11467,
+      "level_out": 0.02318
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 14,
+     "closed": 14,
+     "wins": 2,
+     "eur": -698.49,
+     "stake": 14000.0
+    },
+    "rupturas": {
+     "n": 12,
+     "closed": 12,
+     "wins": 1,
+     "eur": -754.96,
+     "stake": 4000.0
+    },
+    "zona4h": {
+     "n": 27,
+     "closed": 27,
+     "wins": 12,
+     "eur": -82.95,
+     "stake": 27000.0
+    }
+   },
+   "bt": {
+    "from": "2026-01-03",
+    "days": 454,
+    "bh": 0.12,
+    "media50": {
+     "mult": 0.48,
+     "dd": -56.4
+    },
+    "rupturas": {
+     "mult": 0.42,
+     "dd": -58.6
+    },
+    "zona4h": {
+     "n": 27,
+     "win": 44,
+     "avgR": 0.46,
+     "from": "2025-09-25"
+    }
+   }
+  },
+  {
+   "symbol": "TRUMP",
+   "pair": "TRUMPUSDT",
+   "price": 0.776,
+   "close": 0.761,
+   "close_date": "2026-12-22",
+   "sma50": 0.8944999999999994,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.818,
+      "level_out": 0.729
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 1.705,
+      "level_out": 0.69
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 2.244,
+      "level_out": 0.69
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 14,
+     "closed": 14,
+     "wins": 1,
+     "eur": -856.66,
+     "stake": 14000.0
+    },
+    "rupturas": {
+     "n": 12,
+     "closed": 12,
+     "wins": 2,
+     "eur": -454.08,
+     "stake": 4000.0
+    },
+    "zona4h": {
+     "n": 23,
+     "closed": 23,
+     "wins": 7,
+     "eur": -216.84,
+     "stake": 23000.0
+    }
+   },
+   "bt": {
+    "from": "2025-04-29",
+    "days": 703,
+    "bh": 0.05,
+    "media50": {
+     "mult": 0.36,
+     "dd": -68.1
+    },
+    "rupturas": {
+     "mult": 0.6,
+     "dd": -39.9
+    },
+    "zona4h": {
+     "n": 23,
+     "win": 30,
+     "avgR": -0.36,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "SKY",
+   "pair": "SKYUSDT",
+   "price": 0.04321,
+   "close": 0.04466,
+   "close_date": "2026-12-22",
+   "sma50": 0.049345400000000005,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.04865,
+      "level_out": 0.04185
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.06815,
+      "level_out": 0.0401
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.09775,
+      "level_out": 0.0401
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 18,
+     "closed": 18,
+     "wins": 5,
+     "eur": -292.19,
+     "stake": 18000.0
+    },
+    "rupturas": {
+     "n": 15,
+     "closed": 15,
+     "wins": 6,
+     "eur": -103.2,
+     "stake": 5000.0
+    },
+    "zona4h": {
+     "n": 64,
+     "closed": 64,
+     "wins": 19,
+     "eur": -384.83,
+     "stake": 64000.0
+    }
+   },
+   "bt": {
+    "from": "2025-12-26",
+    "days": 462,
+    "bh": 0.64,
+    "media50": {
+     "mult": 0.65,
+     "dd": -34.6
+    },
+    "rupturas": {
+     "mult": 0.81,
+     "dd": -29.3
+    },
+    "zona4h": {
+     "n": 64,
+     "win": 30,
+     "avgR": -0.61,
+     "from": "2025-09-17"
+    }
+   }
+  },
+  {
+   "symbol": "FET",
+   "pair": "FETUSDT",
+   "price": 0.0799,
+   "close": 0.082,
+   "close_date": "2026-12-22",
+   "sma50": 0.11367400000000254,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.1176,
+      "level_out": 0.079
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.1667,
+      "level_out": 0.079
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.2546,
+      "level_out": 0.079
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 57,
+     "closed": 57,
+     "wins": 10,
+     "eur": 5388.58,
+     "stake": 57000.0
+    },
+    "rupturas": {
+     "n": 56,
+     "closed": 56,
+     "wins": 21,
+     "eur": 4327.17,
+     "stake": 18666.67
+    },
+    "zona4h": {
+     "n": 40,
+     "closed": 40,
+     "wins": 15,
+     "eur": -45.01,
+     "stake": 40000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.1,
+    "media50": {
+     "mult": 5.34,
+     "dd": -66.9
+    },
+    "rupturas": {
+     "mult": 4.7,
+     "dd": -72.6
+    },
+    "zona4h": {
+     "n": 40,
+     "win": 38,
+     "avgR": -0.3,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "BANK",
+   "pair": "BANKUSDT",
+   "price": 0.0126,
+   "close": 0.0137,
+   "close_date": "2026-12-22",
+   "sma50": 0.015875999999999963,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.0137,
+      "level_out": 0.0098
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.0264,
+      "level_out": 0.0098
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.0389,
+      "level_out": 0.0098
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 14,
+     "closed": 14,
+     "wins": 1,
+     "eur": -551.08,
+     "stake": 14000.0
+    },
+    "rupturas": {
+     "n": 13,
+     "closed": 13,
+     "wins": 1,
+     "eur": 149.49,
+     "stake": 4333.33
+    },
+    "zona4h": {
+     "n": 36,
+     "closed": 36,
+     "wins": 15,
+     "eur": 29.78,
+     "stake": 36000.0
+    }
+   },
+   "bt": {
+    "from": "2026-02-21",
+    "days": 405,
+    "bh": 0.27,
+    "media50": {
+     "mult": 0.49,
+     "dd": -88.2
+    },
+    "rupturas": {
+     "mult": 0.73,
+     "dd": -83.9
+    },
+    "zona4h": {
+     "n": 36,
+     "win": 42,
+     "avgR": 0.17,
+     "from": "2025-11-13"
+    }
+   }
+  },
+  {
+   "symbol": "HBAR",
+   "pair": "HBARUSDT",
+   "price": 0.04515,
+   "close": 0.04649,
+   "close_date": "2026-12-22",
+   "sma50": 0.05395500000000044,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.05329,
+      "level_out": 0.04447
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.07271,
+      "level_out": 0.04404
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.12205,
+      "level_out": 0.04404
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 57,
+     "closed": 57,
+     "wins": 10,
+     "eur": 4267.23,
+     "stake": 57000.0
+    },
+    "rupturas": {
+     "n": 55,
+     "closed": 55,
+     "wins": 19,
+     "eur": 2895.49,
+     "stake": 18333.33
+    },
+    "zona4h": {
+     "n": 17,
+     "closed": 17,
+     "wins": 3,
+     "eur": -292.32,
+     "stake": 17000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.13,
+    "media50": {
+     "mult": 1.65,
+     "dd": -74.2
+    },
+    "rupturas": {
+     "mult": 1.75,
+     "dd": -59.2
+    },
+    "zona4h": {
+     "n": 17,
+     "win": 18,
+     "avgR": -0.99,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "MMT",
+   "pair": "MMTUSDT",
+   "price": 0.143,
+   "close": 0.1408,
+   "close_date": "2026-12-22",
+   "sma50": 0.1411179999999998,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": true,
+      "level_in": 0.1647,
+      "level_out": 0.1058
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.3215,
+      "level_out": 0.0957
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.3215,
+      "level_out": 0.0957
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 13,
+     "closed": 13,
+     "wins": 1,
+     "eur": -742.12,
+     "stake": 13000.0
+    },
+    "rupturas": {
+     "n": 13,
+     "closed": 12,
+     "wins": 2,
+     "eur": -748.26,
+     "stake": 4333.33
+    },
+    "zona4h": {
+     "n": 52,
+     "closed": 52,
+     "wins": 16,
+     "eur": -1448.32,
+     "stake": 52000.0
+    }
+   },
+   "bt": {
+    "from": "2026-02-12",
+    "days": 414,
+    "bh": 1.02,
+    "media50": {
+     "mult": 0.54,
+     "dd": -67.7
+    },
+    "rupturas": {
+     "mult": 0.4,
+     "dd": -68.7
+    },
+    "zona4h": {
+     "n": 52,
+     "win": 31,
+     "avgR": -1.47,
+     "from": "2025-11-04"
+    }
+   }
+  },
+  {
+   "symbol": "LAYER",
+   "pair": "LAYERUSDT",
+   "price": 0.0338,
+   "close": 0.0357,
+   "close_date": "2026-12-22",
+   "sma50": 0.041777999999999434,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.0391,
+      "level_out": 0.0332
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.0606,
+      "level_out": 0.0303
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.0847,
+      "level_out": 0.0303
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 13,
+     "closed": 13,
+     "wins": 3,
+     "eur": -59.57,
+     "stake": 13000.0
+    },
+    "rupturas": {
+     "n": 14,
+     "closed": 14,
+     "wins": 2,
+     "eur": -144.8,
+     "stake": 4666.67
+    },
+    "zona4h": {
+     "n": 22,
+     "closed": 22,
+     "wins": 9,
+     "eur": -126.37,
+     "stake": 22000.0
+    }
+   },
+   "bt": {
+    "from": "2025-05-22",
+    "days": 680,
+    "bh": 0.04,
+    "media50": {
+     "mult": 0.79,
+     "dd": -38.8
+    },
+    "rupturas": {
+     "mult": 0.65,
+     "dd": -41.4
+    },
+    "zona4h": {
+     "n": 22,
+     "win": 41,
+     "avgR": 0.15,
      "from": "2025-08-10"
     }
    }
@@ -3489,7 +3586,7 @@
   {
    "symbol": "XLM",
    "pair": "XLMUSDT",
-   "price": 0.115,
+   "price": 0.114,
    "close": 0.1156,
    "close_date": "2026-12-22",
    "sma50": 0.12988599999999997,
@@ -3568,35 +3665,35 @@
    }
   },
   {
-   "symbol": "币安人生",
-   "pair": "币安人生USDT",
-   "price": 0.5144,
-   "close": 0.5168,
+   "symbol": "WLFI",
+   "pair": "WLFIUSDT",
+   "price": 0.0074,
+   "close": 0.0064,
    "close_date": "2026-12-22",
-   "sma50": 0.4742059999999995,
+   "sma50": 0.026895999999999972,
    "media50": {
-    "on": true,
-    "since": "2026-12-15T00:00:00Z"
+    "on": false,
+    "since": null
    },
    "rupturas": {
     "tramos": [
      {
       "n": 20,
-      "on": true,
-      "level_in": 0.5168,
-      "level_out": 0.4719
+      "on": false,
+      "level_in": 0.0117,
+      "level_out": 0.0061
      },
      {
       "n": 55,
       "on": false,
-      "level_in": 0.5353,
-      "level_out": 0.4271
+      "level_in": 0.051,
+      "level_out": 0.0061
      },
      {
       "n": 100,
       "on": false,
-      "level_in": 0.6091,
-      "level_out": 0.4271
+      "level_in": 0.0591,
+      "level_out": 0.0061
      }
     ]
    },
@@ -3607,51 +3704,456 @@
    },
    "sim": {
     "media50": {
-     "n": 14,
-     "closed": 13,
+     "n": 12,
+     "closed": 12,
      "wins": 1,
-     "eur": 8648.37,
-     "stake": 14000.0
+     "eur": -256.84,
+     "stake": 12000.0
     },
     "rupturas": {
-     "n": 10,
+     "n": 9,
      "closed": 9,
-     "wins": 4,
-     "eur": 2767.47,
-     "stake": 3333.33
+     "wins": 1,
+     "eur": -224.73,
+     "stake": 3000.0
     },
     "zona4h": {
-     "n": 29,
-     "closed": 29,
-     "wins": 13,
-     "eur": 456.18,
-     "stake": 29000.0
+     "n": 18,
+     "closed": 18,
+     "wins": 12,
+     "eur": 268.62,
+     "stake": 18000.0
     }
    },
    "bt": {
-    "from": "2026-04-17",
-    "days": 350,
-    "bh": 1.49,
+    "from": "2025-12-10",
+    "days": 478,
+    "bh": 0.04,
     "media50": {
-     "mult": 1.36,
-     "dd": -46.8
+     "mult": 0.74,
+     "dd": -35.4
     },
     "rupturas": {
-     "mult": 1.2,
-     "dd": -43.5
+     "mult": 0.92,
+     "dd": -15.7
     },
     "zona4h": {
-     "n": 29,
-     "win": 45,
-     "avgR": 0.6,
-     "from": "2026-01-07"
+     "n": 18,
+     "win": 67,
+     "avgR": 1.82,
+     "from": "2025-09-01"
+    }
+   }
+  },
+  {
+   "symbol": "DASH",
+   "pair": "DASHUSDT",
+   "price": 28.91,
+   "close": 29.87,
+   "close_date": "2026-12-22",
+   "sma50": 34.955999999999825,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 32.18,
+      "level_out": 26.43
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 49.0,
+      "level_out": 26.43
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 71.84,
+      "level_out": 26.43
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 61,
+     "closed": 61,
+     "wins": 10,
+     "eur": -268.79,
+     "stake": 61000.0
+    },
+    "rupturas": {
+     "n": 64,
+     "closed": 64,
+     "wins": 19,
+     "eur": 15.95,
+     "stake": 21333.33
+    },
+    "zona4h": {
+     "n": 57,
+     "closed": 57,
+     "wins": 22,
+     "eur": 361.66,
+     "stake": 57000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.15,
+    "media50": {
+     "mult": 0.51,
+     "dd": -76.6
+    },
+    "rupturas": {
+     "mult": 0.69,
+     "dd": -71.6
+    },
+    "zona4h": {
+     "n": 57,
+     "win": 39,
+     "avgR": 0.06,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "ASTER",
+   "pair": "ASTERUSDT",
+   "price": 0.3997,
+   "close": 0.4036,
+   "close_date": "2026-12-22",
+   "sma50": 0.4963360000000001,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.4072,
+      "level_out": 0.3809
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.7043,
+      "level_out": 0.3409
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.767,
+      "level_out": 0.3409
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 11,
+     "closed": 11,
+     "wins": 1,
+     "eur": -280.24,
+     "stake": 11000.0
+    },
+    "rupturas": {
+     "n": 12,
+     "closed": 12,
+     "wins": 3,
+     "eur": -287.22,
+     "stake": 4000.0
+    },
+    "zona4h": {
+     "n": 19,
+     "closed": 19,
+     "wins": 6,
+     "eur": -87.75,
+     "stake": 19000.0
+    }
+   },
+   "bt": {
+    "from": "2026-01-14",
+    "days": 443,
+    "bh": 0.53,
+    "media50": {
+     "mult": 0.74,
+     "dd": -40.3
+    },
+    "rupturas": {
+     "mult": 0.82,
+     "dd": -20.5
+    },
+    "zona4h": {
+     "n": 19,
+     "win": 32,
+     "avgR": -0.48,
+     "from": "2025-10-06"
+    }
+   }
+  },
+  {
+   "symbol": "BCH",
+   "pair": "BCHUSDT",
+   "price": 181.4,
+   "close": 185.0,
+   "close_date": "2026-12-22",
+   "sma50": 205.97599999999994,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 207.7,
+      "level_out": 175.7
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 294.1,
+      "level_out": 158.0
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 345.1,
+      "level_out": 158.0
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 89,
+     "closed": 89,
+     "wins": 10,
+     "eur": -680.41,
+     "stake": 89000.0
+    },
+    "rupturas": {
+     "n": 63,
+     "closed": 63,
+     "wins": 22,
+     "eur": 474.18,
+     "stake": 21000.0
+    },
+    "zona4h": {
+     "n": 36,
+     "closed": 36,
+     "wins": 10,
+     "eur": -410.01,
+     "stake": 36000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.3,
+    "media50": {
+     "mult": 0.31,
+     "dd": -69.7
+    },
+    "rupturas": {
+     "mult": 1.25,
+     "dd": -48.8
+    },
+    "zona4h": {
+     "n": 36,
+     "win": 28,
+     "avgR": -0.84,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "CHZ",
+   "pair": "CHZUSDT",
+   "price": 0.00637,
+   "close": 0.00637,
+   "close_date": "2026-12-22",
+   "sma50": 0.008671599999999696,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.00834,
+      "level_out": 0.00637
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.01256,
+      "level_out": 0.00637
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.01714,
+      "level_out": 0.00637
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 71,
+     "closed": 71,
+     "wins": 11,
+     "eur": -196.51,
+     "stake": 71000.0
+    },
+    "rupturas": {
+     "n": 65,
+     "closed": 65,
+     "wins": 20,
+     "eur": -997.44,
+     "stake": 21666.67
+    },
+    "zona4h": {
+     "n": 42,
+     "closed": 42,
+     "wins": 15,
+     "eur": -12.56,
+     "stake": 42000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.02,
+    "media50": {
+     "mult": 0.53,
+     "dd": -78.5
+    },
+    "rupturas": {
+     "mult": 0.29,
+     "dd": -77.7
+    },
+    "zona4h": {
+     "n": 42,
+     "win": 36,
+     "avgR": -0.26,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "RESOLV",
+   "pair": "RESOLVUSDT",
+   "price": 0.00801,
+   "close": 0.00797,
+   "close_date": "2026-12-22",
+   "sma50": 0.01225279999999984,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.01223,
+      "level_out": 0.00797
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.01554,
+      "level_out": 0.00797
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.02235,
+      "level_out": 0.00797
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 19,
+     "closed": 19,
+     "wins": 2,
+     "eur": -1412.06,
+     "stake": 19000.0
+    },
+    "rupturas": {
+     "n": 14,
+     "closed": 14,
+     "wins": 1,
+     "eur": -798.39,
+     "stake": 4666.67
+    },
+    "zona4h": {
+     "n": 35,
+     "closed": 35,
+     "wins": 12,
+     "eur": -589.75,
+     "stake": 35000.0
+    }
+   },
+   "bt": {
+    "from": "2025-09-19",
+    "days": 560,
+    "bh": 0.06,
+    "media50": {
+     "mult": 0.27,
+     "dd": -88.5
+    },
+    "rupturas": {
+     "mult": 0.36,
+     "dd": -74.7
+    },
+    "zona4h": {
+     "n": 35,
+     "win": 34,
+     "avgR": -0.76,
+     "from": "2025-08-10"
     }
    }
   },
   {
    "symbol": "FRAX",
    "pair": "FRAXUSDT",
-   "price": 0.3839,
+   "price": 0.3499,
    "close": 0.3787,
    "close_date": "2026-12-22",
    "sma50": 0.21595799999999968,
@@ -3737,14 +4239,14 @@
      "n": 9,
      "closed": 8,
      "wins": 1,
-     "eur": -56.17,
+     "eur": -167.14,
      "stake": 9000.0
     },
     "rupturas": {
      "n": 11,
      "closed": 8,
      "wins": 0,
-     "eur": -73.76,
+     "eur": -179.86,
      "stake": 3666.67
     },
     "zona4h": {
@@ -3778,7 +4280,7 @@
   {
    "symbol": "EDEN",
    "pair": "EDENUSDT",
-   "price": 0.06189,
+   "price": 0.05876,
    "close": 0.06152,
    "close_date": "2026-12-22",
    "sma50": 0.05629300000000002,
@@ -3843,14 +4345,14 @@
      "n": 14,
      "closed": 13,
      "wins": 3,
-     "eur": -456.11,
+     "eur": -492.71,
      "stake": 14000.0
     },
     "rupturas": {
      "n": 12,
      "closed": 9,
      "wins": 2,
-     "eur": -377.45,
+     "eur": -414.05,
      "stake": 4000.0
     },
     "zona4h": {
@@ -3884,7 +4386,7 @@
   {
    "symbol": "FIL",
    "pair": "FILUSDT",
-   "price": 0.4564,
+   "price": 0.4432,
    "close": 0.4596,
    "close_date": "2026-12-22",
    "sma50": 0.5479739999999956,
@@ -3963,819 +4465,9 @@
    }
   },
   {
-   "symbol": "LAYER",
-   "pair": "LAYERUSDT",
-   "price": 0.0367,
-   "close": 0.0357,
-   "close_date": "2026-12-22",
-   "sma50": 0.041777999999999434,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.0391,
-      "level_out": 0.0332
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.0606,
-      "level_out": 0.0303
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.0847,
-      "level_out": 0.0303
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 13,
-     "closed": 13,
-     "wins": 3,
-     "eur": -59.57,
-     "stake": 13000.0
-    },
-    "rupturas": {
-     "n": 14,
-     "closed": 14,
-     "wins": 2,
-     "eur": -144.8,
-     "stake": 4666.67
-    },
-    "zona4h": {
-     "n": 22,
-     "closed": 22,
-     "wins": 9,
-     "eur": -126.37,
-     "stake": 22000.0
-    }
-   },
-   "bt": {
-    "from": "2025-05-22",
-    "days": 680,
-    "bh": 0.04,
-    "media50": {
-     "mult": 0.79,
-     "dd": -38.8
-    },
-    "rupturas": {
-     "mult": 0.65,
-     "dd": -41.4
-    },
-    "zona4h": {
-     "n": 22,
-     "win": 41,
-     "avgR": 0.15,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "NIL",
-   "pair": "NILUSDT",
-   "price": 0.03492,
-   "close": 0.03532,
-   "close_date": "2026-12-22",
-   "sma50": 0.04473619999999995,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.04245,
-      "level_out": 0.033
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.08154,
-      "level_out": 0.03258
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.12616,
-      "level_out": 0.03258
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 24,
-     "closed": 24,
-     "wins": 2,
-     "eur": -1049.22,
-     "stake": 24000.0
-    },
-    "rupturas": {
-     "n": 17,
-     "closed": 17,
-     "wins": 5,
-     "eur": -686.59,
-     "stake": 5666.67
-    },
-    "zona4h": {
-     "n": 58,
-     "closed": 58,
-     "wins": 18,
-     "eur": -883.6,
-     "stake": 58000.0
-    }
-   },
-   "bt": {
-    "from": "2025-07-02",
-    "days": 639,
-    "bh": 0.12,
-    "media50": {
-     "mult": 0.34,
-     "dd": -77.0
-    },
-    "rupturas": {
-     "mult": 0.46,
-     "dd": -65.7
-    },
-    "zona4h": {
-     "n": 58,
-     "win": 31,
-     "avgR": -1.44,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "DASH",
-   "pair": "DASHUSDT",
-   "price": 29.92,
-   "close": 29.87,
-   "close_date": "2026-12-22",
-   "sma50": 34.955999999999825,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 32.18,
-      "level_out": 26.43
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 49.0,
-      "level_out": 26.43
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 71.84,
-      "level_out": 26.43
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 61,
-     "closed": 61,
-     "wins": 10,
-     "eur": -268.79,
-     "stake": 61000.0
-    },
-    "rupturas": {
-     "n": 64,
-     "closed": 64,
-     "wins": 19,
-     "eur": 15.95,
-     "stake": 21333.33
-    },
-    "zona4h": {
-     "n": 57,
-     "closed": 57,
-     "wins": 22,
-     "eur": 361.66,
-     "stake": 57000.0
-    }
-   },
-   "bt": {
-    "from": "2021-10-11",
-    "days": 1999,
-    "bh": 0.15,
-    "media50": {
-     "mult": 0.51,
-     "dd": -76.6
-    },
-    "rupturas": {
-     "mult": 0.69,
-     "dd": -71.6
-    },
-    "zona4h": {
-     "n": 57,
-     "win": 39,
-     "avgR": 0.06,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "RESOLV",
-   "pair": "RESOLVUSDT",
-   "price": 0.00785,
-   "close": 0.00797,
-   "close_date": "2026-12-22",
-   "sma50": 0.01225279999999984,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.01223,
-      "level_out": 0.00797
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.01554,
-      "level_out": 0.00797
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.02235,
-      "level_out": 0.00797
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 19,
-     "closed": 19,
-     "wins": 2,
-     "eur": -1412.06,
-     "stake": 19000.0
-    },
-    "rupturas": {
-     "n": 14,
-     "closed": 14,
-     "wins": 1,
-     "eur": -798.39,
-     "stake": 4666.67
-    },
-    "zona4h": {
-     "n": 35,
-     "closed": 35,
-     "wins": 12,
-     "eur": -589.75,
-     "stake": 35000.0
-    }
-   },
-   "bt": {
-    "from": "2025-09-19",
-    "days": 560,
-    "bh": 0.06,
-    "media50": {
-     "mult": 0.27,
-     "dd": -88.5
-    },
-    "rupturas": {
-     "mult": 0.36,
-     "dd": -74.7
-    },
-    "zona4h": {
-     "n": 35,
-     "win": 34,
-     "avgR": -0.76,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "ZKC",
-   "pair": "ZKCUSDT",
-   "price": 0.01817,
-   "close": 0.01822,
-   "close_date": "2026-12-22",
-   "sma50": 0.02208840000000032,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.0201,
-      "level_out": 0.017
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.0321,
-      "level_out": 0.0164
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.0468,
-      "level_out": 0.0164
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 12,
-     "closed": 12,
-     "wins": 0,
-     "eur": -1122.14,
-     "stake": 12000.0
-    },
-    "rupturas": {
-     "n": 5,
-     "closed": 5,
-     "wins": 1,
-     "eur": -345.8,
-     "stake": 1666.67
-    },
-    "zona4h": {
-     "n": 14,
-     "closed": 14,
-     "wins": 2,
-     "eur": -360.81,
-     "stake": 14000.0
-    }
-   },
-   "bt": {
-    "from": "2025-12-24",
-    "days": 464,
-    "bh": 0.17,
-    "media50": {
-     "mult": 0.28,
-     "dd": -71.8
-    },
-    "rupturas": {
-     "mult": 0.67,
-     "dd": -32.8
-    },
-    "zona4h": {
-     "n": 14,
-     "win": 14,
-     "avgR": -2.51,
-     "from": "2025-09-15"
-    }
-   }
-  },
-  {
-   "symbol": "ASTER",
-   "pair": "ASTERUSDT",
-   "price": 0.4003,
-   "close": 0.4036,
-   "close_date": "2026-12-22",
-   "sma50": 0.4963360000000001,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.4072,
-      "level_out": 0.3809
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.7043,
-      "level_out": 0.3409
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.767,
-      "level_out": 0.3409
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 11,
-     "closed": 11,
-     "wins": 1,
-     "eur": -280.24,
-     "stake": 11000.0
-    },
-    "rupturas": {
-     "n": 12,
-     "closed": 12,
-     "wins": 3,
-     "eur": -287.22,
-     "stake": 4000.0
-    },
-    "zona4h": {
-     "n": 19,
-     "closed": 19,
-     "wins": 6,
-     "eur": -87.75,
-     "stake": 19000.0
-    }
-   },
-   "bt": {
-    "from": "2026-01-14",
-    "days": 443,
-    "bh": 0.53,
-    "media50": {
-     "mult": 0.74,
-     "dd": -40.3
-    },
-    "rupturas": {
-     "mult": 0.82,
-     "dd": -20.5
-    },
-    "zona4h": {
-     "n": 19,
-     "win": 32,
-     "avgR": -0.48,
-     "from": "2025-10-06"
-    }
-   }
-  },
-  {
-   "symbol": "OP",
-   "pair": "OPUSDT",
-   "price": 0.0641,
-   "close": 0.0646,
-   "close_date": "2026-12-22",
-   "sma50": 0.07508200000000204,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.0732,
-      "level_out": 0.0585
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.1205,
-      "level_out": 0.0585
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.1585,
-      "level_out": 0.0585
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 53,
-     "closed": 53,
-     "wins": 9,
-     "eur": 713.39,
-     "stake": 53000.0
-    },
-    "rupturas": {
-     "n": 47,
-     "closed": 47,
-     "wins": 14,
-     "eur": 606.08,
-     "stake": 15666.67
-    },
-    "zona4h": {
-     "n": 43,
-     "closed": 43,
-     "wins": 8,
-     "eur": -645.85,
-     "stake": 43000.0
-    }
-   },
-   "bt": {
-    "from": "2022-09-09",
-    "days": 1666,
-    "bh": 0.05,
-    "media50": {
-     "mult": 0.43,
-     "dd": -83.0
-    },
-    "rupturas": {
-     "mult": 0.99,
-     "dd": -66.7
-    },
-    "zona4h": {
-     "n": 43,
-     "win": 19,
-     "avgR": -1.59,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "SKY",
-   "pair": "SKYUSDT",
-   "price": 0.04429,
-   "close": 0.04466,
-   "close_date": "2026-12-22",
-   "sma50": 0.049345400000000005,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.04865,
-      "level_out": 0.04185
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.06815,
-      "level_out": 0.0401
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.09775,
-      "level_out": 0.0401
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 18,
-     "closed": 18,
-     "wins": 5,
-     "eur": -292.19,
-     "stake": 18000.0
-    },
-    "rupturas": {
-     "n": 15,
-     "closed": 15,
-     "wins": 6,
-     "eur": -103.2,
-     "stake": 5000.0
-    },
-    "zona4h": {
-     "n": 64,
-     "closed": 64,
-     "wins": 19,
-     "eur": -384.83,
-     "stake": 64000.0
-    }
-   },
-   "bt": {
-    "from": "2025-12-26",
-    "days": 462,
-    "bh": 0.64,
-    "media50": {
-     "mult": 0.65,
-     "dd": -34.6
-    },
-    "rupturas": {
-     "mult": 0.81,
-     "dd": -29.3
-    },
-    "zona4h": {
-     "n": 64,
-     "win": 30,
-     "avgR": -0.61,
-     "from": "2025-09-17"
-    }
-   }
-  },
-  {
-   "symbol": "POL",
-   "pair": "POLUSDT",
-   "price": 0.0568,
-   "close": 0.0571,
-   "close_date": "2026-12-22",
-   "sma50": 0.07335420000000024,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.06828,
-      "level_out": 0.05616
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.09615,
-      "level_out": 0.05616
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.12208,
-      "level_out": 0.05616
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 16,
-     "closed": 16,
-     "wins": 4,
-     "eur": 305.85,
-     "stake": 16000.0
-    },
-    "rupturas": {
-     "n": 21,
-     "closed": 21,
-     "wins": 8,
-     "eur": -172.14,
-     "stake": 7000.0
-    },
-    "zona4h": {
-     "n": 24,
-     "closed": 24,
-     "wins": 10,
-     "eur": 100.79,
-     "stake": 24000.0
-    }
-   },
-   "bt": {
-    "from": "2024-12-22",
-    "days": 831,
-    "bh": 0.12,
-    "media50": {
-     "mult": 1.06,
-     "dd": -50.5
-    },
-    "rupturas": {
-     "mult": 0.7,
-     "dd": -35.4
-    },
-    "zona4h": {
-     "n": 24,
-     "win": 42,
-     "avgR": 0.22,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "RENDER",
-   "pair": "RENDERUSDT",
-   "price": 1.026,
-   "close": 1.034,
-   "close_date": "2026-12-22",
-   "sma50": 1.271999999999997,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 1.238,
-      "level_out": 0.962
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 1.615,
-      "level_out": 0.962
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 2.141,
-      "level_out": 0.962
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 24,
-     "closed": 24,
-     "wins": 5,
-     "eur": 128.68,
-     "stake": 24000.0
-    },
-    "rupturas": {
-     "n": 29,
-     "closed": 29,
-     "wins": 9,
-     "eur": -570.1,
-     "stake": 9666.67
-    },
-    "zona4h": {
-     "n": 39,
-     "closed": 39,
-     "wins": 16,
-     "eur": -67.59,
-     "stake": 39000.0
-    }
-   },
-   "bt": {
-    "from": "2024-11-03",
-    "days": 880,
-    "bh": 0.22,
-    "media50": {
-     "mult": 1.3,
-     "dd": -41.7
-    },
-    "rupturas": {
-     "mult": 0.58,
-     "dd": -64.1
-    },
-    "zona4h": {
-     "n": 39,
-     "win": 41,
-     "avgR": -0.08,
-     "from": "2025-08-10"
-    }
-   }
-  },
-  {
    "symbol": "ATOM",
    "pair": "ATOMUSDT",
-   "price": 0.963,
+   "price": 0.956,
    "close": 0.965,
    "close_date": "2026-12-22",
    "sma50": 1.166520000000025,
@@ -4854,12 +4546,12 @@
    }
   },
   {
-   "symbol": "FF",
-   "pair": "FFUSDT",
-   "price": 0.04309,
-   "close": 0.04331,
+   "symbol": "ZKC",
+   "pair": "ZKCUSDT",
+   "price": 0.01758,
+   "close": 0.01822,
    "close_date": "2026-12-22",
-   "sma50": 0.07723039999999987,
+   "sma50": 0.02208840000000032,
    "media50": {
     "on": false,
     "since": null
@@ -4869,20 +4561,20 @@
      {
       "n": 20,
       "on": false,
-      "level_in": 0.08422,
-      "level_out": 0.03668
+      "level_in": 0.0201,
+      "level_out": 0.017
      },
      {
       "n": 55,
       "on": false,
-      "level_in": 0.1042,
-      "level_out": 0.03668
+      "level_in": 0.0321,
+      "level_out": 0.0164
      },
      {
       "n": 100,
       "on": false,
-      "level_in": 0.13906,
-      "level_out": 0.03668
+      "level_in": 0.0468,
+      "level_out": 0.0164
      }
     ]
    },
@@ -4893,54 +4585,54 @@
    },
    "sim": {
     "media50": {
-     "n": 11,
-     "closed": 11,
-     "wins": 1,
-     "eur": -73.53,
-     "stake": 11000.0
+     "n": 12,
+     "closed": 12,
+     "wins": 0,
+     "eur": -1122.14,
+     "stake": 12000.0
     },
     "rupturas": {
-     "n": 13,
-     "closed": 13,
-     "wins": 3,
-     "eur": -397.94,
-     "stake": 4333.33
+     "n": 5,
+     "closed": 5,
+     "wins": 1,
+     "eur": -345.8,
+     "stake": 1666.67
     },
     "zona4h": {
-     "n": 22,
-     "closed": 22,
-     "wins": 11,
-     "eur": 59.02,
-     "stake": 22000.0
+     "n": 14,
+     "closed": 14,
+     "wins": 2,
+     "eur": -360.81,
+     "stake": 14000.0
     }
    },
    "bt": {
-    "from": "2026-01-07",
-    "days": 450,
-    "bh": 0.46,
+    "from": "2025-12-24",
+    "days": 464,
+    "bh": 0.17,
     "media50": {
-     "mult": 0.79,
-     "dd": -50.7
+     "mult": 0.28,
+     "dd": -71.8
     },
     "rupturas": {
-     "mult": 0.61,
-     "dd": -55.9
+     "mult": 0.67,
+     "dd": -32.8
     },
     "zona4h": {
-     "n": 22,
-     "win": 50,
-     "avgR": 0.66,
-     "from": "2025-09-29"
+     "n": 14,
+     "win": 14,
+     "avgR": -2.51,
+     "from": "2025-09-15"
     }
    }
   },
   {
-   "symbol": "DOT",
-   "pair": "DOTUSDT",
-   "price": 0.557,
-   "close": 0.56,
+   "symbol": "OP",
+   "pair": "OPUSDT",
+   "price": 0.0626,
+   "close": 0.0646,
    "close_date": "2026-12-22",
-   "sma50": 0.6719599999999549,
+   "sma50": 0.07508200000000204,
    "media50": {
     "on": false,
     "since": null
@@ -4950,20 +4642,20 @@
      {
       "n": 20,
       "on": false,
-      "level_in": 0.64,
-      "level_out": 0.534
+      "level_in": 0.0732,
+      "level_out": 0.0585
      },
      {
       "n": 55,
       "on": false,
-      "level_in": 0.975,
-      "level_out": 0.508
+      "level_in": 0.1205,
+      "level_out": 0.0585
      },
      {
       "n": 100,
       "on": false,
-      "level_in": 1.268,
-      "level_out": 0.508
+      "level_in": 0.1585,
+      "level_out": 0.0585
      }
     ]
    },
@@ -4976,52 +4668,52 @@
     "media50": {
      "n": 53,
      "closed": 53,
-     "wins": 6,
-     "eur": -369.02,
+     "wins": 9,
+     "eur": 713.39,
      "stake": 53000.0
     },
     "rupturas": {
-     "n": 56,
-     "closed": 56,
-     "wins": 18,
-     "eur": -65.56,
-     "stake": 18666.67
+     "n": 47,
+     "closed": 47,
+     "wins": 14,
+     "eur": 606.08,
+     "stake": 15666.67
     },
     "zona4h": {
-     "n": 33,
-     "closed": 33,
-     "wins": 10,
-     "eur": -131.48,
-     "stake": 33000.0
+     "n": 43,
+     "closed": 43,
+     "wins": 8,
+     "eur": -645.85,
+     "stake": 43000.0
     }
    },
    "bt": {
-    "from": "2021-10-11",
-    "days": 1999,
-    "bh": 0.02,
+    "from": "2022-09-09",
+    "days": 1666,
+    "bh": 0.05,
     "media50": {
-     "mult": 0.47,
-     "dd": -83.8
+     "mult": 0.43,
+     "dd": -83.0
     },
     "rupturas": {
-     "mult": 0.62,
-     "dd": -62.9
+     "mult": 0.99,
+     "dd": -66.7
     },
     "zona4h": {
-     "n": 33,
-     "win": 30,
-     "avgR": -0.41,
+     "n": 43,
+     "win": 19,
+     "avgR": -1.59,
      "from": "2025-08-10"
     }
    }
   },
   {
-   "symbol": "STO",
-   "pair": "STOUSDT",
-   "price": 0.0166,
-   "close": 0.0166,
+   "symbol": "RENDER",
+   "pair": "RENDERUSDT",
+   "price": 1.005,
+   "close": 1.034,
    "close_date": "2026-12-22",
-   "sma50": 0.020915999999999997,
+   "sma50": 1.271999999999997,
    "media50": {
     "on": false,
     "since": null
@@ -5031,20 +4723,20 @@
      {
       "n": 20,
       "on": false,
-      "level_in": 0.0204,
-      "level_out": 0.0151
+      "level_in": 1.238,
+      "level_out": 0.962
      },
      {
       "n": 55,
       "on": false,
-      "level_in": 0.031,
-      "level_out": 0.0149
+      "level_in": 1.615,
+      "level_out": 0.962
      },
      {
       "n": 100,
       "on": false,
-      "level_in": 0.0464,
-      "level_out": 0.0149
+      "level_in": 2.141,
+      "level_out": 0.962
      }
     ]
    },
@@ -5055,132 +4747,51 @@
    },
    "sim": {
     "media50": {
-     "n": 16,
-     "closed": 16,
-     "wins": 4,
-     "eur": -296.28,
-     "stake": 16000.0
+     "n": 24,
+     "closed": 24,
+     "wins": 5,
+     "eur": 128.68,
+     "stake": 24000.0
     },
     "rupturas": {
-     "n": 16,
-     "closed": 16,
-     "wins": 3,
-     "eur": -233.64,
-     "stake": 5333.33
+     "n": 29,
+     "closed": 29,
+     "wins": 9,
+     "eur": -570.1,
+     "stake": 9666.67
     },
     "zona4h": {
      "n": 39,
      "closed": 39,
      "wins": 16,
-     "eur": -1036.69,
+     "eur": -67.59,
      "stake": 39000.0
     }
    },
    "bt": {
-    "from": "2025-08-10",
-    "days": 600,
-    "bh": 0.16,
+    "from": "2024-11-03",
+    "days": 880,
+    "bh": 0.22,
     "media50": {
-     "mult": 0.61,
-     "dd": -82.9
+     "mult": 1.3,
+     "dd": -41.7
     },
     "rupturas": {
-     "mult": 0.65,
-     "dd": -80.3
+     "mult": 0.58,
+     "dd": -64.1
     },
     "zona4h": {
      "n": 39,
      "win": 41,
-     "avgR": -0.51,
+     "avgR": -0.08,
      "from": "2025-08-10"
-    }
-   }
-  },
-  {
-   "symbol": "ENSO",
-   "pair": "ENSOUSDT",
-   "price": 0.327,
-   "close": 0.33,
-   "close_date": "2026-12-22",
-   "sma50": 0.37834000000000195,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.352,
-      "level_out": 0.299
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.6,
-      "level_out": 0.281
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 1.05,
-      "level_out": 0.281
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 11,
-     "closed": 11,
-     "wins": 3,
-     "eur": 428.47,
-     "stake": 11000.0
-    },
-    "rupturas": {
-     "n": 10,
-     "closed": 10,
-     "wins": 4,
-     "eur": -233.7,
-     "stake": 3333.33
-    },
-    "zona4h": {
-     "n": 33,
-     "closed": 33,
-     "wins": 12,
-     "eur": -328.4,
-     "stake": 33000.0
-    }
-   },
-   "bt": {
-    "from": "2026-01-22",
-    "days": 435,
-    "bh": 0.57,
-    "media50": {
-     "mult": 1.36,
-     "dd": -61.1
-    },
-    "rupturas": {
-     "mult": 0.84,
-     "dd": -58.8
-    },
-    "zona4h": {
-     "n": 33,
-     "win": 36,
-     "avgR": -0.42,
-     "from": "2025-10-14"
     }
    }
   },
   {
    "symbol": "ZRO",
    "pair": "ZROUSDT",
-   "price": 0.651,
+   "price": 0.621,
    "close": 0.661,
    "close_date": "2026-12-22",
    "sma50": 1.0847200000000048,
@@ -5259,12 +4870,12 @@
    }
   },
   {
-   "symbol": "ICP",
-   "pair": "ICPUSDT",
-   "price": 1.464,
-   "close": 1.478,
+   "symbol": "DOT",
+   "pair": "DOTUSDT",
+   "price": 0.549,
+   "close": 0.56,
    "close_date": "2026-12-22",
-   "sma50": 1.9397200000000112,
+   "sma50": 0.6719599999999549,
    "media50": {
     "on": false,
     "since": null
@@ -5274,20 +4885,20 @@
      {
       "n": 20,
       "on": false,
-      "level_in": 1.866,
-      "level_out": 1.365
+      "level_in": 0.64,
+      "level_out": 0.534
      },
      {
       "n": 55,
       "on": false,
-      "level_in": 2.589,
-      "level_out": 1.365
+      "level_in": 0.975,
+      "level_out": 0.508
      },
      {
       "n": 100,
       "on": false,
-      "level_in": 3.59,
-      "level_out": 1.365
+      "level_in": 1.268,
+      "level_out": 0.508
      }
     ]
    },
@@ -5298,54 +4909,54 @@
    },
    "sim": {
     "media50": {
-     "n": 60,
-     "closed": 60,
-     "wins": 8,
-     "eur": 979.31,
-     "stake": 60000.0
+     "n": 53,
+     "closed": 53,
+     "wins": 6,
+     "eur": -369.02,
+     "stake": 53000.0
     },
     "rupturas": {
-     "n": 57,
-     "closed": 57,
-     "wins": 15,
-     "eur": 123.47,
-     "stake": 19000.0
+     "n": 56,
+     "closed": 56,
+     "wins": 18,
+     "eur": -65.56,
+     "stake": 18666.67
     },
     "zona4h": {
-     "n": 42,
-     "closed": 42,
-     "wins": 16,
-     "eur": -177.39,
-     "stake": 42000.0
+     "n": 33,
+     "closed": 33,
+     "wins": 10,
+     "eur": -131.48,
+     "stake": 33000.0
     }
    },
    "bt": {
     "from": "2021-10-11",
     "days": 1999,
-    "bh": 0.03,
+    "bh": 0.02,
     "media50": {
-     "mult": 0.55,
-     "dd": -85.7
+     "mult": 0.47,
+     "dd": -83.8
     },
     "rupturas": {
-     "mult": 0.41,
-     "dd": -81.3
+     "mult": 0.62,
+     "dd": -62.9
     },
     "zona4h": {
-     "n": 42,
-     "win": 38,
-     "avgR": 0.03,
+     "n": 33,
+     "win": 30,
+     "avgR": -0.41,
      "from": "2025-08-10"
     }
    }
   },
   {
-   "symbol": "WLFI",
-   "pair": "WLFIUSDT",
-   "price": 0.0064,
-   "close": 0.0064,
+   "symbol": "POL",
+   "pair": "POLUSDT",
+   "price": 0.05695,
+   "close": 0.0571,
    "close_date": "2026-12-22",
-   "sma50": 0.026895999999999972,
+   "sma50": 0.07335420000000024,
    "media50": {
     "on": false,
     "since": null
@@ -5355,20 +4966,20 @@
      {
       "n": 20,
       "on": false,
-      "level_in": 0.0117,
-      "level_out": 0.0061
+      "level_in": 0.06828,
+      "level_out": 0.05616
      },
      {
       "n": 55,
       "on": false,
-      "level_in": 0.051,
-      "level_out": 0.0061
+      "level_in": 0.09615,
+      "level_out": 0.05616
      },
      {
       "n": 100,
       "on": false,
-      "level_in": 0.0591,
-      "level_out": 0.0061
+      "level_in": 0.12208,
+      "level_out": 0.05616
      }
     ]
    },
@@ -5379,51 +4990,238 @@
    },
    "sim": {
     "media50": {
-     "n": 12,
-     "closed": 12,
-     "wins": 1,
-     "eur": -256.84,
-     "stake": 12000.0
+     "n": 16,
+     "closed": 16,
+     "wins": 4,
+     "eur": 305.85,
+     "stake": 16000.0
     },
     "rupturas": {
-     "n": 9,
-     "closed": 9,
-     "wins": 1,
-     "eur": -224.73,
-     "stake": 3000.0
+     "n": 21,
+     "closed": 21,
+     "wins": 8,
+     "eur": -172.14,
+     "stake": 7000.0
     },
     "zona4h": {
-     "n": 18,
-     "closed": 18,
-     "wins": 12,
-     "eur": 268.62,
-     "stake": 18000.0
+     "n": 24,
+     "closed": 24,
+     "wins": 10,
+     "eur": 100.79,
+     "stake": 24000.0
     }
    },
    "bt": {
-    "from": "2025-12-10",
-    "days": 478,
-    "bh": 0.04,
+    "from": "2024-12-22",
+    "days": 831,
+    "bh": 0.12,
     "media50": {
-     "mult": 0.74,
-     "dd": -35.4
+     "mult": 1.06,
+     "dd": -50.5
     },
     "rupturas": {
-     "mult": 0.92,
-     "dd": -15.7
+     "mult": 0.7,
+     "dd": -35.4
     },
     "zona4h": {
-     "n": 18,
-     "win": 67,
-     "avgR": 1.82,
-     "from": "2025-09-01"
+     "n": 24,
+     "win": 42,
+     "avgR": 0.22,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "ALLO",
+   "pair": "ALLOUSDT",
+   "price": 0.1828,
+   "close": 0.1763,
+   "close_date": "2026-12-22",
+   "sma50": 0.13721799999999976,
+   "media50": {
+    "on": true,
+    "since": "2026-12-14T00:00:00Z"
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": true,
+      "level_in": 0.1883,
+      "level_out": 0.1398
+     },
+     {
+      "n": 55,
+      "on": true,
+      "level_in": 0.1883,
+      "level_out": 0.0915
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.3011,
+      "level_out": 0.0915
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [
+     {
+      "zone_ts": "2026-12-06T12:00:00Z",
+      "top": 0.0925,
+      "bot": 0.0909,
+      "mid": 0.0917,
+      "target": 0.09490000000000001,
+      "width": 1.76
+     },
+     {
+      "zone_ts": "2026-12-09T00:00:00Z",
+      "top": 0.1077,
+      "bot": 0.1064,
+      "mid": 0.10705,
+      "target": 0.10965000000000003,
+      "width": 1.22
+     },
+     {
+      "zone_ts": "2026-12-18T20:00:00Z",
+      "top": 0.1633,
+      "bot": 0.1584,
+      "mid": 0.16085,
+      "target": 0.17064999999999997,
+      "width": 3.09
+     }
+    ],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 10,
+     "closed": 9,
+     "wins": 3,
+     "eur": 457.73,
+     "stake": 10000.0
+    },
+    "rupturas": {
+     "n": 11,
+     "closed": 9,
+     "wins": 5,
+     "eur": 776.25,
+     "stake": 3666.67
+    },
+    "zona4h": {
+     "n": 42,
+     "closed": 42,
+     "wins": 15,
+     "eur": 1015.47,
+     "stake": 42000.0
+    }
+   },
+   "bt": {
+    "from": "2026-02-19",
+    "days": 407,
+    "bh": 1.87,
+    "media50": {
+     "mult": 1.42,
+     "dd": -56.9
+    },
+    "rupturas": {
+     "mult": 1.84,
+     "dd": -42.8
+    },
+    "zona4h": {
+     "n": 42,
+     "win": 36,
+     "avgR": -0.16,
+     "from": "2025-11-11"
+    }
+   }
+  },
+  {
+   "symbol": "ETHFI",
+   "pair": "ETHFIUSDT",
+   "price": 0.3398,
+   "close": 0.359,
+   "close_date": "2026-12-22",
+   "sma50": 0.45368000000000225,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.4424,
+      "level_out": 0.3301
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.6382,
+      "level_out": 0.3301
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.7853,
+      "level_out": 0.3301
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 30,
+     "closed": 30,
+     "wins": 5,
+     "eur": -888.71,
+     "stake": 30000.0
+    },
+    "rupturas": {
+     "n": 25,
+     "closed": 25,
+     "wins": 13,
+     "eur": 265.35,
+     "stake": 8333.33
+    },
+    "zona4h": {
+     "n": 54,
+     "closed": 54,
+     "wins": 19,
+     "eur": -271.78,
+     "stake": 54000.0
+    }
+   },
+   "bt": {
+    "from": "2024-06-26",
+    "days": 1010,
+    "bh": 0.11,
+    "media50": {
+     "mult": 0.42,
+     "dd": -74.9
+    },
+    "rupturas": {
+     "mult": 1.2,
+     "dd": -45.1
+    },
+    "zona4h": {
+     "n": 54,
+     "win": 35,
+     "avgR": -0.39,
+     "from": "2025-08-10"
     }
    }
   },
   {
    "symbol": "TIA",
    "pair": "TIAUSDT",
-   "price": 0.2396,
+   "price": 0.2352,
    "close": 0.2402,
    "close_date": "2026-12-22",
    "sma50": 0.31979199999999397,
@@ -5502,12 +5300,12 @@
    }
   },
   {
-   "symbol": "KAT",
-   "pair": "KATUSDT",
-   "price": 0.00229,
-   "close": 0.00233,
+   "symbol": "GTC",
+   "pair": "GTCUSDT",
+   "price": 0.09812,
+   "close": 0.102,
    "close_date": "2026-12-22",
-   "sma50": 0.0028312000000000025,
+   "sma50": 0.12592820000000735,
    "media50": {
     "on": false,
     "since": null
@@ -5517,20 +5315,20 @@
      {
       "n": 20,
       "on": false,
-      "level_in": 0.00273,
-      "level_out": 0.00212
+      "level_in": 0.11514,
+      "level_out": 0.08595
      },
      {
       "n": 55,
       "on": false,
-      "level_in": 0.00421,
-      "level_out": 0.00203
+      "level_in": 0.23145,
+      "level_out": 0.08595
      },
      {
       "n": 100,
       "on": false,
-      "level_in": 0.00524,
-      "level_out": 0.00203
+      "level_in": 0.34191,
+      "level_out": 0.08595
      }
     ]
    },
@@ -5541,124 +5339,43 @@
    },
    "sim": {
     "media50": {
-     "n": 6,
-     "closed": 6,
-     "wins": 1,
-     "eur": -244.88,
-     "stake": 6000.0
+     "n": 62,
+     "closed": 62,
+     "wins": 13,
+     "eur": -614.28,
+     "stake": 62000.0
     },
     "rupturas": {
-     "n": 3,
-     "closed": 3,
-     "wins": 0,
-     "eur": -258.5,
-     "stake": 1000.0
-    },
-    "zona4h": {
-     "n": 5,
-     "closed": 5,
-     "wins": 1,
-     "eur": -116.18,
-     "stake": 5000.0
-    }
-   },
-   "bt": {
-    "from": "2026-06-26",
-    "days": 280,
-    "bh": 0.55,
-    "media50": {
-     "mult": 0.82,
-     "dd": -29.6
-    },
-    "rupturas": {
-     "mult": 0.86,
-     "dd": -22.1
-    },
-    "zona4h": {
-     "n": 5,
-     "win": 20,
-     "avgR": -1.32,
-     "from": "2026-03-18"
-    }
-   }
-  },
-  {
-   "symbol": "CHZ",
-   "pair": "CHZUSDT",
-   "price": 0.00636,
-   "close": 0.00637,
-   "close_date": "2026-12-22",
-   "sma50": 0.008671599999999696,
-   "media50": {
-    "on": false,
-    "since": null
-   },
-   "rupturas": {
-    "tramos": [
-     {
-      "n": 20,
-      "on": false,
-      "level_in": 0.00834,
-      "level_out": 0.00637
-     },
-     {
-      "n": 55,
-      "on": false,
-      "level_in": 0.01256,
-      "level_out": 0.00637
-     },
-     {
-      "n": 100,
-      "on": false,
-      "level_in": 0.01714,
-      "level_out": 0.00637
-     }
-    ]
-   },
-   "zona4h": {
-    "pending": [],
-    "watch": [],
-    "open": []
-   },
-   "sim": {
-    "media50": {
-     "n": 71,
-     "closed": 71,
-     "wins": 11,
-     "eur": -196.51,
-     "stake": 71000.0
-    },
-    "rupturas": {
-     "n": 65,
-     "closed": 65,
-     "wins": 20,
-     "eur": -997.44,
-     "stake": 21666.67
-    },
-    "zona4h": {
-     "n": 42,
-     "closed": 42,
+     "n": 62,
+     "closed": 62,
      "wins": 15,
-     "eur": -12.56,
-     "stake": 42000.0
+     "eur": -1827.91,
+     "stake": 20666.67
+    },
+    "zona4h": {
+     "n": 46,
+     "closed": 46,
+     "wins": 20,
+     "eur": 652.32,
+     "stake": 46000.0
     }
    },
    "bt": {
     "from": "2021-10-11",
     "days": 1999,
-    "bh": 0.02,
+    "bh": 0.01,
     "media50": {
-     "mult": 0.53,
-     "dd": -78.5
+     "mult": 0.27,
+     "dd": -94.4
     },
     "rupturas": {
-     "mult": 0.29,
-     "dd": -77.7
+     "mult": 0.07,
+     "dd": -96.6
     },
     "zona4h": {
-     "n": 42,
-     "win": 36,
-     "avgR": -0.26,
+     "n": 46,
+     "win": 43,
+     "avgR": 0.1,
      "from": "2025-08-10"
     }
    }
@@ -5666,7 +5383,7 @@
   {
    "symbol": "GALA",
    "pair": "GALAUSDT",
-   "price": 0.000797,
+   "price": 0.000819,
    "close": 0.000805,
    "close_date": "2026-12-22",
    "sma50": 0.0012810000000003843,
@@ -5745,9 +5462,252 @@
    }
   },
   {
+   "symbol": "FF",
+   "pair": "FFUSDT",
+   "price": 0.04308,
+   "close": 0.04331,
+   "close_date": "2026-12-22",
+   "sma50": 0.07723039999999987,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 0.08422,
+      "level_out": 0.03668
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.1042,
+      "level_out": 0.03668
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.13906,
+      "level_out": 0.03668
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 11,
+     "closed": 11,
+     "wins": 1,
+     "eur": -73.53,
+     "stake": 11000.0
+    },
+    "rupturas": {
+     "n": 13,
+     "closed": 13,
+     "wins": 3,
+     "eur": -397.94,
+     "stake": 4333.33
+    },
+    "zona4h": {
+     "n": 22,
+     "closed": 22,
+     "wins": 11,
+     "eur": 59.02,
+     "stake": 22000.0
+    }
+   },
+   "bt": {
+    "from": "2026-01-07",
+    "days": 450,
+    "bh": 0.46,
+    "media50": {
+     "mult": 0.79,
+     "dd": -50.7
+    },
+    "rupturas": {
+     "mult": 0.61,
+     "dd": -55.9
+    },
+    "zona4h": {
+     "n": 22,
+     "win": 50,
+     "avgR": 0.66,
+     "from": "2025-09-29"
+    }
+   }
+  },
+  {
+   "symbol": "EGLD",
+   "pair": "EGLDUSDT",
+   "price": 2.437,
+   "close": 2.371,
+   "close_date": "2026-12-22",
+   "sma50": 2.387200000000289,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": true,
+      "level_in": 2.755,
+      "level_out": 1.778
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 3.415,
+      "level_out": 1.731
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 4.712,
+      "level_out": 1.731
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 41,
+     "closed": 41,
+     "wins": 8,
+     "eur": 1475.12,
+     "stake": 41000.0
+    },
+    "rupturas": {
+     "n": 52,
+     "closed": 51,
+     "wins": 21,
+     "eur": 767.3,
+     "stake": 17333.33
+    },
+    "zona4h": {
+     "n": 24,
+     "closed": 24,
+     "wins": 10,
+     "eur": 111.92,
+     "stake": 24000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.01,
+    "media50": {
+     "mult": 1.07,
+     "dd": -69.7
+    },
+    "rupturas": {
+     "mult": 1.15,
+     "dd": -57.1
+    },
+    "zona4h": {
+     "n": 24,
+     "win": 42,
+     "avgR": 0.12,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "ICP",
+   "pair": "ICPUSDT",
+   "price": 1.43,
+   "close": 1.478,
+   "close_date": "2026-12-22",
+   "sma50": 1.9397200000000112,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": false,
+      "level_in": 1.866,
+      "level_out": 1.365
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 2.589,
+      "level_out": 1.365
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 3.59,
+      "level_out": 1.365
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": []
+   },
+   "sim": {
+    "media50": {
+     "n": 60,
+     "closed": 60,
+     "wins": 8,
+     "eur": 979.31,
+     "stake": 60000.0
+    },
+    "rupturas": {
+     "n": 57,
+     "closed": 57,
+     "wins": 15,
+     "eur": 123.47,
+     "stake": 19000.0
+    },
+    "zona4h": {
+     "n": 42,
+     "closed": 42,
+     "wins": 16,
+     "eur": -177.39,
+     "stake": 42000.0
+    }
+   },
+   "bt": {
+    "from": "2021-10-11",
+    "days": 1999,
+    "bh": 0.03,
+    "media50": {
+     "mult": 0.55,
+     "dd": -85.7
+    },
+    "rupturas": {
+     "mult": 0.41,
+     "dd": -81.3
+    },
+    "zona4h": {
+     "n": 42,
+     "win": 38,
+     "avgR": 0.03,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
    "symbol": "EUL",
    "pair": "EULUSDT",
-   "price": 0.691,
+   "price": 0.685,
    "close": 0.699,
    "close_date": "2026-12-22",
    "sma50": 0.819939999999997,
@@ -5826,12 +5786,12 @@
    }
   },
   {
-   "symbol": "ZAMA",
-   "pair": "ZAMAUSDT",
-   "price": 0.0311,
-   "close": 0.03121,
+   "symbol": "APT",
+   "pair": "APTUSDT",
+   "price": 0.3414,
+   "close": 0.35,
    "close_date": "2026-12-22",
-   "sma50": 0.05107660000000005,
+   "sma50": 0.4181819999999806,
    "media50": {
     "on": false,
     "since": null
@@ -5841,20 +5801,20 @@
      {
       "n": 20,
       "on": false,
-      "level_in": 0.0536,
-      "level_out": 0.03057
+      "level_in": 0.3777,
+      "level_out": 0.3204
      },
      {
       "n": 55,
       "on": false,
-      "level_in": 0.07031,
-      "level_out": 0.03057
+      "level_in": 0.6518,
+      "level_out": 0.3155
      },
      {
       "n": 100,
       "on": false,
-      "level_in": 0.1017,
-      "level_out": 0.03057
+      "level_in": 0.9012,
+      "level_out": 0.3155
      }
     ]
    },
@@ -5865,44 +5825,147 @@
    },
    "sim": {
     "media50": {
-     "n": 14,
-     "closed": 14,
-     "wins": 6,
-     "eur": 491.81,
-     "stake": 14000.0
+     "n": 52,
+     "closed": 52,
+     "wins": 8,
+     "eur": 665.95,
+     "stake": 52000.0
     },
     "rupturas": {
-     "n": 8,
-     "closed": 8,
-     "wins": 4,
-     "eur": 918.99,
-     "stake": 2666.67
+     "n": 46,
+     "closed": 46,
+     "wins": 14,
+     "eur": 699.33,
+     "stake": 15333.33
     },
     "zona4h": {
-     "n": 59,
-     "closed": 59,
-     "wins": 20,
-     "eur": -117.85,
-     "stake": 59000.0
+     "n": 38,
+     "closed": 38,
+     "wins": 10,
+     "eur": -729.81,
+     "stake": 38000.0
     }
    },
    "bt": {
-    "from": "2026-05-13",
-    "days": 324,
-    "bh": 1.09,
+    "from": "2023-01-27",
+    "days": 1526,
+    "bh": 0.02,
     "media50": {
-     "mult": 1.26,
-     "dd": -40.8
+     "mult": 0.23,
+     "dd": -83.0
     },
     "rupturas": {
-     "mult": 1.98,
-     "dd": -32.0
+     "mult": 0.36,
+     "dd": -76.6
     },
     "zona4h": {
-     "n": 59,
-     "win": 34,
-     "avgR": -0.42,
-     "from": "2026-02-02"
+     "n": 38,
+     "win": 26,
+     "avgR": -2.53,
+     "from": "2025-08-10"
+    }
+   }
+  },
+  {
+   "symbol": "ARK",
+   "pair": "ARKUSDT",
+   "price": 0.1249,
+   "close": 0.1235,
+   "close_date": "2026-12-22",
+   "sma50": 0.130051999999999,
+   "media50": {
+    "on": false,
+    "since": null
+   },
+   "rupturas": {
+    "tramos": [
+     {
+      "n": 20,
+      "on": true,
+      "level_in": 0.1416,
+      "level_out": 0.1072
+     },
+     {
+      "n": 55,
+      "on": false,
+      "level_in": 0.1711,
+      "level_out": 0.093
+     },
+     {
+      "n": 100,
+      "on": false,
+      "level_in": 0.2614,
+      "level_out": 0.093
+     }
+    ]
+   },
+   "zona4h": {
+    "pending": [],
+    "watch": [],
+    "open": [
+     {
+      "zone_ts": "2026-12-15T16:00:00Z",
+      "top": 0.1514,
+      "bot": 0.1146,
+      "mid": 0.133,
+      "target": 0.20660000000000003,
+      "width": 32.11,
+      "kind": "zona4h",
+      "signal_ts": "2026-12-16T00:00:00Z",
+      "entry_ts": "2026-12-16T00:00:00Z",
+      "entry": 0.133,
+      "stop": 0.1146,
+      "weight": 1.0,
+      "open": true,
+      "symbol": "ARK",
+      "pair": "ARKUSDT",
+      "id": "zona4h|ARK|2026-12-15T16:00:00Z|2026-12-16T00:00:00Z",
+      "ret": -6.19,
+      "eur": -61.9,
+      "R": -0.45
+     }
+    ]
+   },
+   "sim": {
+    "media50": {
+     "n": 44,
+     "closed": 44,
+     "wins": 5,
+     "eur": -1150.41,
+     "stake": 44000.0
+    },
+    "rupturas": {
+     "n": 33,
+     "closed": 32,
+     "wins": 8,
+     "eur": 14.29,
+     "stake": 11000.0
+    },
+    "zona4h": {
+     "n": 31,
+     "closed": 30,
+     "wins": 13,
+     "eur": -59.12,
+     "stake": 31000.0
+    }
+   },
+   "bt": {
+    "from": "2023-12-31",
+    "days": 1188,
+    "bh": 0.13,
+    "media50": {
+     "mult": 0.35,
+     "dd": -77.8
+    },
+    "rupturas": {
+     "mult": 0.68,
+     "dd": -59.1
+    },
+    "zona4h": {
+     "n": 30,
+     "win": 43,
+     "avgR": -0.28,
+     "from": "2025-08-10"
     }
    }
   }
@@ -5920,8 +5983,8 @@
    "symbol": "HOME",
    "pair": "HOMEUSDT",
    "id": "rupturas|HOME|100|2026-12-23T00:00:00Z",
-   "ret": -0.1,
-   "eur": -0.33
+   "ret": -4.01,
+   "eur": -13.38
   },
   {
    "kind": "media50",
@@ -5934,8 +5997,8 @@
    "symbol": "MEME",
    "pair": "MEMEUSDT",
    "id": "media50|MEME||2026-12-23T00:00:00Z",
-   "ret": -0.1,
-   "eur": -1.0
+   "ret": 0.72,
+   "eur": 7.2
   },
   {
    "zone_ts": "2026-12-20T08:00:00Z",
@@ -6016,8 +6079,8 @@
    "symbol": "HOME",
    "pair": "HOMEUSDT",
    "id": "media50|HOME||2026-12-22T00:00:00Z",
-   "ret": 16.59,
-   "eur": 165.93,
+   "ret": 12.03,
+   "eur": 120.26,
    "entry_now": true
   },
   {
@@ -6031,8 +6094,8 @@
    "symbol": "HOME",
    "pair": "HOMEUSDT",
    "id": "rupturas|HOME|20|2026-12-22T00:00:00Z",
-   "ret": 16.59,
-   "eur": 55.31,
+   "ret": 12.03,
+   "eur": 40.09,
    "entry_now": true
   },
   {
@@ -6046,8 +6109,8 @@
    "symbol": "HOME",
    "pair": "HOMEUSDT",
    "id": "rupturas|HOME|55|2026-12-22T00:00:00Z",
-   "ret": 16.59,
-   "eur": 55.31,
+   "ret": 12.03,
+   "eur": 40.09,
    "entry_now": true
   },
   {
@@ -6084,8 +6147,8 @@
    "symbol": "FRAX",
    "pair": "FRAXUSDT",
    "id": "rupturas|FRAX|100|2026-12-22T00:00:00Z",
-   "ret": 13.78,
-   "eur": 45.94,
+   "ret": 3.7,
+   "eur": 12.32,
    "entry_now": true
   },
   {
@@ -6181,6 +6244,29 @@
    "R": 3.84
   },
   {
+   "zone_ts": "2026-12-20T04:00:00Z",
+   "top": 2.587,
+   "bot": 2.515,
+   "mid": 2.551,
+   "target": 2.6950000000000003,
+   "width": 2.86,
+   "kind": "zona4h",
+   "signal_ts": "2026-12-21T04:00:00Z",
+   "entry_ts": "2026-12-21T08:00:00Z",
+   "entry": 2.551,
+   "stop": 2.515,
+   "weight": 1.0,
+   "exit_ts": "2026-12-21T12:00:00Z",
+   "exit": 2.454,
+   "reason": "stop (cierre bajo la zona)",
+   "symbol": "EGLD",
+   "pair": "EGLDUSDT",
+   "id": "zona4h|EGLD|2026-12-20T04:00:00Z|2026-12-21T08:00:00Z",
+   "ret": -4.0,
+   "eur": -40.02,
+   "R": -2.84
+  },
+  {
    "zone_ts": "2026-12-20T12:00:00Z",
    "top": 0.31082,
    "bot": 0.30245,
@@ -6202,6 +6288,20 @@
    "ret": 5.26,
    "eur": 52.59,
    "R": 3.85
+  },
+  {
+   "kind": "rupturas",
+   "signal_ts": "2026-12-21T00:00:00Z",
+   "entry_ts": "2026-12-21T00:00:00Z",
+   "entry": 0.1884,
+   "weight": 0.3333333333333333,
+   "tramo": 55,
+   "open": true,
+   "symbol": "ALLO",
+   "pair": "ALLOUSDT",
+   "id": "rupturas|ALLO|55|2026-12-21T00:00:00Z",
+   "ret": -3.07,
+   "eur": -10.24
   },
   {
    "zone_ts": "2026-12-19T04:00:00Z",
@@ -6250,6 +6350,29 @@
    "R": 3.75
   },
   {
+   "zone_ts": "2026-12-20T08:00:00Z",
+   "top": 2.759,
+   "bot": 2.706,
+   "mid": 2.7325,
+   "target": 2.8385,
+   "width": 1.96,
+   "kind": "zona4h",
+   "signal_ts": "2026-12-20T16:00:00Z",
+   "entry_ts": "2026-12-20T16:00:00Z",
+   "entry": 2.7325,
+   "stop": 2.706,
+   "weight": 1.0,
+   "exit_ts": "2026-12-21T04:00:00Z",
+   "exit": 2.638,
+   "reason": "stop (cierre bajo la zona)",
+   "symbol": "EGLD",
+   "pair": "EGLDUSDT",
+   "id": "zona4h|EGLD|2026-12-20T08:00:00Z|2026-12-20T16:00:00Z",
+   "ret": -3.66,
+   "eur": -36.58,
+   "R": -3.77
+  },
+  {
    "zone_ts": "2026-12-19T04:00:00Z",
    "top": 4.07e-06,
    "bot": 3.98e-06,
@@ -6282,8 +6405,8 @@
    "symbol": "ENA",
    "pair": "ENAUSDT",
    "id": "media50|ENA||2026-12-20T00:00:00Z",
-   "ret": -5.99,
-   "eur": -59.91,
+   "ret": -6.92,
+   "eur": -69.22,
    "entry_now": true
   },
   {
@@ -6313,8 +6436,8 @@
    "symbol": "WLD",
    "pair": "WLDUSDT",
    "id": "rupturas|WLD|20|2026-12-20T00:00:00Z",
-   "ret": -1.79,
-   "eur": -5.95,
+   "ret": -4.33,
+   "eur": -14.45,
    "entry_now": true
   },
   {
@@ -6344,6 +6467,21 @@
    "kind": "rupturas",
    "signal_ts": "2026-12-20T00:00:00Z",
    "entry_ts": "2026-12-20T00:00:00Z",
+   "entry": 0.002878,
+   "weight": 0.3333333333333333,
+   "tramo": 20,
+   "open": true,
+   "symbol": "PUMP",
+   "pair": "PUMPUSDT",
+   "id": "rupturas|PUMP|20|2026-12-20T00:00:00Z",
+   "ret": -9.97,
+   "eur": -33.23,
+   "entry_now": true
+  },
+  {
+   "kind": "rupturas",
+   "signal_ts": "2026-12-20T00:00:00Z",
+   "entry_ts": "2026-12-20T00:00:00Z",
    "entry": 0.29155,
    "weight": 0.3333333333333333,
    "tramo": 55,
@@ -6351,8 +6489,8 @@
    "symbol": "INIT",
    "pair": "INITUSDT",
    "id": "rupturas|INIT|55|2026-12-20T00:00:00Z",
-   "ret": -6.5,
-   "eur": -21.67,
+   "ret": -10.38,
+   "eur": -34.61,
    "entry_now": true
   },
   {
@@ -6366,23 +6504,8 @@
    "symbol": "INIT",
    "pair": "INITUSDT",
    "id": "rupturas|INIT|100|2026-12-20T00:00:00Z",
-   "ret": -6.5,
-   "eur": -21.67,
-   "entry_now": true
-  },
-  {
-   "kind": "rupturas",
-   "signal_ts": "2026-12-20T00:00:00Z",
-   "entry_ts": "2026-12-20T00:00:00Z",
-   "entry": 0.002878,
-   "weight": 0.3333333333333333,
-   "tramo": 20,
-   "open": true,
-   "symbol": "PUMP",
-   "pair": "PUMPUSDT",
-   "id": "rupturas|PUMP|20|2026-12-20T00:00:00Z",
-   "ret": -9.55,
-   "eur": -31.84,
+   "ret": -10.38,
+   "eur": -34.61,
    "entry_now": true
   },
   {
@@ -6487,8 +6610,8 @@
    "symbol": "PEPE",
    "pair": "PEPEUSDT",
    "id": "media50|PEPE||2026-12-19T00:00:00Z",
-   "ret": -2.54,
-   "eur": -25.39,
+   "ret": -5.71,
+   "eur": -57.1,
    "entry_now": true
   },
   {
@@ -6518,8 +6641,8 @@
    "symbol": "MMT",
    "pair": "MMTUSDT",
    "id": "rupturas|MMT|20|2026-12-19T00:00:00Z",
-   "ret": -17.02,
-   "eur": -56.73,
+   "ret": -16.67,
+   "eur": -55.56,
    "entry_now": true
   },
   {
@@ -6544,6 +6667,21 @@
    "ret": -2.97,
    "eur": -29.7,
    "R": -1.39
+  },
+  {
+   "kind": "media50",
+   "signal_ts": "2026-12-19T00:00:00Z",
+   "entry_ts": "2026-12-19T00:00:00Z",
+   "entry": 2.513,
+   "weight": 1.0,
+   "exit_ts": "2026-12-22T00:00:00Z",
+   "exit": 2.377,
+   "reason": "señal de salida",
+   "symbol": "EGLD",
+   "pair": "EGLDUSDT",
+   "id": "media50|EGLD||2026-12-19T00:00:00Z",
+   "ret": -5.61,
+   "eur": -56.12
   },
   {
    "zone_ts": "2026-12-17T12:00:00Z",
@@ -6602,8 +6740,8 @@
    "symbol": "ENA",
    "pair": "ENAUSDT",
    "id": "rupturas|ENA|20|2026-12-18T00:00:00Z",
-   "ret": 3.48,
-   "eur": 11.61,
+   "ret": 2.46,
+   "eur": 8.2,
    "entry_now": true
   },
   {
@@ -6617,9 +6755,46 @@
    "symbol": "PEPE",
    "pair": "PEPEUSDT",
    "id": "rupturas|PEPE|20|2026-12-18T00:00:00Z",
-   "ret": 6.57,
-   "eur": 21.89,
+   "ret": 3.1,
+   "eur": 10.33,
    "entry_now": true
+  },
+  {
+   "kind": "rupturas",
+   "signal_ts": "2026-12-18T00:00:00Z",
+   "entry_ts": "2026-12-18T00:00:00Z",
+   "entry": 2.363,
+   "weight": 0.3333333333333333,
+   "tramo": 20,
+   "open": true,
+   "symbol": "EGLD",
+   "pair": "EGLDUSDT",
+   "id": "rupturas|EGLD|20|2026-12-18T00:00:00Z",
+   "ret": 3.03,
+   "eur": 10.11
+  },
+  {
+   "zone_ts": "2026-12-17T08:00:00Z",
+   "top": 0.1459,
+   "bot": 0.1444,
+   "mid": 0.14515,
+   "target": 0.14815,
+   "width": 1.04,
+   "kind": "zona4h",
+   "signal_ts": "2026-12-17T16:00:00Z",
+   "entry_ts": "2026-12-17T16:00:00Z",
+   "entry": 0.14515,
+   "stop": 0.1444,
+   "weight": 1.0,
+   "exit_ts": "2026-12-17T20:00:00Z",
+   "exit": 0.14815,
+   "reason": "objetivo",
+   "symbol": "ALLO",
+   "pair": "ALLOUSDT",
+   "id": "zona4h|ALLO|2026-12-17T08:00:00Z|2026-12-17T16:00:00Z",
+   "ret": 1.87,
+   "eur": 18.67,
+   "R": 3.61
   },
   {
    "zone_ts": "2026-12-16T08:00:00Z",
@@ -6715,8 +6890,8 @@
    "symbol": "FRAX",
    "pair": "FRAXUSDT",
    "id": "media50|FRAX||2026-12-16T00:00:00Z",
-   "ret": 29.95,
-   "eur": 299.47,
+   "ret": 18.43,
+   "eur": 184.3,
    "entry_now": true
   },
   {
@@ -6730,8 +6905,8 @@
    "symbol": "FRAX",
    "pair": "FRAXUSDT",
    "id": "rupturas|FRAX|20|2026-12-16T00:00:00Z",
-   "ret": 29.95,
-   "eur": 99.82,
+   "ret": 18.43,
+   "eur": 61.43,
    "entry_now": true
   },
   {
@@ -6745,8 +6920,8 @@
    "symbol": "FRAX",
    "pair": "FRAXUSDT",
    "id": "rupturas|FRAX|55|2026-12-16T00:00:00Z",
-   "ret": 29.95,
-   "eur": 99.82,
+   "ret": 18.43,
+   "eur": 61.43,
    "entry_now": true
   },
   {
@@ -6771,6 +6946,56 @@
    "ret": 45.37,
    "eur": 453.68,
    "R": 3.98
+  },
+  {
+   "kind": "media50",
+   "signal_ts": "2026-12-16T00:00:00Z",
+   "entry_ts": "2026-12-16T00:00:00Z",
+   "entry": 0.1412,
+   "weight": 1.0,
+   "exit_ts": "2026-12-18T00:00:00Z",
+   "exit": 0.1336,
+   "reason": "señal de salida",
+   "symbol": "ARK",
+   "pair": "ARKUSDT",
+   "id": "media50|ARK||2026-12-16T00:00:00Z",
+   "ret": -5.58,
+   "eur": -55.82
+  },
+  {
+   "kind": "rupturas",
+   "signal_ts": "2026-12-16T00:00:00Z",
+   "entry_ts": "2026-12-16T00:00:00Z",
+   "entry": 0.1412,
+   "weight": 0.3333333333333333,
+   "tramo": 20,
+   "open": true,
+   "symbol": "ARK",
+   "pair": "ARKUSDT",
+   "id": "rupturas|ARK|20|2026-12-16T00:00:00Z",
+   "ret": -11.64,
+   "eur": -38.81
+  },
+  {
+   "zone_ts": "2026-12-15T16:00:00Z",
+   "top": 0.1514,
+   "bot": 0.1146,
+   "mid": 0.133,
+   "target": 0.20660000000000003,
+   "width": 32.11,
+   "kind": "zona4h",
+   "signal_ts": "2026-12-16T00:00:00Z",
+   "entry_ts": "2026-12-16T00:00:00Z",
+   "entry": 0.133,
+   "stop": 0.1146,
+   "weight": 1.0,
+   "open": true,
+   "symbol": "ARK",
+   "pair": "ARKUSDT",
+   "id": "zona4h|ARK|2026-12-15T16:00:00Z|2026-12-16T00:00:00Z",
+   "ret": -6.19,
+   "eur": -61.9,
+   "R": -0.45
   },
   {
    "zone_ts": "2026-12-13T16:00:00Z",
@@ -6850,19 +7075,6 @@
    "R": -2.26
   },
   {
-   "kind": "media50",
-   "signal_ts": "2026-12-15T00:00:00Z",
-   "entry_ts": "2026-12-15T00:00:00Z",
-   "entry": 0.4834,
-   "weight": 1.0,
-   "open": true,
-   "symbol": "币安人生",
-   "pair": "币安人生USDT",
-   "id": "media50|币安人生||2026-12-15T00:00:00Z",
-   "ret": 6.31,
-   "eur": 63.13
-  },
-  {
    "zone_ts": "2026-12-14T16:00:00Z",
    "top": 0.15313,
    "bot": 0.14578,
@@ -6918,8 +7130,8 @@
    "symbol": "STRK",
    "pair": "STRKUSDT",
    "id": "media50|STRK||2026-12-14T00:00:00Z",
-   "ret": 46.54,
-   "eur": 465.39,
+   "ret": 36.77,
+   "eur": 367.68,
    "entry_now": true
   },
   {
@@ -6967,6 +7179,19 @@
    "ret": -26.25,
    "eur": -262.48,
    "R": -14.35
+  },
+  {
+   "kind": "media50",
+   "signal_ts": "2026-12-14T00:00:00Z",
+   "entry_ts": "2026-12-14T00:00:00Z",
+   "entry": 0.1397,
+   "weight": 1.0,
+   "open": true,
+   "symbol": "ALLO",
+   "pair": "ALLOUSDT",
+   "id": "media50|ALLO||2026-12-14T00:00:00Z",
+   "ret": 30.75,
+   "eur": 307.52
   },
   {
    "zone_ts": "2026-12-13T12:00:00Z",
@@ -7084,29 +7309,6 @@
    "R": -2.16
   },
   {
-   "zone_ts": "2026-12-09T04:00:00Z",
-   "top": 0.4763,
-   "bot": 0.4713,
-   "mid": 0.4738,
-   "target": 0.4838,
-   "width": 1.06,
-   "kind": "zona4h",
-   "signal_ts": "2026-12-12T04:00:00Z",
-   "entry_ts": "2026-12-12T08:00:00Z",
-   "entry": 0.4738,
-   "stop": 0.4713,
-   "weight": 1.0,
-   "exit_ts": "2026-12-12T16:00:00Z",
-   "exit": 0.4838,
-   "reason": "objetivo",
-   "symbol": "币安人生",
-   "pair": "币安人生USDT",
-   "id": "zona4h|币安人生|2026-12-09T04:00:00Z|2026-12-12T08:00:00Z",
-   "ret": 1.91,
-   "eur": 19.11,
-   "R": 3.62
-  },
-  {
    "zone_ts": "2026-12-10T20:00:00Z",
    "top": 0.14078,
    "bot": 0.13663,
@@ -7199,19 +7401,79 @@
    "R": -17.69
   },
   {
+   "zone_ts": "2026-12-09T16:00:00Z",
+   "top": 0.143,
+   "bot": 0.1199,
+   "mid": 0.13145,
+   "target": 0.17764999999999997,
+   "width": 19.27,
+   "kind": "zona4h",
+   "signal_ts": "2026-12-10T00:00:00Z",
+   "entry_ts": "2026-12-10T08:00:00Z",
+   "entry": 0.13145,
+   "stop": 0.1199,
+   "weight": 1.0,
+   "exit_ts": "2026-12-19T08:00:00Z",
+   "exit": 0.17764999999999997,
+   "reason": "objetivo",
+   "symbol": "ALLO",
+   "pair": "ALLOUSDT",
+   "id": "zona4h|ALLO|2026-12-09T16:00:00Z|2026-12-10T08:00:00Z",
+   "ret": 34.95,
+   "eur": 349.46,
+   "R": 3.98
+  },
+  {
+   "zone_ts": "2026-12-09T20:00:00Z",
+   "top": 0.1549,
+   "bot": 0.1444,
+   "mid": 0.14965,
+   "target": 0.17065000000000002,
+   "width": 7.27,
+   "kind": "zona4h",
+   "signal_ts": "2026-12-10T04:00:00Z",
+   "entry_ts": "2026-12-10T04:00:00Z",
+   "entry": 0.14965,
+   "stop": 0.1444,
+   "weight": 1.0,
+   "exit_ts": "2026-12-10T08:00:00Z",
+   "exit": 0.141,
+   "reason": "stop (cierre bajo la zona)",
+   "symbol": "ALLO",
+   "pair": "ALLOUSDT",
+   "id": "zona4h|ALLO|2026-12-09T20:00:00Z|2026-12-10T04:00:00Z",
+   "ret": -5.98,
+   "eur": -59.8,
+   "R": -1.7
+  },
+  {
    "kind": "media50",
    "signal_ts": "2026-12-10T00:00:00Z",
    "entry_ts": "2026-12-10T00:00:00Z",
-   "entry": 0.486,
+   "entry": 0.1572,
    "weight": 1.0,
-   "exit_ts": "2026-12-14T00:00:00Z",
-   "exit": 0.4719,
+   "exit_ts": "2026-12-11T00:00:00Z",
+   "exit": 0.1248,
    "reason": "señal de salida",
-   "symbol": "币安人生",
-   "pair": "币安人生USDT",
-   "id": "media50|币安人生||2026-12-10T00:00:00Z",
-   "ret": -3.1,
-   "eur": -31.01
+   "symbol": "ALLO",
+   "pair": "ALLOUSDT",
+   "id": "media50|ALLO||2026-12-10T00:00:00Z",
+   "ret": -20.81,
+   "eur": -208.11
+  },
+  {
+   "kind": "rupturas",
+   "signal_ts": "2026-12-10T00:00:00Z",
+   "entry_ts": "2026-12-10T00:00:00Z",
+   "entry": 0.1572,
+   "weight": 0.3333333333333333,
+   "tramo": 20,
+   "open": true,
+   "symbol": "ALLO",
+   "pair": "ALLOUSDT",
+   "id": "rupturas|ALLO|20|2026-12-10T00:00:00Z",
+   "ret": 16.18,
+   "eur": 53.95
   },
   {
    "zone_ts": "2026-12-05T16:00:00Z",
@@ -7269,8 +7531,8 @@
    "symbol": "INIT",
    "pair": "INITUSDT",
    "id": "media50|INIT||2026-12-09T00:00:00Z",
-   "ret": 89.84,
-   "eur": 898.42,
+   "ret": 81.96,
+   "eur": 819.63,
    "entry_now": true
   },
   {
@@ -7284,8 +7546,8 @@
    "symbol": "INIT",
    "pair": "INITUSDT",
    "id": "rupturas|INIT|20|2026-12-09T00:00:00Z",
-   "ret": 89.84,
-   "eur": 299.47,
+   "ret": 81.96,
+   "eur": 273.21,
    "entry_now": true
   },
   {
@@ -7298,8 +7560,8 @@
    "symbol": "EDEN",
    "pair": "EDENUSDT",
    "id": "media50|EDEN||2026-12-09T00:00:00Z",
-   "ret": -50.82,
-   "eur": -508.21,
+   "ret": -53.31,
+   "eur": -533.13,
    "entry_now": true
   },
   {
@@ -7313,8 +7575,8 @@
    "symbol": "EDEN",
    "pair": "EDENUSDT",
    "id": "rupturas|EDEN|20|2026-12-09T00:00:00Z",
-   "ret": -50.82,
-   "eur": -169.4,
+   "ret": -53.31,
+   "eur": -177.71,
    "entry_now": true
   },
   {
@@ -7328,8 +7590,8 @@
    "symbol": "EDEN",
    "pair": "EDENUSDT",
    "id": "rupturas|EDEN|55|2026-12-09T00:00:00Z",
-   "ret": -50.82,
-   "eur": -169.4,
+   "ret": -53.31,
+   "eur": -177.71,
    "entry_now": true
   },
   {
@@ -7343,38 +7605,9 @@
    "symbol": "EDEN",
    "pair": "EDENUSDT",
    "id": "rupturas|EDEN|100|2026-12-09T00:00:00Z",
-   "ret": -50.82,
-   "eur": -169.4,
+   "ret": -53.31,
+   "eur": -177.71,
    "entry_now": true
-  },
-  {
-   "kind": "media50",
-   "signal_ts": "2026-12-08T00:00:00Z",
-   "entry_ts": "2026-12-08T00:00:00Z",
-   "entry": 0.4823,
-   "weight": 1.0,
-   "exit_ts": "2026-12-09T00:00:00Z",
-   "exit": 0.4688,
-   "reason": "señal de salida",
-   "symbol": "币安人生",
-   "pair": "币安人生USDT",
-   "id": "media50|币安人生||2026-12-08T00:00:00Z",
-   "ret": -3.0,
-   "eur": -29.99
-  },
-  {
-   "kind": "rupturas",
-   "signal_ts": "2026-12-08T00:00:00Z",
-   "entry_ts": "2026-12-08T00:00:00Z",
-   "entry": 0.4823,
-   "weight": 0.3333333333333333,
-   "tramo": 20,
-   "open": true,
-   "symbol": "币安人生",
-   "pair": "币安人生USDT",
-   "id": "rupturas|币安人生|20|2026-12-08T00:00:00Z",
-   "ret": 6.56,
-   "eur": 21.85
   },
   {
    "zone_ts": "2026-12-05T16:00:00Z",
@@ -7495,23 +7728,8 @@
    "symbol": "STRK",
    "pair": "STRKUSDT",
    "id": "rupturas|STRK|20|2026-12-06T00:00:00Z",
-   "ret": -19.49,
-   "eur": -64.98,
-   "entry_now": true
-  },
-  {
-   "kind": "rupturas",
-   "signal_ts": "2026-12-06T00:00:00Z",
-   "entry_ts": "2026-12-06T00:00:00Z",
-   "entry": 0.1259,
-   "weight": 0.3333333333333333,
-   "tramo": 55,
-   "open": true,
-   "symbol": "ALGO",
-   "pair": "ALGOUSDT",
-   "id": "rupturas|ALGO|55|2026-12-06T00:00:00Z",
-   "ret": -12.17,
-   "eur": -40.58,
+   "ret": -24.86,
+   "eur": -82.88,
    "entry_now": true
   },
   {
@@ -7528,6 +7746,21 @@
    "id": "media50|MEME||2026-12-06T00:00:00Z",
    "ret": -11.02,
    "eur": -110.17
+  },
+  {
+   "kind": "rupturas",
+   "signal_ts": "2026-12-06T00:00:00Z",
+   "entry_ts": "2026-12-06T00:00:00Z",
+   "entry": 0.1259,
+   "weight": 0.3333333333333333,
+   "tramo": 55,
+   "open": true,
+   "symbol": "ALGO",
+   "pair": "ALGOUSDT",
+   "id": "rupturas|ALGO|55|2026-12-06T00:00:00Z",
+   "ret": -15.19,
+   "eur": -50.64,
+   "entry_now": true
   },
   {
    "kind": "rupturas",
@@ -7556,8 +7789,8 @@
    "symbol": "ALGO",
    "pair": "ALGOUSDT",
    "id": "media50|ALGO||2026-12-04T00:00:00Z",
-   "ret": 9.29,
-   "eur": 92.87,
+   "ret": 5.53,
+   "eur": 55.32,
    "entry_now": true
   },
   {
@@ -7642,8 +7875,8 @@
    "symbol": "MEME",
    "pair": "MEMEUSDT",
    "id": "rupturas|MEME|55|2026-12-03T00:00:00Z",
-   "ret": -39.5,
-   "eur": -131.68
+   "ret": -39.01,
+   "eur": -130.02
   },
   {
    "kind": "media50",
@@ -8565,52 +8798,6 @@
   },
   {
    "zone_ts": "2026-10-30T08:00:00Z",
-   "top": 0.07497,
-   "bot": 0.07203,
-   "mid": 0.0735,
-   "target": 0.07937999999999999,
-   "width": 4.08,
-   "kind": "zona4h",
-   "signal_ts": "2026-10-31T04:00:00Z",
-   "entry_ts": "2026-10-31T04:00:00Z",
-   "entry": 0.0735,
-   "stop": 0.07203,
-   "weight": 1.0,
-   "exit_ts": "2026-10-31T08:00:00Z",
-   "exit": 0.06998,
-   "reason": "stop (cierre bajo la zona)",
-   "symbol": "NIL",
-   "pair": "NILUSDT",
-   "id": "zona4h|NIL|2026-10-30T08:00:00Z|2026-10-31T04:00:00Z",
-   "ret": -4.99,
-   "eur": -49.89,
-   "R": -2.49
-  },
-  {
-   "zone_ts": "2026-10-30T12:00:00Z",
-   "top": 0.07701,
-   "bot": 0.07595,
-   "mid": 0.07647999999999999,
-   "target": 0.07859999999999998,
-   "width": 1.4,
-   "kind": "zona4h",
-   "signal_ts": "2026-10-31T04:00:00Z",
-   "entry_ts": "2026-10-31T04:00:00Z",
-   "entry": 0.07647999999999999,
-   "stop": 0.07595,
-   "weight": 1.0,
-   "exit_ts": "2026-10-31T08:00:00Z",
-   "exit": 0.06998,
-   "reason": "stop (cierre bajo la zona)",
-   "symbol": "NIL",
-   "pair": "NILUSDT",
-   "id": "zona4h|NIL|2026-10-30T12:00:00Z|2026-10-31T04:00:00Z",
-   "ret": -8.7,
-   "eur": -86.99,
-   "R": -12.55
-  },
-  {
-   "zone_ts": "2026-10-30T08:00:00Z",
    "top": 191.59,
    "bot": 184.92,
    "mid": 188.255,
@@ -8907,29 +9094,6 @@
    "ret": 5.84,
    "eur": 58.38,
    "R": 3.87
-  },
-  {
-   "zone_ts": "2026-10-27T16:00:00Z",
-   "top": 0.07526,
-   "bot": 0.07285,
-   "mid": 0.074055,
-   "target": 0.07887499999999999,
-   "width": 3.31,
-   "kind": "zona4h",
-   "signal_ts": "2026-10-28T12:00:00Z",
-   "entry_ts": "2026-10-29T00:00:00Z",
-   "entry": 0.074055,
-   "stop": 0.07285,
-   "weight": 1.0,
-   "exit_ts": "2026-10-29T08:00:00Z",
-   "exit": 0.07266,
-   "reason": "stop (cierre bajo la zona)",
-   "symbol": "ZAMA",
-   "pair": "ZAMAUSDT",
-   "id": "zona4h|ZAMA|2026-10-27T16:00:00Z|2026-10-29T00:00:00Z",
-   "ret": -2.08,
-   "eur": -20.84,
-   "R": -1.28
   },
   {
    "zone_ts": "2026-10-27T16:00:00Z",
@@ -9277,27 +9441,27 @@
    "R": -2.18
   },
   {
-   "zone_ts": "2026-10-24T04:00:00Z",
-   "top": 0.08157,
-   "bot": 0.07921,
-   "mid": 0.08039,
-   "target": 0.08511,
-   "width": 2.98,
+   "zone_ts": "2026-10-23T04:00:00Z",
+   "top": 0.1857,
+   "bot": 0.1768,
+   "mid": 0.18125000000000002,
+   "target": 0.19905,
+   "width": 5.03,
    "kind": "zona4h",
-   "signal_ts": "2026-10-24T12:00:00Z",
+   "signal_ts": "2026-10-24T08:00:00Z",
    "entry_ts": "2026-10-24T12:00:00Z",
-   "entry": 0.08039,
-   "stop": 0.07921,
+   "entry": 0.18125000000000002,
+   "stop": 0.1768,
    "weight": 1.0,
-   "exit_ts": "2026-10-24T16:00:00Z",
-   "exit": 0.08511,
+   "exit_ts": "2026-10-25T00:00:00Z",
+   "exit": 0.19905,
    "reason": "objetivo",
-   "symbol": "NIL",
-   "pair": "NILUSDT",
-   "id": "zona4h|NIL|2026-10-24T04:00:00Z|2026-10-24T12:00:00Z",
-   "ret": 5.67,
-   "eur": 56.71,
-   "R": 3.86
+   "symbol": "ARK",
+   "pair": "ARKUSDT",
+   "id": "zona4h|ARK|2026-10-23T04:00:00Z|2026-10-24T12:00:00Z",
+   "ret": 9.62,
+   "eur": 96.21,
+   "R": 3.92
   },
   {
    "zone_ts": "2026-10-23T04:00:00Z",
@@ -9344,6 +9508,29 @@
    "ret": 8.58,
    "eur": 85.79,
    "R": 3.91
+  },
+  {
+   "zone_ts": "2026-10-23T16:00:00Z",
+   "top": 0.213,
+   "bot": 0.2085,
+   "mid": 0.21075,
+   "target": 0.21975,
+   "width": 2.16,
+   "kind": "zona4h",
+   "signal_ts": "2026-10-24T00:00:00Z",
+   "entry_ts": "2026-10-24T00:00:00Z",
+   "entry": 0.21075,
+   "stop": 0.2085,
+   "weight": 1.0,
+   "exit_ts": "2026-10-24T04:00:00Z",
+   "exit": 0.21975,
+   "reason": "objetivo",
+   "symbol": "ARK",
+   "pair": "ARKUSDT",
+   "id": "zona4h|ARK|2026-10-23T16:00:00Z|2026-10-24T00:00:00Z",
+   "ret": 4.07,
+   "eur": 40.7,
+   "R": 3.81
   },
   {
    "zone_ts": "2026-10-23T08:00:00Z",
@@ -9438,50 +9625,27 @@
    "R": -2.48
   },
   {
-   "zone_ts": "2026-10-23T04:00:00Z",
-   "top": 0.08001,
-   "bot": 0.07884,
-   "mid": 0.079425,
-   "target": 0.081765,
-   "width": 1.48,
+   "zone_ts": "2026-10-15T16:00:00Z",
+   "top": 0.6409,
+   "bot": 0.619,
+   "mid": 0.62995,
+   "target": 0.6737500000000001,
+   "width": 3.54,
    "kind": "zona4h",
-   "signal_ts": "2026-10-23T12:00:00Z",
-   "entry_ts": "2026-10-23T12:00:00Z",
-   "entry": 0.079425,
-   "stop": 0.07884,
+   "signal_ts": "2026-10-18T12:00:00Z",
+   "entry_ts": "2026-10-23T20:00:00Z",
+   "entry": 0.62995,
+   "stop": 0.619,
    "weight": 1.0,
-   "exit_ts": "2026-10-23T20:00:00Z",
-   "exit": 0.07786,
+   "exit_ts": "2026-10-24T16:00:00Z",
+   "exit": 0.6111,
    "reason": "stop (cierre bajo la zona)",
-   "symbol": "NIL",
-   "pair": "NILUSDT",
-   "id": "zona4h|NIL|2026-10-23T04:00:00Z|2026-10-23T12:00:00Z",
-   "ret": -2.17,
-   "eur": -21.7,
-   "R": -2.95
-  },
-  {
-   "zone_ts": "2026-10-23T04:00:00Z",
-   "top": 0.07478,
-   "bot": 0.07396,
-   "mid": 0.07436999999999999,
-   "target": 0.07601,
-   "width": 1.11,
-   "kind": "zona4h",
-   "signal_ts": "2026-10-23T12:00:00Z",
-   "entry_ts": "2026-10-23T12:00:00Z",
-   "entry": 0.07436999999999999,
-   "stop": 0.07396,
-   "weight": 1.0,
-   "exit_ts": "2026-10-23T16:00:00Z",
-   "exit": 0.07601,
-   "reason": "objetivo",
-   "symbol": "ZAMA",
-   "pair": "ZAMAUSDT",
-   "id": "zona4h|ZAMA|2026-10-23T04:00:00Z|2026-10-23T12:00:00Z",
-   "ret": 2.01,
-   "eur": 20.05,
-   "R": 3.64
+   "symbol": "ETHFI",
+   "pair": "ETHFIUSDT",
+   "id": "zona4h|ETHFI|2026-10-15T16:00:00Z|2026-10-23T20:00:00Z",
+   "ret": -3.19,
+   "eur": -31.92,
+   "R": -1.84
   },
   {
    "zone_ts": "2026-10-22T16:00:00Z",
@@ -9505,6 +9669,29 @@
    "ret": -8.73,
    "eur": -87.33,
    "R": -1.62
+  },
+  {
+   "zone_ts": "2026-10-21T12:00:00Z",
+   "top": 0.1757,
+   "bot": 0.1738,
+   "mid": 0.17475000000000002,
+   "target": 0.17855,
+   "width": 1.09,
+   "kind": "zona4h",
+   "signal_ts": "2026-10-22T20:00:00Z",
+   "entry_ts": "2026-10-22T20:00:00Z",
+   "entry": 0.17475000000000002,
+   "stop": 0.1738,
+   "weight": 1.0,
+   "exit_ts": "2026-10-23T00:00:00Z",
+   "exit": 0.17855,
+   "reason": "objetivo",
+   "symbol": "ARK",
+   "pair": "ARKUSDT",
+   "id": "zona4h|ARK|2026-10-21T12:00:00Z|2026-10-22T20:00:00Z",
+   "ret": 1.97,
+   "eur": 19.75,
+   "R": 3.63
   },
   {
    "zone_ts": "2026-10-20T16:00:00Z",
@@ -9645,29 +9832,6 @@
    "R": -2.76
   },
   {
-   "zone_ts": "2026-10-19T12:00:00Z",
-   "top": 0.08165,
-   "bot": 0.07907,
-   "mid": 0.08036,
-   "target": 0.08552,
-   "width": 3.26,
-   "kind": "zona4h",
-   "signal_ts": "2026-10-22T04:00:00Z",
-   "entry_ts": "2026-10-22T08:00:00Z",
-   "entry": 0.08036,
-   "stop": 0.07907,
-   "weight": 1.0,
-   "exit_ts": "2026-10-22T16:00:00Z",
-   "exit": 0.07903,
-   "reason": "stop (cierre bajo la zona)",
-   "symbol": "NIL",
-   "pair": "NILUSDT",
-   "id": "zona4h|NIL|2026-10-19T12:00:00Z|2026-10-22T08:00:00Z",
-   "ret": -1.86,
-   "eur": -18.55,
-   "R": -1.16
-  },
-  {
    "zone_ts": "2026-10-20T16:00:00Z",
    "top": 1.829,
    "bot": 1.81,
@@ -9691,6 +9855,52 @@
    "R": -5.38
   },
   {
+   "zone_ts": "2026-10-19T00:00:00Z",
+   "top": 0.6766,
+   "bot": 0.6572,
+   "mid": 0.6669,
+   "target": 0.7057,
+   "width": 2.95,
+   "kind": "zona4h",
+   "signal_ts": "2026-10-19T16:00:00Z",
+   "entry_ts": "2026-10-22T08:00:00Z",
+   "entry": 0.6669,
+   "stop": 0.6572,
+   "weight": 1.0,
+   "exit_ts": "2026-10-22T20:00:00Z",
+   "exit": 0.6561,
+   "reason": "stop (cierre bajo la zona)",
+   "symbol": "ETHFI",
+   "pair": "ETHFIUSDT",
+   "id": "zona4h|ETHFI|2026-10-19T00:00:00Z|2026-10-22T08:00:00Z",
+   "ret": -1.82,
+   "eur": -18.19,
+   "R": -1.25
+  },
+  {
+   "zone_ts": "2026-10-21T16:00:00Z",
+   "top": 0.1811,
+   "bot": 0.1763,
+   "mid": 0.17870000000000003,
+   "target": 0.18830000000000002,
+   "width": 2.72,
+   "kind": "zona4h",
+   "signal_ts": "2026-10-22T00:00:00Z",
+   "entry_ts": "2026-10-22T08:00:00Z",
+   "entry": 0.17870000000000003,
+   "stop": 0.1763,
+   "weight": 1.0,
+   "exit_ts": "2026-10-22T20:00:00Z",
+   "exit": 0.1762,
+   "reason": "stop (cierre bajo la zona)",
+   "symbol": "ARK",
+   "pair": "ARKUSDT",
+   "id": "zona4h|ARK|2026-10-21T16:00:00Z|2026-10-22T08:00:00Z",
+   "ret": -1.6,
+   "eur": -15.99,
+   "R": -1.19
+  },
+  {
    "zone_ts": "2026-10-08T12:00:00Z",
    "top": 0.05611,
    "bot": 0.04986,
@@ -9712,6 +9922,29 @@
    "ret": -6.8,
    "eur": -67.96,
    "R": -1.15
+  },
+  {
+   "zone_ts": "2026-10-20T16:00:00Z",
+   "top": 0.556,
+   "bot": 0.5451,
+   "mid": 0.5505500000000001,
+   "target": 0.5723500000000001,
+   "width": 2.0,
+   "kind": "zona4h",
+   "signal_ts": "2026-10-22T04:00:00Z",
+   "entry_ts": "2026-10-22T04:00:00Z",
+   "entry": 0.5505500000000001,
+   "stop": 0.5451,
+   "weight": 1.0,
+   "exit_ts": "2026-10-22T08:00:00Z",
+   "exit": 0.5403,
+   "reason": "stop (cierre bajo la zona)",
+   "symbol": "WLD",
+   "pair": "WLDUSDT",
+   "id": "zona4h|WLD|2026-10-20T16:00:00Z|2026-10-22T04:00:00Z",
+   "ret": -2.06,
+   "eur": -20.62,
+   "R": -2.08
   }
  ]
 }
