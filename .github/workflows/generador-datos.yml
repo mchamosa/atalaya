@@ -40,7 +40,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf /tmp/datos && mkdir -p /tmp/datos
-          for d in data/generador/*/; do n=$(basename $d); [ "$n" = "res" ] || cp -r $d /tmp/datos/$n; done
+          for d in data/generador/*/; do n=$(basename $d); [ "$n" = "res" ] || [ "$n" = "nasdaq" ] || cp -r $d /tmp/datos/$n; done
           for i in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
             for d in /tmp/datos/*/; do n=$(basename $d); rm -rf data/generador/$n; cp -r $d data/generador/$n; done

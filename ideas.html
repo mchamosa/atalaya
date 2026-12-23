@@ -144,7 +144,7 @@ table.fd th:first-child,table.fd td:first-child{text-align:left}
     <p class="sub" id="upd"></p>
     <p class="sub">En velas de 1 hora el stop queda cerca y el coste pesa mucho por operación. En velas de 4 horas y diarias el stop está más lejos
       y el mismo coste pesa varias veces menos, así que ahí se ve mejor si la idea tiene algo.</p>
-    <div class="chips" id="marcos"><span class="chip on" data-m="H1">1 hora</span><span class="chip" data-m="H4">4 horas</span><span class="chip" data-m="D1">Diario</span></div>
+    <div class="chips" id="marcos"><span class="chip on" data-m="H1">1 hora</span><span class="chip" data-m="H4">4 horas</span><span class="chip" data-m="D1">Diario</span><span class="chip" data-m="NQ">Nasdaq 9:00-9:30 (reel)</span></div>
   </div>
   <div id="ideas"></div>
 </main>
@@ -153,6 +153,20 @@ table.fd th:first-child,table.fd td:first-child{text-align:left}
 const $=s=>document.querySelector(s);
 const nf=(x,d=1)=>x==null?'–':Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
 const cl=x=>x>0?'up':x<0?'dn':'';
+function nasdaq(N){
+  const c=(x)=>`<td class="c ${cl(x)}">${nf(x)}</td>`;
+  const reel=N.variantes.find(v=>v.reel)||N.variantes[0];
+  return `<div class="panel"><h2>Nasdaq: ruptura del rango de 9:00 a 9:30 de Nueva York</h2>
+   <p class="sub">Las reglas del reel en velas de 5 minutos: entrar en cuanto rompe el máximo o el mínimo de 9:00 a 9:30, stop a 90 puntos, objetivo 1:5
+   (1:10 la versión «optimizada») y una segunda posición si va en contra («promediada»). Una operación cada vez. Costes: 2 puntos por posición.
+   El <b>control</b> entra cada día a las 9:30 sin esperar la ruptura, con las mismas salidas: si gana parecido, la ruptura no aporta nada.
+   R/año, con 1 R = lo que arriesga una posición (con promediada se llega a 1,5 R).</p>
+   <p class="sub">Datos: ${N.datos.desde} a ${N.datos.hasta} · ${N.datos.dias} días${N.datos.completo?'':' · <b>descarga sin terminar</b>'} · último año desde ${N.cortes.reserva}</p>
+   <div class="wrap"><table class="fd"><tr><th>Variante</th><th>Muestra</th><th>Fuera</th><th>Último año</th><th>FB último año</th><th>Control: muestra</th><th>Control: último año</th><th>Compras / ventas (muestra + fuera)</th></tr>
+   ${N.variantes.map(v=>{const r=v.ruptura,k=v.control;return `<tr${v.reel?' style="outline:1px solid var(--acc)"':''}><td>${v.nombre}${v.reel?' <b>(el del reel)</b>':''}</td>${c(r.muestra.total.r_ano)}${c(r.fuera.total.r_ano)}<td class="c ${cl(r.reserva.total.r_ano)}"><b>${nf(r.reserva.total.r_ano)}</b></td><td class="c">${nf(r.reserva.total.pf,2)}</td>${c(k.muestra.total.r_ano)}${c(k.reserva.total.r_ano)}<td class="c">${nf(r.muestra.compras.r+r.fuera.compras.r,0)} / ${nf(r.muestra.ventas.r+r.fuera.ventas.r,0)}</td></tr>`}).join('')}
+   </table></div>
+   <p class="sub" style="margin-top:10px">Por años, la variante del reel (R): ${Object.entries(reel.ruptura.por_ano).map(([y,x])=>`${y} <b class="${cl(x)}">${nf(x)}</b>`).join(' · ')}</p></div>`;
+}
 function pinta(ideas,txt){
   return Object.entries(ideas).map(([k,I])=>{
     const rs=I.resumen, A=Object.values(I.activos);
@@ -169,12 +183,13 @@ function pinta(ideas,txt){
 }
 (async()=>{
   const get=f=>fetch('data/generador/'+f+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [D,L]=await Promise.all([get('ideas.json'),get('ideas_lentas.json')]);
+  const [D,L,N]=await Promise.all([get('ideas.json'),get('ideas_lentas.json'),get('nasdaq.json')]);
   if(!D){$('#ideas').innerHTML='<div class="panel"><p class="sub">Aún no hay resultados.</p></div>';return;}
   $('#upd').textContent='Actualizado '+new Date(D.actualizado.replace('Z',':00Z')).toLocaleString('es-ES')+' · reserva (examen) desde '+D.cortes.reserva;
   const ver=m=>{
     document.querySelectorAll('#marcos .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));
-    if(m==='H1') $('#ideas').innerHTML=pinta(D.ideas,D.ajustes_txt);
+    if(m==='NQ') $('#ideas').innerHTML=N?nasdaq(N):'<div class="panel"><p class="sub">Bajando los datos del Nasdaq en velas de 5 minutos; los resultados salen aquí al terminar.</p></div>';
+    else if(m==='H1') $('#ideas').innerHTML=pinta(D.ideas,D.ajustes_txt);
     else $('#ideas').innerHTML=L&&L.marcos[m]?pinta(L.marcos[m],L.ajustes_txt):'<div class="panel"><p class="sub">Aún no hay resultados.</p></div>';
   };
   document.querySelectorAll('#marcos .chip').forEach(c=>c.onclick=()=>ver(c.dataset.m));

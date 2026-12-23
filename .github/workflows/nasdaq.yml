@@ -1,0 +1,62 @@
+name: Ideas · Nasdaq 5 minutos
+
+# Baja el Nasdaq 100 en velas de 5 minutos (Dukascopy) por partes y, al terminar, prueba las reglas del rango
+# de 9:00 a 9:30 de Nueva York (scripts/generador/nasdaq.py). Se vuelve a lanzar mientras falten días.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos de descarga"
+        default: "45"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: nasdaq
+  cancel-in-progress: false
+
+jobs:
+  nasdaq:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests numpy
+      - name: Descargar
+        run: python -u scripts/generador/nasdaq_datos.py ${{ inputs.minutos || 45 }}
+      - name: Probar las reglas
+        run: python -u scripts/generador/nasdaq.py || echo "fallo en la prueba"
+      - name: Guardar
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/nq && mkdir -p /tmp/nq && cp -r data/generador/nasdaq /tmp/nq/ && cp data/generador/nasdaq.json /tmp/nq/ 2>/dev/null || true
+          for i in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            rm -rf data/generador/nasdaq && cp -r /tmp/nq/nasdaq data/generador/nasdaq
+            cp /tmp/nq/nasdaq.json data/generador/ 2>/dev/null || true
+            git add data/generador/nasdaq data/generador/nasdaq.json 2>/dev/null || git add data/generador/nasdaq
+            git diff --cached --quiet && break
+            git commit -m "Nasdaq 5 minutos: datos y prueba $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push && break
+            sleep 10
+          done
+      - name: Encadenar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python -c "import json,sys; sys.exit(0 if json.load(open('data/generador/nasdaq/meta.json')).get('completo') else 1)"; then
+            echo "completo"
+          else
+            gh workflow run nasdaq.yml -R ${{ github.repository }} --ref main
+          fi
