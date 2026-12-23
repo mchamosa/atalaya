@@ -225,7 +225,15 @@ def fuentes():
             tr = trades([(a, i) for i in p["miembros"]])
             if tr:
                 out[a] = {"nombre": f"{v['nombre']} ({len(p['miembros'])} estrategias)", "tr": tr}
-    return out, cortes
+    # ruptura del rango de 9:00 a 9:30 de Nueva York en el Nasdaq (nasdaq.py): una operación al día, cierre a las 16:00
+    nq = M.load_json(M.DATA / "nasdaq_ops.json", {})
+    for k, txt in (("stop 0,45 % del precio", "nasdaq"), ("stop fijo 90 puntos", "nasdaq90")):
+        if nq.get(k):
+            a = np.array(nq[k], dtype=float)
+            out[txt] = {"nombre": f"Nasdaq · rango de 9:00 a 9:30 de Nueva York ({k}, objetivo 1:5)",
+                        "tr": (a[:, 0].astype(np.int64), a[:, 1])}
+    orden = [k for k in ("nasdaq", "nasdaq90") if k in out] + [k for k in out if not k.startswith("nasdaq")]
+    return {k: out[k] for k in orden}, cortes
 
 
 def main():

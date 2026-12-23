@@ -152,12 +152,16 @@ def main():
     est = json.loads((ROOT / "data" / "generador" / "estado.json").read_text())
     cortes = est.get("cortes") or {"fuera_de_muestra": "2022-01-01", "reserva": "2026-01-01"}
     variantes = []
+    ops = {}
     for stop, stxt in ((90.0, "stop fijo 90 puntos"), (0.0045, "stop 0,45 % del precio")):
         for ratio in (5, 10):
             for hasta, htxt in (("sesion", "cierre a las 16:00"), ("dias", "hasta stop u objetivo (máx. 10 días)")):
                 for prom in (False, True):
                     nombre = f"{stxt} · objetivo 1:{ratio} · {htxt}" + (" · con promediada" if prom else "")
-                    r = tramos(simular(t, o, h, l, c, D, stop, ratio, hasta, prom, False), cortes)
+                    sim = simular(t, o, h, l, c, D, stop, ratio, hasta, prom, False)
+                    if ratio == 5 and hasta == "sesion" and not prom:
+                        ops[stxt] = [[x[0], round(x[2], 4)] for x in sim]
+                    r = tramos(sim, cortes)
                     ctl = tramos(simular(t, o, h, l, c, D, stop, ratio, hasta, prom, True), cortes)
                     variantes.append({"nombre": nombre, "reel": stop == 90 and ratio == 5 and prom and hasta == "sesion",
                                       "ruptura": r, "control": ctl})
@@ -167,6 +171,7 @@ def main():
                      "hasta": datetime.fromtimestamp(int(t[-1]), UTC).strftime("%Y-%m-%d"),
                      "velas": int(len(t)), "dias": len(D), "completo": meta.get("completo", False)},
            "variantes": variantes}
+    (ROOT / "data" / "generador" / "nasdaq_ops.json").write_text(json.dumps(ops, separators=(",", ":")))
     (ROOT / "data" / "generador" / "nasdaq.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 
 

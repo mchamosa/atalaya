@@ -40,12 +40,12 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -rf /tmp/nq && mkdir -p /tmp/nq && cp -r data/generador/nasdaq /tmp/nq/ && cp data/generador/nasdaq.json /tmp/nq/ 2>/dev/null || true
+          rm -rf /tmp/nq && mkdir -p /tmp/nq && cp -r data/generador/nasdaq /tmp/nq/ && cp data/generador/nasdaq.json data/generador/nasdaq_ops.json /tmp/nq/ 2>/dev/null || true
           for i in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
             rm -rf data/generador/nasdaq && cp -r /tmp/nq/nasdaq data/generador/nasdaq
-            cp /tmp/nq/nasdaq.json data/generador/ 2>/dev/null || true
-            git add data/generador/nasdaq data/generador/nasdaq.json 2>/dev/null || git add data/generador/nasdaq
+            cp /tmp/nq/nasdaq.json /tmp/nq/nasdaq_ops.json data/generador/ 2>/dev/null || true
+            git add data/generador/nasdaq data/generador/nasdaq.json data/generador/nasdaq_ops.json 2>/dev/null || git add data/generador/nasdaq
             git diff --cached --quiet && break
             git commit -m "Nasdaq 5 minutos: datos y prueba $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push && break
