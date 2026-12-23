@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 1301597659,
-  "construir": 1566002,
-  "aprobadas": 243841,
-  "horas": 24.93,
-  "ruido_intentos": 435653331,
-  "ruido_aprobadas": 1172,
-  "vueltas": 14,
-  "azar_intentos": 651169437,
-  "azar_aprobadas": 1199,
-  "ruido_azar_intentos": 219830502,
-  "ruido_azar_aprobadas": 9
+  "intentos": 1389377159,
+  "construir": 1666127,
+  "aprobadas": 248263,
+  "horas": 26.93,
+  "ruido_intentos": 463916831,
+  "ruido_aprobadas": 1358,
+  "vueltas": 15,
+  "azar_intentos": 695067624,
+  "azar_aprobadas": 1229,
+  "ruido_azar_intentos": 233995021,
+  "ruido_azar_aprobadas": 10
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-23T04:32Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 2.0,
+   "real": {
+    "intentos": 87779500,
+    "geneticos": 43881313,
+    "construir": 100125,
+    "aprobadas_azar": 30,
+    "fuera_de_muestra": 4522,
+    "costes_x2": 4522,
+    "vecinos": 4522,
+    "anos": 4522,
+    "sin_tendencia": 4522,
+    "monte_carlo": 4522,
+    "plata": 4422,
+    "aprobadas": 4422,
+    "intentos_azar": 43898187
+   },
+   "ruido": {
+    "intentos": 28263500,
+    "geneticos": 14098981,
+    "construir": 58738,
+    "aprobadas_azar": 1,
+    "fuera_de_muestra": 228,
+    "costes_x2": 228,
+    "vecinos": 228,
+    "anos": 228,
+    "sin_tendencia": 228,
+    "monte_carlo": 228,
+    "plata": 186,
+    "aprobadas": 186,
+    "intentos_azar": 14164519
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-22T05:14Z",
    "tandas": 3,
@@ -553,7 +591,7 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2026-12-22T05:14Z",
+ "actualizado": "2026-12-23T04:32Z",
  "pool": 35,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -566,8 +604,10 @@
   "desde": "2012-01-01",
   "hasta": "2026-12-21 23:00",
   "velas": 93337,
-  "huecos": [],
-  "actualizado": "2026-12-22T01:56:22Z"
+  "huecos": [
+   "2026-12"
+  ],
+  "actualizado": "2026-12-22T22:16:21Z"
  },
  "activo": "audusd",
  "nombre": "AUD/USD",
