@@ -159,7 +159,7 @@ def main():
                     nombre = f"{stxt} · objetivo 1:{ratio} · {htxt}" + (" · con promediada" if prom else "")
                     r = tramos(simular(t, o, h, l, c, D, stop, ratio, hasta, prom, False), cortes)
                     ctl = tramos(simular(t, o, h, l, c, D, stop, ratio, hasta, prom, True), cortes)
-                    variantes.append({"nombre": nombre, "reel": stop == 90 and ratio == 5 and prom,
+                    variantes.append({"nombre": nombre, "reel": stop == 90 and ratio == 5 and prom and hasta == "sesion",
                                       "ruptura": r, "control": ctl})
                     print(nombre, {k: (r[k]["total"]["r_ano"], ctl[k]["total"]["r_ano"]) for k in ("muestra", "fuera", "reserva")}, flush=True)
     out = {"actualizado": datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ"), "cortes": cortes,
