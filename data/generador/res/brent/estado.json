@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-14",
  "totales": {
-  "intentos": 1730498156,
-  "construir": 530141,
-  "aprobadas": 5986,
-  "horas": 29.85,
-  "ruido_intentos": 584095163,
-  "ruido_aprobadas": 1007,
-  "vueltas": 17,
-  "azar_intentos": 771284577,
+  "intentos": 1830498155,
+  "construir": 560242,
+  "aprobadas": 6428,
+  "horas": 31.55,
+  "ruido_intentos": 615758163,
+  "ruido_aprobadas": 1009,
+  "vueltas": 18,
+  "azar_intentos": 821277896,
   "azar_aprobadas": 20,
-  "ruido_azar_intentos": 259388572,
-  "ruido_azar_aprobadas": 13
+  "ruido_azar_intentos": 275216420,
+  "ruido_azar_aprobadas": 14
  },
  "vueltas": [
+  {
+   "fecha": "2026-12-25T01:29Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.7,
+   "real": {
+    "intentos": 99999999,
+    "geneticos": 50006680,
+    "construir": 30101,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 683,
+    "costes_x2": 683,
+    "vecinos": 683,
+    "anos": 683,
+    "sin_tendencia": 683,
+    "monte_carlo": 683,
+    "plata": 442,
+    "aprobadas": 442,
+    "intentos_azar": 49993319
+   },
+   "ruido": {
+    "intentos": 31663000,
+    "geneticos": 15835152,
+    "construir": 49843,
+    "aprobadas_azar": 1,
+    "fuera_de_muestra": 3,
+    "costes_x2": 3,
+    "vecinos": 3,
+    "anos": 3,
+    "sin_tendencia": 3,
+    "monte_carlo": 3,
+    "plata": 2,
+    "aprobadas": 2,
+    "intentos_azar": 15827848
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-23T04:32Z",
    "tandas": 3,
@@ -2728,7 +2766,7 @@
    "tr": 0
   }
  ],
- "actualizado": "2026-12-23T04:32Z",
+ "actualizado": "2026-12-25T01:29Z",
  "pool": 7,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -2739,13 +2777,12 @@
   "marco": "H1",
   "fuente": "Dukascopy (BRENTCMDUSD, BID)",
   "desde": "2012-01-03",
-  "hasta": "2026-12-18 21:00",
-  "velas": 80205,
+  "hasta": "2026-12-23 21:00",
+  "velas": 80268,
   "huecos": [
-   "2026-11",
    "2026-12"
   ],
-  "actualizado": "2026-12-22T21:45:58Z"
+  "actualizado": "2026-12-24T23:34:57Z"
  },
  "activo": "brent",
  "nombre": "Brent",
