@@ -5,7 +5,8 @@ Atalaya · Datos del Nasdaq 100 en velas de 5 minutos (Dukascopy, USATECHIDXUSD)
 Baja los ficheros diarios de 1 minuto y guarda solo la parte que hace falta para la prueba del rango de
 9:00 a 9:30 de Nueva York: de 12:00 a 21:59 UTC (de 7-8 a 17-18 h en Nueva York según el horario de verano),
 agrupada en velas de 5 minutos. Un CSV por año en data/generador/nasdaq/AAAA.csv y meta.json con los días hechos.
-Se puede cortar y retomar: uso  nasdaq_datos.py [minutos]
+Se puede cortar y retomar: uso  nasdaq_datos.py [minutos] [clave]
+Con clave (sp500, dow, dax) baja ese índice a data/generador/idx/<clave>/ con su franja horaria.
 """
 from __future__ import annotations
 
@@ -17,12 +18,15 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 MINUTOS = float(sys.argv[1]) if len(sys.argv) > 1 else 45
-sys.argv = [sys.argv[0], "nasdaq"]
+CLAVE = sys.argv[2] if len(sys.argv) > 2 else "nasdaq"
+# franja UTC que se guarda: Nueva York de 12 a 22 UTC; el DAX de 6 a 17 UTC (8:00 a 17:30 de Fráncfort)
+FRANJA = {"dax": (6, 17)}.get(CLAVE, (12, 22))
+sys.argv = [sys.argv[0], CLAVE]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import datos_oro as D  # noqa: E402
 
 UTC = timezone.utc
-OUT = D.ROOT / "data" / "generador" / "nasdaq"
+OUT = D.ROOT / "data" / "generador" / ("nasdaq" if CLAVE == "nasdaq" else f"idx/{CLAVE}")
 INICIO = date(2012, 1, 2)
 
 
@@ -35,7 +39,7 @@ def dia(d: date):
         return d, []
     velas = {}
     for t, o, h, l, c in D.decode(D.parse(raw, t0)):
-        if not (12 * 3600 <= t - t0 < 22 * 3600):
+        if not (FRANJA[0] * 3600 <= t - t0 < FRANJA[1] * 3600):
             continue
         k = t - t % 300
         if k not in velas:

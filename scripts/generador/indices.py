@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""
+Atalaya · Ruptura del rango de apertura en varios índices (Nasdaq, S&P 500, Dow Jones y DAX), velas de 5 minutos.
+
+Las mismas reglas que nasdaq.py (la del reel), con dos franjas para el rango:
+  - «antes de la apertura»: la media hora anterior a la apertura de contado (9:00-9:30 en Nueva York,
+    8:30-9:00 en Fráncfort), como en el reel;
+  - «primera media hora»: la media hora siguiente a la apertura (el rango de apertura clásico).
+Stop al 0,45 % del precio, objetivo 1:5 o 1:10, con o sin promediada, todo se cierra al cierre de contado.
+Control: entrar en el mismo momento sin esperar la ruptura. Una operación cada vez por índice.
+Escribe data/generador/indices.json y las operaciones de la variante base en data/generador/indices_ops.json.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+
+import nasdaq as N
+
+ROOT = Path(__file__).resolve().parents[2]
+UTC = timezone.utc
+INDICES = {
+    "nasdaq": {"nombre": "Nasdaq 100", "dir": "nasdaq", "tz": "America/New_York", "apertura": 570, "cierre": 960, "coste": 2.0},
+    "sp500": {"nombre": "S&P 500", "dir": "idx/sp500", "tz": "America/New_York", "apertura": 570, "cierre": 960, "coste": 0.7},
+    "dow": {"nombre": "Dow Jones", "dir": "idx/dow", "tz": "America/New_York", "apertura": 570, "cierre": 960, "coste": 3.0},
+    "dax": {"nombre": "DAX 40", "dir": "idx/dax", "tz": "Europe/Berlin", "apertura": 540, "cierre": 1050, "coste": 2.0},
+}
+STOP = 0.0045
+
+
+def hm(m):
+    return f"{m // 60}:{m % 60:02d}"
+
+
+def cargar(carpeta):
+    filas = []
+    for f in sorted(carpeta.glob("*.csv")):
+        if f.stat().st_size > 20:
+            a = np.loadtxt(f, delimiter=",", skiprows=1, ndmin=2)
+            if len(a):
+                filas.append(a)
+    if not filas:
+        return None
+    a = np.vstack(filas)
+    a = a[np.argsort(a[:, 0])]
+    return a[:, 0].astype(np.int64), a[:, 1], a[:, 2], a[:, 3], a[:, 4]
+
+
+def dias(t, tz):
+    z = ZoneInfo(tz)
+    d_utc = t // 86400
+    uniq, first = np.unique(d_utc, return_index=True)
+    last = np.r_[first[1:], len(t)]
+    out = []
+    for d, a, b in zip(uniq, first, last):
+        off = datetime.fromtimestamp(int(d) * 86400 + 12 * 3600, UTC).astimezone(z).utcoffset().total_seconds()
+        out.append((int(d), a, b, ((t[a:b] + off) % 86400) // 60))
+    return out
+
+
+def simular(t, o, h, l, c, D, r0, r1, cierre, ratio, prom, control, coste):
+    res, libre = [], 0
+    for d, a, b, mins in D:
+        if a < libre:
+            continue
+        rng = (mins >= r0) & (mins < r1)
+        ses = np.where((mins >= r1) & (mins < cierre))[0]
+        if rng.sum() < 5 or len(ses) < 10:
+            continue
+        rh, rl = h[a:b][rng].max(), l[a:b][rng].min()
+        i_ses = a + ses
+        if control:
+            lados = [(1, i_ses[0], o[i_ses[0]]), (-1, i_ses[0], o[i_ses[0]])]
+        else:
+            up, dn = h[i_ses] > rh, l[i_ses] < rl
+            iu = np.argmax(up) if up.any() else 10**9
+            idn = np.argmax(dn) if dn.any() else 10**9
+            if iu == idn:
+                continue
+            j = i_ses[min(iu, idn)]
+            lados = [(1, j, max(rh, o[j]))] if iu < idn else [(-1, j, min(rl, o[j]))]
+        fin = i_ses[-1] + 1
+        for lado, j, e in lados:
+            dist = e * STOP
+            sl, tp = e - lado * dist, e + lado * ratio * dist
+            add = e - lado * dist / 2 if prom else None
+            px, jx, hecha = N.salida(j, fin, lado, e, sl, tp, h, l, c, add)
+            r = (lado * (px - e) - coste) / dist
+            if hecha:
+                r += (lado * (px - add) - coste) / dist
+            res.append((int(t[j]), lado, r))
+            libre = max(libre, jx + 1)
+    return res
+
+
+def main():
+    est = json.loads((ROOT / "data" / "generador" / "estado.json").read_text())
+    cortes = est.get("cortes") or {"fuera_de_muestra": "2022-01-01", "reserva": "2026-01-01"}
+    out = {"actualizado": datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ"), "cortes": cortes, "indices": {}}
+    ops = {}
+    for k, cfg in INDICES.items():
+        carpeta = ROOT / "data" / "generador" / cfg["dir"]
+        datos = cargar(carpeta)
+        if datos is None:
+            continue
+        meta = json.loads((carpeta / "meta.json").read_text()) if (carpeta / "meta.json").exists() else {}
+        t, o, h, l, c = datos
+        D = dias(t, cfg["tz"])
+        ap, ci = cfg["apertura"], cfg["cierre"]
+        variantes = []
+        for r0, r1, ftxt in ((ap - 30, ap, f"rango {hm(ap - 30)}-{hm(ap)} (antes de la apertura)"),
+                             (ap, ap + 30, f"rango {hm(ap)}-{hm(ap + 30)} (primera media hora)")):
+            for ratio in (5, 10):
+                for prom in (False, True):
+                    nombre = f"{ftxt} · objetivo 1:{ratio}" + (" · con promediada" if prom else "")
+                    sim = simular(t, o, h, l, c, D, r0, r1, ci, ratio, prom, False, cfg["coste"])
+                    ctl = simular(t, o, h, l, c, D, r0, r1, ci, ratio, prom, True, cfg["coste"])
+                    base = r1 == ap and ratio == 5 and not prom
+                    if base:
+                        ops[k] = [[x[0], round(x[2], 4)] for x in sim]
+                    if not sim:
+                        continue
+                    v = {"nombre": nombre, "base": base, "ruptura": N.tramos(sim, cortes), "control": N.tramos(ctl, cortes)}
+                    variantes.append(v)
+                    print(cfg["nombre"], nombre, {x: (v["ruptura"][x]["total"]["r_ano"], v["control"][x]["total"]["r_ano"])
+                                                  for x in ("muestra", "fuera", "reserva")}, flush=True)
+        out["indices"][k] = {"nombre": cfg["nombre"], "zona": cfg["tz"], "cierre": hm(ci),
+                             "datos": {"desde": datetime.fromtimestamp(int(t[0]), UTC).strftime("%Y-%m-%d"),
+                                       "hasta": datetime.fromtimestamp(int(t[-1]), UTC).strftime("%Y-%m-%d"),
+                                       "dias": len(D), "completo": meta.get("completo", False)},
+                             "variantes": variantes}
+    # todos juntos (variante base): ¿cuánto suma tener varias operaciones al día?
+    if len(ops) > 1:
+        todas = sorted((x[0], 1, x[1]) for v in ops.values() for x in v)
+        out["juntos"] = {"indices": [INDICES[k]["nombre"] for k in ops], "ruptura": N.tramos(todas, cortes)}
+    (ROOT / "data" / "generador" / "indices_ops.json").write_text(json.dumps(ops, separators=(",", ":")))
+    (ROOT / "data" / "generador" / "indices.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

@@ -232,7 +232,19 @@ def fuentes():
             a = np.array(nq[k], dtype=float)
             out[txt] = {"nombre": f"Nasdaq · rango de 9:00 a 9:30 de Nueva York ({k}, objetivo 1:5)",
                         "tr": (a[:, 0].astype(np.int64), a[:, 1])}
-    orden = [k for k in ("nasdaq", "nasdaq90") if k in out] + [k for k in out if not k.startswith("nasdaq")]
+    # los demás índices con la misma regla (indices.py) y todos juntos
+    ix = M.load_json(M.DATA / "indices_ops.json", {})
+    nombres = {"sp500": "S&P 500", "dow": "Dow Jones", "dax": "DAX 40", "nasdaq": "Nasdaq 100"}
+    for k, v in ix.items():
+        if k != "nasdaq" and v:
+            a = np.array(v, dtype=float)
+            out["idx_" + k] = {"nombre": f"{nombres.get(k, k)} · rango de 30 minutos antes de la apertura (stop 0,45 %, objetivo 1:5)",
+                               "tr": (a[:, 0].astype(np.int64), a[:, 1])}
+    if len([k for k, v in ix.items() if v]) > 1:
+        a = np.array(sorted(x for v in ix.values() for x in v), dtype=float)
+        out["idx_juntos"] = {"nombre": "Índices juntos: " + ", ".join(nombres.get(k, k) for k, v in ix.items() if v) + " (una operación por índice y día)",
+                             "tr": (a[:, 0].astype(np.int64), a[:, 1])}
+    orden = [k for k in ("idx_juntos", "nasdaq", "nasdaq90") if k in out] + [k for k in out if k.startswith("idx_") and k != "idx_juntos"] + [k for k in out if not k.startswith(("nasdaq", "idx_"))]
     return {k: out[k] for k in orden}, cortes
 
 
