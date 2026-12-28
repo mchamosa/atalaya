@@ -30,8 +30,8 @@ INDICES = {
     "dax": {"nombre": "DAX 40", "dir": "idx/dax", "tz": "Europe/Berlin", "apertura": 540, "cierre": 1050, "coste": 2.0},
     "ftse": {"nombre": "FTSE 100", "dir": "idx/ftse", "tz": "Europe/London", "apertura": 480, "cierre": 990, "coste": 1.5},
     "nikkei": {"nombre": "Nikkei 225", "dir": "idx/nikkei", "tz": "Asia/Tokyo", "apertura": 540, "cierre": 900, "coste": 10.0},
-    "hangseng": {"nombre": "Hang Seng", "dir": "idx/hangseng", "tz": "Asia/Hong_Kong", "apertura": 570, "cierre": 960, "coste": 8.0},
-    "asx": {"nombre": "ASX 200", "dir": "idx/asx", "tz": "Australia/Sydney", "apertura": 600, "cierre": 960, "coste": 2.0},
+    "hangseng": {"nombre": "Hang Seng", "dir": "idx/hangseng", "tz": "Asia/Hong_Kong", "apertura": 570, "cierre": 960, "coste": 8.0, "antes": 15},   # el CFD abre a las 9:15
+    "asx": {"nombre": "ASX 200", "dir": "idx/asx", "tz": "Australia/Sydney", "apertura": 600, "cierre": 960, "coste": 2.0, "antes": 0},    # el CFD no cotiza antes de las 10:00
     "oro": {"nombre": "Oro (apertura del COMEX, 8:20 NY)", "dir": "idx/oro", "tz": "America/New_York", "apertura": 500, "cierre": 810, "coste": 0.4},
     "wti": {"nombre": "Petróleo WTI (apertura de 9:00 NY)", "dir": "idx/wti", "tz": "America/New_York", "apertura": 540, "cierre": 870, "coste": 0.04},
 }
@@ -76,7 +76,7 @@ def simular(t, o, h, l, c, D, r0, r1, cierre, ratio, prom, control, coste):
             continue
         rng = (mins >= r0) & (mins < r1)
         ses = np.where((mins >= r1) & (mins < cierre))[0]
-        if rng.sum() < 5 or len(ses) < 10:
+        if rng.sum() < 3 or len(ses) < 10:
             continue
         rh, rl = h[a:b][rng].max(), l[a:b][rng].min()
         i_ses = a + ses
@@ -119,14 +119,16 @@ def main():
         D = dias(t, cfg["tz"])
         ap, ci = cfg["apertura"], cfg["cierre"]
         variantes = []
-        for r0, r1, ftxt in ((ap - 30, ap, f"rango {hm(ap - 30)}-{hm(ap)} (antes de la apertura)"),
-                             (ap, ap + 30, f"rango {hm(ap)}-{hm(ap + 30)} (primera media hora)")):
+        an = cfg.get("antes", 30)
+        franjas = ([(ap - an, ap, f"rango {hm(ap - an)}-{hm(ap)} (antes de la apertura)")] if an else []) + \
+                  [(ap, ap + 30, f"rango {hm(ap)}-{hm(ap + 30)} (primera media hora)")]
+        for r0, r1, ftxt in franjas:
             for ratio in (5, 10):
                 for prom in (False, True):
                     nombre = f"{ftxt} · objetivo 1:{ratio}" + (" · con promediada" if prom else "")
                     sim = simular(t, o, h, l, c, D, r0, r1, ci, ratio, prom, False, cfg["coste"])
                     ctl = simular(t, o, h, l, c, D, r0, r1, ci, ratio, prom, True, cfg["coste"])
-                    base = r1 == ap and ratio == 5 and not prom
+                    base = (r1 == ap or not an) and ratio == 5 and not prom
                     if base:
                         ops[k] = [[x[0], round(x[2], 4)] for x in sim]
                     if not sim:
