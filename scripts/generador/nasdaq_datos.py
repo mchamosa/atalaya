@@ -91,6 +91,10 @@ def main() -> int:
             for d, velas in ex.map(dia, pend[i:i + 60]):
                 if velas == D.ERR:
                     errores += 1
+                    f = meta.setdefault("fallos", {})
+                    f[d.isoformat()] = f.get(d.isoformat(), 0) + 1
+                    if f[d.isoformat()] >= 3:          # tras 3 vueltas fallando se da por perdido
+                        hechos.add(d.isoformat())
                     continue
                 b = año(d.year)
                 for v in velas:
