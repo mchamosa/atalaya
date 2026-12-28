@@ -104,7 +104,7 @@ def main() -> int:
                     errores += 1
                     f = meta.setdefault("fallos", {})
                     f[d.isoformat()] = f.get(d.isoformat(), 0) + 1
-                    if f[d.isoformat()] >= 3:          # tras 3 vueltas fallando se da por perdido
+                    if f[d.isoformat()] >= 5:          # tras 5 vueltas fallando se da por perdido
                         hechos.add(d.isoformat())
                     continue
                 b = año(d.year)
