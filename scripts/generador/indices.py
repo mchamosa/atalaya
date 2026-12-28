@@ -28,6 +28,12 @@ INDICES = {
     "sp500": {"nombre": "S&P 500", "dir": "idx/sp500", "tz": "America/New_York", "apertura": 570, "cierre": 960, "coste": 0.7},
     "dow": {"nombre": "Dow Jones", "dir": "idx/dow", "tz": "America/New_York", "apertura": 570, "cierre": 960, "coste": 3.0},
     "dax": {"nombre": "DAX 40", "dir": "idx/dax", "tz": "Europe/Berlin", "apertura": 540, "cierre": 1050, "coste": 2.0},
+    "ftse": {"nombre": "FTSE 100", "dir": "idx/ftse", "tz": "Europe/London", "apertura": 480, "cierre": 990, "coste": 1.5},
+    "nikkei": {"nombre": "Nikkei 225", "dir": "idx/nikkei", "tz": "Asia/Tokyo", "apertura": 540, "cierre": 900, "coste": 10.0},
+    "hangseng": {"nombre": "Hang Seng", "dir": "idx/hangseng", "tz": "Asia/Hong_Kong", "apertura": 570, "cierre": 960, "coste": 8.0},
+    "asx": {"nombre": "ASX 200", "dir": "idx/asx", "tz": "Australia/Sydney", "apertura": 600, "cierre": 960, "coste": 2.0},
+    "oro": {"nombre": "Oro (apertura del COMEX, 8:20 NY)", "dir": "idx/oro", "tz": "America/New_York", "apertura": 500, "cierre": 810, "coste": 0.4},
+    "wti": {"nombre": "Petróleo WTI (apertura de 9:00 NY)", "dir": "idx/wti", "tz": "America/New_York", "apertura": 540, "cierre": 870, "coste": 0.04},
 }
 STOP = 0.0045
 
@@ -51,15 +57,16 @@ def cargar(carpeta):
 
 
 def dias(t, tz):
+    """Agrupa las velas por día de la hora local del mercado (sirve también si su día cruza la medianoche UTC)."""
     z = ZoneInfo(tz)
-    d_utc = t // 86400
-    uniq, first = np.unique(d_utc, return_index=True)
+    horas = t // 3600
+    uh, inv = np.unique(horas, return_inverse=True)
+    offs = np.array([datetime.fromtimestamp(int(h) * 3600, UTC).astimezone(z).utcoffset().total_seconds() for h in uh])
+    loc = t + offs[inv].astype(np.int64)
+    dl = loc // 86400
+    uniq, first = np.unique(dl, return_index=True)
     last = np.r_[first[1:], len(t)]
-    out = []
-    for d, a, b in zip(uniq, first, last):
-        off = datetime.fromtimestamp(int(d) * 86400 + 12 * 3600, UTC).astimezone(z).utcoffset().total_seconds()
-        out.append((int(d), a, b, ((t[a:b] + off) % 86400) // 60))
-    return out
+    return [(int(d), a, b, (loc[a:b] % 86400) // 60) for d, a, b in zip(uniq, first, last)]
 
 
 def simular(t, o, h, l, c, D, r0, r1, cierre, ratio, prom, control, coste):
@@ -133,10 +140,17 @@ def main():
                                        "hasta": datetime.fromtimestamp(int(t[-1]), UTC).strftime("%Y-%m-%d"),
                                        "dias": len(D), "completo": meta.get("completo", False)},
                              "variantes": variantes}
-    # todos juntos (variante base): ¿cuánto suma tener varias operaciones al día?
-    if len(ops) > 1:
-        todas = sorted((x[0], 1, x[1]) for v in ops.values() for x in v)
-        out["juntos"] = {"indices": [INDICES[k]["nombre"] for k in ops], "ruptura": N.tramos(todas, cortes)}
+    # selección: los que con la variante base ganan en muestra, fuera de muestra y último año, con FB de muestra ≥ 1,10
+    sel = []
+    for k, I in out["indices"].items():
+        b = next((v for v in I["variantes"] if v["base"]), None)
+        if b and I["datos"]["completo"] and all(b["ruptura"][x]["total"]["r_ano"] > 0 for x in ("muestra", "fuera", "reserva")) \
+                and b["ruptura"]["muestra"]["total"]["pf"] >= 1.10:
+            sel.append(k)
+    if len(sel) > 1:
+        todas = sorted((x[0], 1, x[1]) for k in sel for x in ops[k])
+        out["juntos"] = {"indices": [INDICES[k]["nombre"] for k in sel], "ruptura": N.tramos(todas, cortes)}
+    ops["_seleccion"] = sel
     (ROOT / "data" / "generador" / "indices_ops.json").write_text(json.dumps(ops, separators=(",", ":")))
     (ROOT / "data" / "generador" / "indices.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 

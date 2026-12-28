@@ -20,7 +20,18 @@ from pathlib import Path
 MINUTOS = float(sys.argv[1]) if len(sys.argv) > 1 else 45
 CLAVE = sys.argv[2] if len(sys.argv) > 2 else "nasdaq"
 # franja UTC que se guarda: Nueva York de 12 a 22 UTC; el DAX de 6 a 17 UTC (8:00 a 17:30 de Fráncfort)
-FRANJA = {"dax": (6, 17)}.get(CLAVE, (12, 22))
+# si la franja pasa por medianoche UTC (Asia, Australia) se guarda de a a 24 y de 0 a b, y se bajan también los domingos
+FRANJA = {"dax": (6, 17), "ftse": (5, 17), "nikkei": (23, 7), "hangseng": (0, 9), "asx": (21, 7),
+          "oro": (10, 19), "wti": (11, 20)}.get(CLAVE, (12, 22))
+ENVUELVE = FRANJA[0] > FRANJA[1]
+
+
+def en_franja(s):
+    return (s >= FRANJA[0] * 3600 or s < FRANJA[1] * 3600) if ENVUELVE else FRANJA[0] * 3600 <= s < FRANJA[1] * 3600
+
+
+def habil(d):
+    return d.weekday() < 5 or (ENVUELVE and d.weekday() == 6)
 sys.argv = [sys.argv[0], CLAVE]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import datos_oro as D  # noqa: E402
@@ -39,7 +50,7 @@ def dia(d: date):
         return d, []
     velas = {}
     for t, o, h, l, c in D.decode(D.parse(raw, t0)):
-        if not (FRANJA[0] * 3600 <= t - t0 < FRANJA[1] * 3600):
+        if not en_franja(t - t0):
             continue
         k = t - t % 300
         if k not in velas:
@@ -56,7 +67,7 @@ def main() -> int:
     hechos = set(meta["hechos"])
     hoy = datetime.now(UTC).date()
     pend = [INICIO + timedelta(i) for i in range((hoy - INICIO).days)]
-    pend = [d for d in pend if d.weekday() < 5 and d.isoformat() not in hechos]
+    pend = [d for d in pend if habil(d) and d.isoformat() not in hechos]
     pend.sort(reverse=True)                       # primero lo más reciente
     print("días pendientes:", len(pend), flush=True)
     años: dict[int, dict] = {}
@@ -76,7 +87,7 @@ def main() -> int:
             filas = ["t,o,h,l,c"] + [f"{t},{v[1]:.7g},{v[2]:.7g},{v[3]:.7g},{v[4]:.7g}" for t, v in sorted(b.items())]
             (OUT / f"{y}.csv").write_text("\n".join(filas) + "\n")
         meta["hechos"] = sorted(hechos)
-        meta["completo"] = not any(d.weekday() < 5 and d.isoformat() not in hechos
+        meta["completo"] = not any(habil(d) and d.isoformat() not in hechos
                                    for d in (INICIO + timedelta(i) for i in range((hoy - INICIO).days - 3)))
         meta["velas"] = sum(len(b) for b in años.values())
         meta["actualizado"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ")

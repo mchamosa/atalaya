@@ -235,14 +235,18 @@ def fuentes():
     # los demás índices con la misma regla (indices.py) y todos juntos
     ix = M.load_json(M.DATA / "indices_ops.json", {})
     nombres = {"sp500": "S&P 500", "dow": "Dow Jones", "dax": "DAX 40", "nasdaq": "Nasdaq 100"}
+    sel = ix.pop("_seleccion", None)
+    nombres.update({"ftse": "FTSE 100", "nikkei": "Nikkei 225", "hangseng": "Hang Seng", "asx": "ASX 200",
+                    "oro": "Oro (COMEX)", "wti": "Petróleo WTI"})
     for k, v in ix.items():
         if k != "nasdaq" and v:
             a = np.array(v, dtype=float)
             out["idx_" + k] = {"nombre": f"{nombres.get(k, k)} · rango de 30 minutos antes de la apertura (stop 0,45 %, objetivo 1:5)",
                                "tr": (a[:, 0].astype(np.int64), a[:, 1])}
-    if len([k for k, v in ix.items() if v]) > 1:
-        a = np.array(sorted(x for v in ix.values() for x in v), dtype=float)
-        out["idx_juntos"] = {"nombre": "Índices juntos: " + ", ".join(nombres.get(k, k) for k, v in ix.items() if v) + " (una operación por índice y día)",
+    sel = [k for k in (sel if sel is not None else ix) if ix.get(k)]
+    if len(sel) > 1:
+        a = np.array(sorted(x for k in sel for x in ix[k]), dtype=float)
+        out["idx_juntos"] = {"nombre": "Selección: " + ", ".join(nombres.get(k, k) for k in sel) + " (los que ganan en los tres tramos; una operación por mercado y día)",
                              "tr": (a[:, 0].astype(np.int64), a[:, 1])}
     if ix.get("nasdaq") and ix.get("dax"):
         a = np.array(sorted(ix["nasdaq"] + ix["dax"]), dtype=float)

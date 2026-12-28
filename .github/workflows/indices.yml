@@ -1,6 +1,6 @@
 name: Ideas · Índices 5 minutos
 
-# Baja S&P 500, Dow Jones y DAX en velas de 5 minutos (Dukascopy) por partes, en paralelo, y prueba en todos
+# Baja S&P 500, Dow Jones, DAX, FTSE, Nikkei, Hang Seng, ASX, oro y WTI en velas de 5 minutos (Dukascopy) por partes, en paralelo, y prueba en todos
 # (y en el Nasdaq) la ruptura del rango de apertura (scripts/generador/indices.py). Se relanza mientras falten días.
 
 on:
@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        clave: [sp500, dow, dax]
+        clave: [sp500, dow, dax, ftse, nikkei, hangseng, asx, oro, wti]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,7 +89,7 @@ jobs:
         run: |
           if python -c "
           import json,sys
-          ok=all(json.load(open(f'data/generador/idx/{k}/meta.json')).get('completo') for k in ('sp500','dow','dax'))
+          ok=all(json.load(open(f'data/generador/idx/{k}/meta.json')).get('completo') for k in ('sp500','dow','dax','ftse','nikkei','hangseng','asx','oro','wti'))
           sys.exit(0 if ok else 1)"; then
             echo "completo"
           else
