@@ -252,7 +252,11 @@ def fuentes():
         a = np.array(sorted(ix["nasdaq"] + ix["dax"]), dtype=float)
         out["idx_nqdax"] = {"nombre": "Nasdaq 100 + DAX 40 (rango antes de la apertura, una operación por índice y día)",
                             "tr": (a[:, 0].astype(np.int64), a[:, 1])}
-    orden = [k for k in ("idx_nqdax", "idx_juntos", "nasdaq", "nasdaq90") if k in out] + [k for k in out if k.startswith("idx_") and k not in ("idx_juntos", "idx_nqdax")] + [k for k in out if not k.startswith(("nasdaq", "idx_"))]
+    if ix.get("nasdaq") and ix.get("ftse"):
+        a = np.array(sorted(ix["nasdaq"] + ix["ftse"]), dtype=float)
+        out["idx_nqftse"] = {"nombre": "Nasdaq 100 + FTSE 100 (rango antes de la apertura, una operación por índice y día)",
+                             "tr": (a[:, 0].astype(np.int64), a[:, 1])}
+    orden = [k for k in ("idx_nqftse", "idx_nqdax", "idx_juntos", "nasdaq", "nasdaq90") if k in out] + [k for k in out if k.startswith("idx_") and k not in ("idx_juntos", "idx_nqdax", "idx_nqftse")] + [k for k in out if not k.startswith(("nasdaq", "idx_"))]
     return {k: out[k] for k in orden}, cortes
 
 
