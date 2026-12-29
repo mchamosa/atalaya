@@ -153,6 +153,24 @@ table.fd th:first-child,table.fd td:first-child{text-align:left}
 const $=s=>document.querySelector(s);
 const nf=(x,d=1)=>x==null?'–':Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
 const cl=x=>x>0?'up':x<0?'dn':'';
+function mensual(X,sel){
+  if(!X.mensual) return;
+  let box=document.getElementById('mensual'); if(!box){box=document.createElement('div');box.id='mensual';box.className='panel';$('#ideas').appendChild(box);}
+  const M=X.mensual[sel]||Object.values(X.mensual)[0], meses=['E','F','M','A','M','J','J','A','S','O','N','D'];
+  const col=x=>{if(x===0)return '';const a=Math.min(Math.abs(x)/15,1)*.55+.08;return `background:rgba(${x>0?'34,160,90':'210,60,60'},${a.toFixed(2)})`;};
+  const ys=Object.keys(M.r), tot=Array(12).fill(0), pos=Array(12).fill(0);
+  ys.forEach(y=>M.r[y].forEach((x,i)=>{tot[i]+=x;pos[i]+=x>0}));
+  box.innerHTML=`<h2>Año por mes (R)</h2>
+   <p class="sub">Lo ganado o perdido cada mes con la variante del robot (1 R = lo que arriesga una operación; al 0,5 % por operación, 10 R son un 5 %).</p>
+   <div class="chips" id="mchips">${Object.entries(X.mensual).map(([k,v])=>`<span class="chip${k===sel?' on':''}" data-k="${k}">${v.nombre}</span>`).join('')}</div>
+   <div class="wrap"><table class="fd"><tr><th></th>${meses.map(m=>`<th>${m}</th>`).join('')}<th>Año</th></tr>
+   ${ys.map(y=>{const v=M.r[y],a=v.reduce((s,x)=>s+x,0);return `<tr><td>${y}</td>${v.map(x=>`<td class="c" style="${col(x)}">${x?nf(x,0):''}</td>`).join('')}<td class="c ${cl(a)}"><b>${nf(a,0)}</b></td></tr>`}).join('')}
+   <tr><td><b>Media</b></td>${tot.map(x=>`<td class="c ${cl(x)}"><b>${nf(x/ys.length,1)}</b></td>`).join('')}<td></td></tr>
+   <tr><td>Años +</td>${pos.map(x=>`<td class="c">${x}/${ys.length}</td>`).join('')}<td></td></tr>
+   <tr><td>Aciertos</td>${M.aciertos.map(x=>`<td class="c">${x==null?'':x+'%'}</td>`).join('')}<td></td></tr>
+   </table></div>`;
+  document.querySelectorAll('#mchips .chip').forEach(e=>e.onclick=()=>mensual(X,e.dataset.k));
+}
 function indices(X,sel){
   const c=(x)=>`<td class="c ${cl(x)}">${nf(x)}</td>`, I=X.indices[sel]||Object.values(X.indices)[0];
   const chips=Object.entries(X.indices).map(([k,v])=>`<span class="chip${k===sel?' on':''}" data-i="${k}">${v.nombre}</span>`).join('');
@@ -170,6 +188,7 @@ function indices(X,sel){
    ${J?`<p class="sub" style="margin-top:10px"><b>Todos juntos</b> (${J.indices.join(', ')}, variante del robot): muestra ${nf(J.ruptura.muestra.total.r_ano)} R/año, fuera ${nf(J.ruptura.fuera.total.r_ano)}, último año <b>${nf(J.ruptura.reserva.total.r_ano)}</b> (FB ${nf(J.ruptura.reserva.total.pf,2)}, caída ${nf(J.ruptura.reserva.total.dd)} R).</p>`:''}
   </div>`;
   document.querySelectorAll('#idxs .chip').forEach(e=>e.onclick=()=>indices(X,e.dataset.i));
+  mensual(X,X.mensual&&X.mensual.nqftse?'nqftse':sel);
 }
 function nasdaq(N){
   const c=(x)=>`<td class="c ${cl(x)}">${nf(x)}</td>`;

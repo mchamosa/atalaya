@@ -152,6 +152,19 @@ def main():
     if len(sel) > 1:
         todas = sorted((x[0], 1, x[1]) for k in sel for x in ops[k])
         out["juntos"] = {"indices": [INDICES[k]["nombre"] for k in sel], "ruptura": N.tramos(todas, cortes)}
+    # tabla año × mes (R y aciertos) de la variante base de cada mercado y de Nasdaq + FTSE
+    def mensual(lista):
+        m, ac = {}, {}
+        for t, r in lista:
+            d = datetime.fromtimestamp(int(t), UTC)
+            y, mm = str(d.year), d.month
+            m.setdefault(y, [0.0] * 12)[mm - 1] += r
+            a = ac.setdefault(mm, [0, 0]); a[0] += r > 0; a[1] += 1
+        return {"r": {y: [round(x, 1) for x in v] for y, v in sorted(m.items())},
+                "aciertos": [round(100 * ac[i][0] / ac[i][1]) if i in ac else None for i in range(1, 13)]}
+    out["mensual"] = {k: {"nombre": INDICES[k]["nombre"], **mensual(v)} for k, v in ops.items() if v}
+    if ops.get("nasdaq") and ops.get("ftse"):
+        out["mensual"]["nqftse"] = {"nombre": "Nasdaq 100 + FTSE 100", **mensual(sorted(ops["nasdaq"] + ops["ftse"]))}
     ops["_seleccion"] = sel
     (ROOT / "data" / "generador" / "indices_ops.json").write_text(json.dumps(ops, separators=(",", ":")))
     (ROOT / "data" / "generador" / "indices.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
