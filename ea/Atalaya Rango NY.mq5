@@ -10,7 +10,7 @@
 //| Riesgo por operación en % del balance al empezar el día.         |
 //+------------------------------------------------------------------+
 #property copyright "Atalaya"
-#property version   "1.10"
+#property version   "1.20"
 #property strict
 
 #include <Trade\Trade.mqh>
@@ -44,6 +44,8 @@ double Punto() { return 1.0; }   // en índices el "punto" es una unidad de prec
 int OnInit()
 {
    trade.SetExpertMagicNumber(Magico);
+   trade.SetTypeFillingBySymbol(_Symbol);   // cada bróker admite un tipo de ejecución distinto
+   trade.SetDeviationInPoints(50);
    equityInicio = AccountInfoDouble(ACCOUNT_EQUITY);
    EventSetTimer(5);
    return INIT_SUCCEEDED;
@@ -170,7 +172,13 @@ void Gestionar()
    }
    double dC = Distancia(nivelC), dV = Distancia(nivelV);
    double lC = Lotes(dC, true, nivelC), lV = Lotes(dV, false, nivelV);
-   if (lC > 0) trade.BuyStop(lC, nivelC, _Symbol, NormalizeDouble(nivelC - dC, digitos), NormalizeDouble(nivelC + Objetivo * dC, digitos), ORDER_TIME_SPECIFIED, expira, "Rango NY");
-   if (lV > 0) trade.SellStop(lV, nivelV, _Symbol, NormalizeDouble(nivelV + dV, digitos), NormalizeDouble(nivelV - Objetivo * dV, digitos), ORDER_TIME_SPECIFIED, expira, "Rango NY");
-   PrintFormat("Rango NY %s: máximo %.2f, mínimo %.2f, lotes %.2f / %.2f", TimeToString(base, TIME_DATE), rh, rl, lC, lV);
+   // si el símbolo no admite órdenes con hora de caducidad, se ponen sin ella (se borran igual al cierre)
+   ENUM_ORDER_TYPE_TIME tipo = ((SymbolInfoInteger(_Symbol, SYMBOL_EXPIRATION_MODE) & SYMBOL_EXPIRATION_SPECIFIED) != 0) ? ORDER_TIME_SPECIFIED : ORDER_TIME_GTC;
+   if (tipo == ORDER_TIME_GTC) expira = 0;
+   bool okC = true, okV = true;
+   if (lC > 0) okC = trade.BuyStop(lC, nivelC, _Symbol, NormalizeDouble(nivelC - dC, digitos), NormalizeDouble(nivelC + Objetivo * dC, digitos), tipo, expira, "Rango NY");
+   if (!okC) PrintFormat("Orden de compra rechazada: %u %s", trade.ResultRetcode(), trade.ResultRetcodeDescription());
+   if (lV > 0) okV = trade.SellStop(lV, nivelV, _Symbol, NormalizeDouble(nivelV + dV, digitos), NormalizeDouble(nivelV - Objetivo * dV, digitos), tipo, expira, "Rango NY");
+   if (!okV) PrintFormat("Orden de venta rechazada: %u %s", trade.ResultRetcode(), trade.ResultRetcodeDescription());
+   PrintFormat("Rango NY %s: máximo %.2f, mínimo %.2f, lotes %.2f / %.2f, ask %.2f, bid %.2f", TimeToString(base, TIME_DATE), rh, rl, lC, lV, ask, bid);
 }
