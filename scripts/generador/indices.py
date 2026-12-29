@@ -69,7 +69,27 @@ def dias(t, tz):
     return [(int(d), a, b, (loc[a:b] % 86400) // 60) for d, a, b in zip(uniq, first, last)]
 
 
-def simular(t, o, h, l, c, D, r0, r1, cierre, ratio, prom, control, coste):
+def cargar_m1(clave):
+    """Velas de 1 minuto alrededor de la apertura (si se han bajado): {inicio de vela de 5 min: (t, h, l)}."""
+    datos = cargar(ROOT / "data" / "generador" / "m1" / clave)
+    if datos is None:
+        return {}
+    t, o, h, l, c = datos
+    k = t - t % 300
+    out = {}
+    for kk in np.unique(k):
+        m = k == kk
+        out[int(kk)] = (t[m], h[m], l[m])
+    return out
+
+
+AMBIGUOS = {"total": 0, "resueltos": 0}
+
+
+def simular(t, o, h, l, c, D, r0, r1, cierre, ratio, prom, control, coste, m1=None):
+    """Si en una vela de 5 minutos rompen los dos lados, se mira en velas de 1 minuto cuál rompió antes.
+    Si no hay velas de 1 minuto o tampoco se distingue, se cuenta como una pérdida de 1 R (lo prudente):
+    el robot real habría entrado en uno de los dos lados y lo normal es que le salte el stop."""
     res, libre = [], 0
     for d, a, b, mins in D:
         if a < libre:
@@ -86,10 +106,29 @@ def simular(t, o, h, l, c, D, r0, r1, cierre, ratio, prom, control, coste):
             up, dn = h[i_ses] > rh, l[i_ses] < rl
             iu = np.argmax(up) if up.any() else 10**9
             idn = np.argmax(dn) if dn.any() else 10**9
-            if iu == idn:
+            if iu == idn == 10**9:
                 continue
-            j = i_ses[min(iu, idn)]
-            lados = [(1, j, max(rh, o[j]))] if iu < idn else [(-1, j, min(rl, o[j]))]
+            if iu == idn:                               # los dos lados en la misma vela de 5 minutos
+                j = i_ses[iu]
+                AMBIGUOS["total"] += 1
+                lado = 0
+                if m1 and int(t[j]) in m1:
+                    mt, mh, ml = m1[int(t[j])]
+                    u1, d1 = mh > rh, ml < rl
+                    a1 = np.argmax(u1) if u1.any() else 10**9
+                    b1 = np.argmax(d1) if d1.any() else 10**9
+                    if a1 != b1:
+                        lado = 1 if a1 < b1 else -1
+                if lado == 0:
+                    e = rh if o[j] <= rh else o[j]
+                    res.append((int(t[j]), 1, -1 - coste / (e * STOP)))
+                    libre = max(libre, j + 1)
+                    continue
+                AMBIGUOS["resueltos"] += 1
+                lados = [(lado, j, max(rh, o[j]) if lado > 0 else min(rl, o[j]))]
+            else:
+                j = i_ses[min(iu, idn)]
+                lados = [(1, j, max(rh, o[j]))] if iu < idn else [(-1, j, min(rl, o[j]))]
         fin = i_ses[-1] + 1
         for lado, j, e in lados:
             dist = e * STOP
@@ -118,6 +157,8 @@ def main():
         t, o, h, l, c = datos
         D = dias(t, cfg["tz"])
         ap, ci = cfg["apertura"], cfg["cierre"]
+        m1 = cargar_m1(k)
+        AMBIGUOS["total"] = AMBIGUOS["resueltos"] = 0
         variantes = []
         an = cfg.get("antes", 30)
         franjas = ([(ap - an, ap, f"rango {hm(ap - an)}-{hm(ap)} (antes de la apertura)")] if an else []) + \
@@ -126,14 +167,17 @@ def main():
             for ratio in (5, 10):
                 for prom in (False, True):
                     nombre = f"{ftxt} · objetivo 1:{ratio}" + (" · con promediada" if prom else "")
-                    sim = simular(t, o, h, l, c, D, r0, r1, ci, ratio, prom, False, cfg["coste"])
-                    ctl = simular(t, o, h, l, c, D, r0, r1, ci, ratio, prom, True, cfg["coste"])
+                    AMBIGUOS["total"] = AMBIGUOS["resueltos"] = 0
+                    sim = simular(t, o, h, l, c, D, r0, r1, ci, ratio, prom, False, cfg["coste"], m1)
+                    amb = dict(AMBIGUOS)
+                    ctl = simular(t, o, h, l, c, D, r0, r1, ci, ratio, prom, True, cfg["coste"], m1)
                     base = (r1 == ap or not an) and ratio == 5 and not prom
                     if base:
                         ops[k] = [[x[0], round(x[2], 4)] for x in sim]
                     if not sim:
                         continue
-                    v = {"nombre": nombre, "base": base, "ruptura": N.tramos(sim, cortes), "control": N.tramos(ctl, cortes)}
+                    v = {"nombre": nombre, "base": base, "ruptura": N.tramos(sim, cortes), "control": N.tramos(ctl, cortes),
+                         "dobles": amb}
                     variantes.append(v)
                     print(cfg["nombre"], nombre, {x: (v["ruptura"][x]["total"]["r_ano"], v["control"][x]["total"]["r_ano"])
                                                   for x in ("muestra", "fuera", "reserva")}, flush=True)

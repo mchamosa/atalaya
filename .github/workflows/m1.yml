@@ -1,0 +1,99 @@
+name: Ideas · Apertura en 1 minuto
+
+# Velas de 1 minuto alrededor de la apertura (Nasdaq, FTSE, DAX) para resolver los días en que la vela de 5 minutos
+# rompe los dos lados del rango; luego vuelve a pasar indices.py.
+# Antes: Baja S&P 500, Dow Jones, DAX, FTSE, Nikkei, Hang Seng, ASX, oro y WTI en velas de 5 minutos (Dukascopy) por partes, en paralelo, y prueba en todos
+# (y en el Nasdaq) la ruptura del rango de apertura (scripts/generador/indices.py). Se relanza mientras falten días.
+
+on:
+  schedule:
+    - cron: "53 6 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos de descarga"
+        default: "45"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: m1
+  cancel-in-progress: false
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        clave: [nasdaq, ftse, dax]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests numpy
+      - name: Descargar
+        run: python -u scripts/generador/nasdaq_datos.py ${{ inputs.minutos || 45 }} ${{ matrix.clave }} m1
+      - name: Guardar
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          k=${{ matrix.clave }}
+          rm -rf /tmp/idx && mkdir -p /tmp/idx && cp -r data/generador/m1/$k /tmp/idx/
+          for i in 1 2 3 4 5; do
+            git fetch origin main && git reset --hard origin/main
+            mkdir -p data/generador/m1 && rm -rf data/generador/m1/$k && cp -r /tmp/idx/$k data/generador/m1/$k
+            git add data/generador/m1/$k
+            git diff --cached --quiet && break
+            git commit -m "Apertura 1 minuto: datos de $k $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push && break
+            sleep $((RANDOM % 20 + 5))
+          done
+
+  probar:
+    needs: bajar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - name: Probar
+        run: cd scripts/generador && python -u indices.py
+      - name: Guardar
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/generador/indices.json data/generador/indices_ops.json /tmp/
+          for i in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            cp /tmp/indices.json /tmp/indices_ops.json data/generador/
+            git add data/generador/indices.json data/generador/indices_ops.json
+            git diff --cached --quiet && break
+            git commit -m "Índices 5 minutos: prueba $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push && break
+            sleep 10
+          done
+      - name: Encadenar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python -c "
+          import json,sys
+          ok=all(json.load(open(f'data/generador/m1/{k}/meta.json')).get('completo') for k in ('nasdaq','ftse','dax'))
+          sys.exit(0 if ok else 1)"; then
+            echo "completo"
+          else
+            gh workflow run m1.yml -R ${{ github.repository }} --ref main
+          fi

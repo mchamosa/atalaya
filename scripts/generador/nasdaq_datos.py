@@ -19,11 +19,17 @@ from pathlib import Path
 
 MINUTOS = float(sys.argv[1]) if len(sys.argv) > 1 else 45
 CLAVE = sys.argv[2] if len(sys.argv) > 2 else "nasdaq"
+# modo m1: velas de 1 minuto solo alrededor de la apertura (para saber qué lado rompe antes cuando en la vela
+# de 5 minutos rompen los dos)
+M1 = len(sys.argv) > 3 and sys.argv[3] == "m1"
 # franja UTC que se guarda: Nueva York de 12 a 22 UTC; el DAX de 6 a 17 UTC (8:00 a 17:30 de Fráncfort)
 # si la franja pasa por medianoche UTC (Asia, Australia) se guarda de a a 24 y de 0 a b, y se bajan también los domingos
 FRANJA = {"dax": (6, 17), "ftse": (5, 17), "nikkei": (23, 7), "hangseng": (0, 9), "asx": (21, 7),
           "oro": (10, 19), "wti": (11, 20)}.get(CLAVE, (12, 22))
+if M1:
+    FRANJA = {"ftse": (6, 9), "dax": (6, 9)}.get(CLAVE, (13, 16))
 ENVUELVE = FRANJA[0] > FRANJA[1]
+PASO = 60 if M1 else 300
 
 
 def en_franja(s):
@@ -38,6 +44,8 @@ import datos_oro as D  # noqa: E402
 
 UTC = timezone.utc
 OUT = D.ROOT / "data" / "generador" / ("nasdaq" if CLAVE == "nasdaq" else f"idx/{CLAVE}")
+if M1:
+    OUT = D.ROOT / "data" / "generador" / "m1" / CLAVE
 INICIO = date(2012, 1, 2)
 
 
@@ -52,7 +60,7 @@ def dia(d: date):
     for t, o, h, l, c in D.decode(D.parse(raw, t0)):
         if not en_franja(t - t0):
             continue
-        k = t - t % 300
+        k = t - t % PASO
         if k not in velas:
             velas[k] = [k, o, h, l, c]
         else:
