@@ -3,14 +3,14 @@
 //| Ruptura del rango de 9:00 a 9:30 de Nueva York en el Nasdaq 100  |
 //| Mismas reglas que la prueba de Atalaya (pestaña Ideas):          |
 //|  - se marca el máximo y el mínimo de 9:00 a 9:30 (hora de NY)    |
-//|  - se ponen dos órdenes stop, una en cada lado; la primera que   |
-//|    entra anula la otra (una operación al día)                    |
+//|  - se entra a mercado en la primera ruptura de uno de los dos    |
+//|    lados (una operación al día)                                  |
 //|  - stop al 0,45 % del precio (o fijo en puntos), objetivo 5 veces|
 //|  - todo se cierra a las 16:00 de Nueva York                      |
 //| Riesgo por operación en % del balance al empezar el día.         |
 //+------------------------------------------------------------------+
 #property copyright "Atalaya"
-#property version   "1.30"
+#property version   "1.40"
 #property strict
 
 #include <Trade\Trade.mqh>
@@ -136,6 +136,10 @@ void Seguir()
    }
 }
 
+// estado del día: rango medido y si ya se ha entrado
+double   rangoMax = 0, rangoMin = 0;
+int      diaRango = -1, diaEntrada = -1;
+
 void Gestionar()
 {
    datetime ahora = TimeCurrent();
@@ -152,53 +156,35 @@ void Gestionar()
       return;
    }
    Seguir();
-   // si ya ha entrado una, se borra la otra orden
-   if (HayPosicion() && Pendientes() > 0) BorrarPendientes();
+   if (m < Minutos(FinRango)) return;
 
-   // poner las órdenes una vez al día, al acabar el rango
-   if (diaHecho == hoy || m < Minutos(FinRango)) return;
-   if (m > Minutos(FinRango) + 60) { diaHecho = hoy; return; }   // si el EA arranca tarde, ese día no opera
-   if (HayPosicion() || Pendientes() > 0) { diaHecho = hoy; return; }   // tras reiniciar el EA, no duplicar órdenes
-   if (PararSiEquityPct > 0 && AccountInfoDouble(ACCOUNT_EQUITY) < equityInicio * (1 - PararSiEquityPct / 100.0)) { diaHecho = hoy; return; }
-
-   datetime base = InicioDiaNY(ahora);
-   datetime t0 = base + Minutos(InicioRango) * 60, t1 = base + Minutos(FinRango) * 60 - 1;
-   double hi[], lo[];
-   int n1 = CopyHigh(_Symbol, PERIOD_M1, t0, t1, hi), n2 = CopyLow(_Symbol, PERIOD_M1, t0, t1, lo);
-   if (n1 < 20 || n2 < 20) { diaHecho = hoy; Print("Rango incompleto (", n1, " velas): hoy no se opera"); return; }
-   double rh = hi[ArrayMaximum(hi)], rl = lo[ArrayMinimum(lo)];
-
+   // 1) al acabar el rango, medirlo una vez
+   if (diaRango != hoy)
+   {
+      if (m > Minutos(FinRango) + 60) { diaRango = hoy; diaEntrada = hoy; return; }   // el EA arrancó tarde: hoy no
+      if (PararSiEquityPct > 0 && AccountInfoDouble(ACCOUNT_EQUITY) < equityInicio * (1 - PararSiEquityPct / 100.0)) { diaRango = hoy; diaEntrada = hoy; return; }
+      datetime base = InicioDiaNY(ahora);
+      datetime t0 = base + Minutos(InicioRango) * 60, t1 = base + Minutos(FinRango) * 60 - 1;
+      double hi[], lo[];
+      int n1 = CopyHigh(_Symbol, PERIOD_M1, t0, t1, hi), n2 = CopyLow(_Symbol, PERIOD_M1, t0, t1, lo);
+      diaRango = hoy;
+      if (n1 < 20 || n2 < 20) { diaEntrada = hoy; Print("Rango incompleto (", n1, " velas): hoy no se opera"); return; }
+      rangoMax = hi[ArrayMaximum(hi)]; rangoMin = lo[ArrayMinimum(lo)];
+      balanceDia = AccountInfoDouble(ACCOUNT_BALANCE);
+      if (HayPosicion()) diaEntrada = hoy;                       // tras reiniciar el EA con una abierta
+      PrintFormat("Rango NY %s: máximo %.2f, mínimo %.2f", TimeToString(base, TIME_DATE), rangoMax, rangoMin);
+   }
+   // 2) entrar a mercado en la primera ruptura (como en la prueba de Atalaya); una vez al día
+   if (diaEntrada == hoy || HayPosicion()) return;
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
-   double spread = ask - bid;
-   if (SpreadMaxPuntos > 0 && spread > SpreadMaxPuntos * Punto()) return;   // se reintenta en el siguiente tick
-   balanceDia = AccountInfoDouble(ACCOUNT_BALANCE);
-   diaHecho = hoy;
-
-   datetime expira = base + Minutos(Cierre) * 60;
-   double nivelC = NormalizeDouble(rh + spread, digitos);   // la compra entra cuando el precio (bid) rompe el máximo
-   double nivelV = NormalizeDouble(rl, digitos);
-   // compra
-   if (bid > rh)                                            // ya está por encima: a mercado, como en la prueba
-   {
-      double dist = Distancia(ask), lot = Lotes(dist, true, ask);
-      if (lot > 0) trade.Buy(lot, _Symbol, 0, NormalizeDouble(ask - dist, digitos), NormalizeDouble(ask + Objetivo * dist, digitos), "Rango NY");
-      return;
-   }
-   if (bid < rl)
-   {
-      double dist = Distancia(bid), lot = Lotes(dist, false, bid);
-      if (lot > 0) trade.Sell(lot, _Symbol, 0, NormalizeDouble(bid + dist, digitos), NormalizeDouble(bid - Objetivo * dist, digitos), "Rango NY");
-      return;
-   }
-   double dC = Distancia(nivelC), dV = Distancia(nivelV);
-   double lC = Lotes(dC, true, nivelC), lV = Lotes(dV, false, nivelV);
-   // si el símbolo no admite órdenes con hora de caducidad, se ponen sin ella (se borran igual al cierre)
-   ENUM_ORDER_TYPE_TIME tipo = ((SymbolInfoInteger(_Symbol, SYMBOL_EXPIRATION_MODE) & SYMBOL_EXPIRATION_SPECIFIED) != 0) ? ORDER_TIME_SPECIFIED : ORDER_TIME_GTC;
-   if (tipo == ORDER_TIME_GTC) expira = 0;
-   bool okC = true, okV = true;
-   if (lC > 0) okC = trade.BuyStop(lC, nivelC, _Symbol, NormalizeDouble(nivelC - dC, digitos), NormalizeDouble(nivelC + Objetivo * dC, digitos), tipo, expira, "Rango NY");
-   if (!okC) PrintFormat("Orden de compra rechazada: %u %s", trade.ResultRetcode(), trade.ResultRetcodeDescription());
-   if (lV > 0) okV = trade.SellStop(lV, nivelV, _Symbol, NormalizeDouble(nivelV + dV, digitos), NormalizeDouble(nivelV - Objetivo * dV, digitos), tipo, expira, "Rango NY");
-   if (!okV) PrintFormat("Orden de venta rechazada: %u %s", trade.ResultRetcode(), trade.ResultRetcodeDescription());
-   PrintFormat("Rango NY %s: máximo %.2f, mínimo %.2f, lotes %.2f / %.2f, ask %.2f, bid %.2f", TimeToString(base, TIME_DATE), rh, rl, lC, lV, ask, bid);
+   if (SpreadMaxPuntos > 0 && ask - bid > SpreadMaxPuntos * Punto()) return;   // diferencial anormal: se espera
+   bool compra = bid > rangoMax, venta = bid < rangoMin;
+   if (!compra && !venta) return;
+   double precio = compra ? ask : bid, dist = Distancia(precio), lot = Lotes(dist, compra, precio);
+   diaEntrada = hoy;
+   if (lot <= 0) return;
+   bool ok = compra ? trade.Buy(lot, _Symbol, 0, NormalizeDouble(ask - dist, digitos), NormalizeDouble(ask + Objetivo * dist, digitos), "Rango NY")
+                    : trade.Sell(lot, _Symbol, 0, NormalizeDouble(bid + dist, digitos), NormalizeDouble(bid - Objetivo * dist, digitos), "Rango NY");
+   if (!ok) { PrintFormat("Orden rechazada: %u %s", trade.ResultRetcode(), trade.ResultRetcodeDescription()); diaEntrada = -1; }
+   else PrintFormat("Entrada %s %.2f lotes a %.2f (rango %.2f - %.2f)", compra ? "compra" : "venta", lot, precio, rangoMin, rangoMax);
 }
