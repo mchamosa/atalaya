@@ -812,36 +812,294 @@
   },
   "earnings": []
  },
- "updated": "2026-12-29T15:00:59Z",
+ "updated": "2026-12-29T16:11:47Z",
  "orb": {
-  "run_at": "2026-12-25T15:14:08Z",
-  "as_of": "2026-12-25 10:07 ET",
+  "run_at": "2026-12-29T16:05:58Z",
+  "as_of": "2026-12-29 10:10 ET",
   "session": "ny",
   "session_name": "Nueva York",
   "or_minutes": 15,
   "scanned": 40,
   "universe": 40,
-  "hits": [],
+  "hits": [
+   {
+    "symbol": "EDEN",
+    "pair": "EDENUSDT",
+    "session": "ny",
+    "price": 0.05541,
+    "at": "10:10 AM",
+    "bar_start": "10:05",
+    "or_high": 0.05494,
+    "or_low": 0.0537,
+    "pct_over": 0.86,
+    "detect_price": 0.05541,
+    "detect_bar": "10:05",
+    "detect_ts": "2026-12-29T15:10:00Z",
+    "signal_ts": "2026-12-29T15:10:00Z",
+    "vol_ratio": 0.4,
+    "qv24": 9797614.209459,
+    "grade": {
+     "entry": 0.05541,
+     "stop": 0.05432,
+     "target": 0.05759,
+     "rr": 2.0,
+     "unit": "R",
+     "hist": {
+      "n": 4,
+      "win_pct": 50.0,
+      "avg": 0.6,
+      "avg_win": 1.8,
+      "avg_loss": 0.6,
+      "payoff": 3.0
+     },
+     "mc": {
+      "p_target": 0.5,
+      "p_stop": 0.25,
+      "p_neither": 0.25,
+      "p_green": 0.5,
+      "avg_R": 0.6,
+      "target_share": 0.667,
+      "historic": true
+     }
+    }
+   },
+   {
+    "symbol": "BARD",
+    "pair": "BARDUSDT",
+    "session": "ny",
+    "price": 0.0954,
+    "at": "9:55 AM",
+    "bar_start": "09:50",
+    "or_high": 0.0952,
+    "or_low": 0.093,
+    "pct_over": 0.21,
+    "detect_price": 0.0949,
+    "detect_bar": "10:05",
+    "detect_ts": "2026-12-29T15:10:00Z",
+    "signal_ts": "2026-12-29T14:55:00Z",
+    "vol_ratio": 1.83,
+    "qv24": 6438449.74322,
+    "grade": {
+     "entry": 0.0949,
+     "stop": 0.0941,
+     "target": 0.09649999999999999,
+     "rr": 2.0,
+     "unit": "R",
+     "hist": {
+      "n": 11,
+      "win_pct": 18.2,
+      "avg": -0.519,
+      "avg_win": 1.67,
+      "avg_loss": 1.006,
+      "payoff": 1.66
+     },
+     "mc": {
+      "p_target": 0.18181818181818182,
+      "p_stop": 0.6363636363636364,
+      "p_neither": 0.18181818181818182,
+      "p_green": 0.18181818181818182,
+      "avg_R": -0.519,
+      "target_share": 0.222,
+      "historic": true
+     }
+    }
+   },
+   {
+    "symbol": "DIA",
+    "pair": "DIAUSDT",
+    "session": "ny",
+    "price": 0.1584,
+    "at": "10:05 AM",
+    "bar_start": "10:00",
+    "or_high": 0.158,
+    "or_low": 0.1571,
+    "pct_over": 0.25,
+    "detect_price": 0.1585,
+    "detect_bar": "10:05",
+    "detect_ts": "2026-12-29T15:10:00Z",
+    "signal_ts": "2026-12-29T15:05:00Z",
+    "vol_ratio": 2.15,
+    "qv24": 4274426.00047,
+    "grade": {
+     "entry": 0.1585,
+     "stop": 0.15755,
+     "target": 0.16040000000000001,
+     "rr": 2.0,
+     "unit": "R",
+     "hist": {
+      "n": 5,
+      "win_pct": 60.0,
+      "avg": 0.384,
+      "avg_win": 1.413,
+      "avg_loss": 1.16,
+      "payoff": 1.22
+     },
+     "mc": {
+      "p_target": 0.4,
+      "p_stop": 0.4,
+      "p_neither": 0.2,
+      "p_green": 0.6,
+      "avg_R": 0.384,
+      "target_share": 0.5,
+      "historic": true
+     }
+    }
+   }
+  ],
   "market": {
    "orb": {
-    "n": 0
+    "n": 20,
+    "win_pct": 35.0,
+    "avg": -0.069,
+    "avg_win": 1.597,
+    "avg_loss": 0.967,
+    "payoff": 1.65
    }
   },
   "earnings": []
  },
  "orb_sessions": {
   "ny": {
-   "run_at": "2026-12-25T15:14:08Z",
-   "as_of": "2026-12-25 10:07 ET",
+   "run_at": "2026-12-29T16:05:58Z",
+   "as_of": "2026-12-29 10:10 ET",
    "session": "ny",
    "session_name": "Nueva York",
    "or_minutes": 15,
    "scanned": 40,
    "universe": 40,
-   "hits": [],
+   "hits": [
+    {
+     "symbol": "EDEN",
+     "pair": "EDENUSDT",
+     "session": "ny",
+     "price": 0.05541,
+     "at": "10:10 AM",
+     "bar_start": "10:05",
+     "or_high": 0.05494,
+     "or_low": 0.0537,
+     "pct_over": 0.86,
+     "detect_price": 0.05541,
+     "detect_bar": "10:05",
+     "detect_ts": "2026-12-29T15:10:00Z",
+     "signal_ts": "2026-12-29T15:10:00Z",
+     "vol_ratio": 0.4,
+     "qv24": 9797614.209459,
+     "grade": {
+      "entry": 0.05541,
+      "stop": 0.05432,
+      "target": 0.05759,
+      "rr": 2.0,
+      "unit": "R",
+      "hist": {
+       "n": 4,
+       "win_pct": 50.0,
+       "avg": 0.6,
+       "avg_win": 1.8,
+       "avg_loss": 0.6,
+       "payoff": 3.0
+      },
+      "mc": {
+       "p_target": 0.5,
+       "p_stop": 0.25,
+       "p_neither": 0.25,
+       "p_green": 0.5,
+       "avg_R": 0.6,
+       "target_share": 0.667,
+       "historic": true
+      }
+     }
+    },
+    {
+     "symbol": "BARD",
+     "pair": "BARDUSDT",
+     "session": "ny",
+     "price": 0.0954,
+     "at": "9:55 AM",
+     "bar_start": "09:50",
+     "or_high": 0.0952,
+     "or_low": 0.093,
+     "pct_over": 0.21,
+     "detect_price": 0.0949,
+     "detect_bar": "10:05",
+     "detect_ts": "2026-12-29T15:10:00Z",
+     "signal_ts": "2026-12-29T14:55:00Z",
+     "vol_ratio": 1.83,
+     "qv24": 6438449.74322,
+     "grade": {
+      "entry": 0.0949,
+      "stop": 0.0941,
+      "target": 0.09649999999999999,
+      "rr": 2.0,
+      "unit": "R",
+      "hist": {
+       "n": 11,
+       "win_pct": 18.2,
+       "avg": -0.519,
+       "avg_win": 1.67,
+       "avg_loss": 1.006,
+       "payoff": 1.66
+      },
+      "mc": {
+       "p_target": 0.18181818181818182,
+       "p_stop": 0.6363636363636364,
+       "p_neither": 0.18181818181818182,
+       "p_green": 0.18181818181818182,
+       "avg_R": -0.519,
+       "target_share": 0.222,
+       "historic": true
+      }
+     }
+    },
+    {
+     "symbol": "DIA",
+     "pair": "DIAUSDT",
+     "session": "ny",
+     "price": 0.1584,
+     "at": "10:05 AM",
+     "bar_start": "10:00",
+     "or_high": 0.158,
+     "or_low": 0.1571,
+     "pct_over": 0.25,
+     "detect_price": 0.1585,
+     "detect_bar": "10:05",
+     "detect_ts": "2026-12-29T15:10:00Z",
+     "signal_ts": "2026-12-29T15:05:00Z",
+     "vol_ratio": 2.15,
+     "qv24": 4274426.00047,
+     "grade": {
+      "entry": 0.1585,
+      "stop": 0.15755,
+      "target": 0.16040000000000001,
+      "rr": 2.0,
+      "unit": "R",
+      "hist": {
+       "n": 5,
+       "win_pct": 60.0,
+       "avg": 0.384,
+       "avg_win": 1.413,
+       "avg_loss": 1.16,
+       "payoff": 1.22
+      },
+      "mc": {
+       "p_target": 0.4,
+       "p_stop": 0.4,
+       "p_neither": 0.2,
+       "p_green": 0.6,
+       "avg_R": 0.384,
+       "target_share": 0.5,
+       "historic": true
+      }
+     }
+    }
+   ],
    "market": {
     "orb": {
-     "n": 0
+     "n": 20,
+     "win_pct": 35.0,
+     "avg": -0.069,
+     "avg_win": 1.597,
+     "avg_loss": 0.967,
+     "payoff": 1.65
     }
    },
    "earnings": []
