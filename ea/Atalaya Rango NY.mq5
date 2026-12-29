@@ -10,7 +10,7 @@
 //| Riesgo por operación en % del balance al empezar el día.         |
 //+------------------------------------------------------------------+
 #property copyright "Atalaya"
-#property version   "1.20"
+#property version   "1.30"
 #property strict
 
 #include <Trade\Trade.mqh>
@@ -20,6 +20,7 @@ input double StopPct          = 0.45;   // Stop en % del precio de entrada (0 = 
 input double StopPuntos       = 90;     // Stop fijo en puntos del índice (solo si StopPct = 0)
 input double RiesgoMaxPct     = 1.0;    // Si el lote mínimo arriesga más que RiesgoPct, se acepta hasta este % (si no, no opera)
 input double Objetivo         = 5.0;    // Objetivo = N veces el stop
+input double TrailingR        = 2.0;    // Stop dinámico: cuando gana N veces el stop, el stop sigue al precio a N veces el stop (0 = no)
 input int    ServidorMenosNY  = 7;      // Horas que va el reloj del servidor por delante de Nueva York (FTMO: 7)
 input string InicioRango      = "09:00"; // Inicio del rango (hora de Nueva York)
 input string FinRango         = "09:30"; // Fin del rango (hora de Nueva York)
@@ -117,6 +118,24 @@ double Lotes(double distancia, bool compra, double precio)
 
 double Distancia(double precio) { return StopPct > 0 ? precio * StopPct / 100.0 : StopPuntos * Punto(); }
 
+void Seguir()
+{
+   if (TrailingR <= 0) return;
+   int digitos = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
+   for (int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      if (PositionGetSymbol(i) != _Symbol || PositionGetInteger(POSITION_MAGIC) != Magico) continue;
+      bool compra = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY;
+      double e = PositionGetDouble(POSITION_PRICE_OPEN), sl = PositionGetDouble(POSITION_SL), tp = PositionGetDouble(POSITION_TP);
+      double dist = Distancia(e), p = compra ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+      double fav = compra ? p - e : e - p;
+      if (fav < TrailingR * dist) continue;
+      double nuevo = NormalizeDouble(compra ? p - TrailingR * dist : p + TrailingR * dist, digitos);
+      if ((compra && nuevo > sl + SymbolInfoDouble(_Symbol, SYMBOL_POINT)) || (!compra && (sl == 0 || nuevo < sl - SymbolInfoDouble(_Symbol, SYMBOL_POINT))))
+         trade.PositionModify(PositionGetInteger(POSITION_TICKET), nuevo, tp);
+   }
+}
+
 void Gestionar()
 {
    datetime ahora = TimeCurrent();
@@ -132,6 +151,7 @@ void Gestionar()
       if (HayPosicion() || Pendientes() > 0) CerrarTodo();
       return;
    }
+   Seguir();
    // si ya ha entrado una, se borra la otra orden
    if (HayPosicion() && Pendientes() > 0) BorrarPendientes();
 
