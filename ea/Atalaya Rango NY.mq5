@@ -10,7 +10,7 @@
 //| Riesgo por operación en % del balance al empezar el día.         |
 //+------------------------------------------------------------------+
 #property copyright "Atalaya"
-#property version   "1.50"
+#property version   "1.60"
 #property strict
 
 #include <Trade\Trade.mqh>
@@ -26,6 +26,7 @@ input string InicioRango      = "09:00"; // Inicio del rango (hora de Nueva York
 input string FinRango         = "09:30"; // Fin del rango (hora de Nueva York)
 input string Cierre           = "16:00"; // Cierre de todo (hora de Nueva York)
 input bool   ConfirmarCierre  = true;   // Entrar solo cuando una vela de 5 minutos CIERRA fuera del rango (false = al primer toque)
+input ENUM_TIMEFRAMES MarcoConfirmar = PERIOD_M5; // Vela que tiene que cerrar fuera del rango (M1, M5, M15...)
 input double SpreadMaxPuntos  = 5;      // No poner órdenes si el diferencial es mayor (puntos del índice, 0 = sin filtro)
 input double PararSiEquityPct = 0;      // Dejar de operar si la equity cae este % desde el inicio (0 = no)
 input long   Magico           = 930930;
@@ -183,9 +184,9 @@ void Gestionar()
    if (ConfirmarCierre)
    {
       // la última vela de 5 minutos ya cerrada, y que haya empezado después del fin del rango
-      datetime tv = iTime(_Symbol, PERIOD_M5, 1);
+      datetime tv = iTime(_Symbol, MarcoConfirmar, 1);
       if (tv < InicioDiaNY(ahora) + Minutos(FinRango) * 60) return;
-      double cv = iClose(_Symbol, PERIOD_M5, 1);
+      double cv = iClose(_Symbol, MarcoConfirmar, 1);
       compra = cv > rangoMax; venta = cv < rangoMin;
    }
    if (!compra && !venta) return;
