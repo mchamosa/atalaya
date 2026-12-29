@@ -155,6 +155,9 @@ void Gestionar()
    diaHecho = hoy;
 
    datetime expira = base + Minutos(Cierre) * 60;
+   // no todos los brokers aceptan órdenes con fecha de caducidad: si no, sin caducidad (el EA las borra al cierre)
+   ENUM_ORDER_TYPE_TIME tipoTiempo = ((SymbolInfoInteger(_Symbol, SYMBOL_EXPIRATION_MODE) & SYMBOL_EXPIRATION_SPECIFIED) != 0) ? ORDER_TIME_SPECIFIED : ORDER_TIME_GTC;
+   if (tipoTiempo == ORDER_TIME_GTC) expira = 0;
    double nivelC = NormalizeDouble(rh + spread, digitos);   // la compra entra cuando el precio (bid) rompe el máximo
    double nivelV = NormalizeDouble(rl, digitos);
    // compra
