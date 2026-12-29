@@ -20,7 +20,7 @@ input double StopPct          = 0.45;   // Stop en % del precio de entrada (0 = 
 input double StopPuntos       = 90;     // Stop fijo en puntos del índice (solo si StopPct = 0)
 input double RiesgoMaxPct     = 1.0;    // Si el lote mínimo arriesga más que RiesgoPct, se acepta hasta este % (si no, no opera)
 input double Objetivo         = 5.0;    // Objetivo = N veces el stop
-input double TrailingR        = 2.0;    // Stop dinámico: cuando gana N veces el stop, el stop sigue al precio a N veces el stop (0 = no)
+input double TrailingR        = 1.5;    // Stop dinámico: cuando gana N veces el stop, el stop sigue al precio a N veces el stop (0 = no)
 input int    ServidorMenosNY  = 7;      // Horas que va el reloj del servidor por delante de Nueva York (FTMO: 7)
 input string InicioRango      = "09:00"; // Inicio del rango (hora de Nueva York)
 input string FinRango         = "09:30"; // Fin del rango (hora de Nueva York)
