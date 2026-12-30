@@ -10,14 +10,19 @@
 //| Riesgo por operación en % del balance al empezar el día.         |
 //| 1.70: recompras en los retrocesos cuando la operación ya gana;   |
 //|       todas comparten el stop, que sube con el precio.           |
+//| 1.80: riesgo con freno: si el balance cae FrenoCaidaPct % desde  |
+//|       el inicial, se arriesga RiesgoFrenoPct en vez de RiesgoPct.|
 //+------------------------------------------------------------------+
 #property copyright "Atalaya"
-#property version   "1.70"
+#property version   "1.80"
 #property strict
 
 #include <Trade\Trade.mqh>
 
-input double RiesgoPct        = 0.5;    // Riesgo por operación (% del balance)
+input double RiesgoPct        = 0.75;   // Riesgo por operación (% del balance)
+input double RiesgoFrenoPct   = 0.4;    // Riesgo cuando la cuenta va en pérdidas (freno)
+input double FrenoCaidaPct    = 4.0;    // Se frena si el balance cae este % desde el inicial (0 = sin freno)
+input double BalanceInicial   = 0;      // Balance inicial de la cuenta o del examen (0 = el que haya al arrancar el EA)
 input double StopPct          = 0.45;   // Stop en % del precio de entrada (0 = usar StopPuntos)
 input double StopPuntos       = 90;     // Stop fijo en puntos del índice (solo si StopPct = 0)
 input double RiesgoMaxPct     = 1.0;    // Si el lote mínimo arriesga más que RiesgoPct, se acepta hasta este % (si no, no opera)
@@ -108,7 +113,9 @@ double Lotes(double distancia, bool compra, double precio)
       perdida1 = distancia / ts * tv;
    }
    perdida1 = MathAbs(perdida1);
-   double riesgo = balanceDia * RiesgoPct / 100.0;
+   double base = BalanceInicial > 0 ? BalanceInicial : equityInicio;
+   bool freno = FrenoCaidaPct > 0 && balanceDia < base * (1 - FrenoCaidaPct / 100.0);
+   double riesgo = balanceDia * (freno ? RiesgoFrenoPct : RiesgoPct) / 100.0;
    double lotes = MathFloor(riesgo / perdida1 / paso) * paso;
    if (lotes < mn)
    {
