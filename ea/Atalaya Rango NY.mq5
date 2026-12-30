@@ -8,9 +8,11 @@
 //|  - stop al 0,45 % del precio (o fijo en puntos), objetivo 5 veces|
 //|  - todo se cierra a las 16:00 de Nueva York                      |
 //| Riesgo por operación en % del balance al empezar el día.         |
+//| 1.70: recompras en los retrocesos cuando la operación ya gana;   |
+//|       todas comparten el stop, que sube con el precio.           |
 //+------------------------------------------------------------------+
 #property copyright "Atalaya"
-#property version   "1.60"
+#property version   "1.70"
 #property strict
 
 #include <Trade\Trade.mqh>
@@ -27,6 +29,9 @@ input string FinRango         = "09:30"; // Fin del rango (hora de Nueva York)
 input string Cierre           = "16:00"; // Cierre de todo (hora de Nueva York)
 input bool   ConfirmarCierre  = true;   // Entrar solo cuando una vela de 5 minutos CIERRA fuera del rango (false = al primer toque)
 input ENUM_TIMEFRAMES MarcoConfirmar = PERIOD_M5; // Vela que tiene que cerrar fuera del rango (M1, M5, M15...)
+input int    Recompras          = 2;    // Recompras como máximo en los retrocesos (0 = no)
+input double RecompraTrasR      = 1.5;  // Se arma la recompra cuando el precio avanza N veces el stop desde la última entrada
+input double RecompraRetrocesoR = 0.5;  // Se recompra cuando retrocede N veces el stop desde el máximo
 input double SpreadMaxPuntos  = 5;      // No poner órdenes si el diferencial es mayor (puntos del índice, 0 = sin filtro)
 input double PararSiEquityPct = 0;      // Dejar de operar si la equity cae este % desde el inicio (0 = no)
 input long   Magico           = 930930;
@@ -120,22 +125,71 @@ double Lotes(double distancia, bool compra, double precio)
 
 double Distancia(double precio) { return StopPct > 0 ? precio * StopPct / 100.0 : StopPuntos * Punto(); }
 
+// estado de la operación del día (la primera entrada manda: stop dinámico y objetivo salen de ella)
+double   e1 = 0, dist1 = 0, lot1 = 0, mejor = 0, refRecompra = 0;
+int      lado = 0, recomprasHechas = 0;
+bool     armado = false;
+
+double StopActual()
+{
+   for (int i = PositionsTotal() - 1; i >= 0; i--)
+      if (PositionGetSymbol(i) == _Symbol && PositionGetInteger(POSITION_MAGIC) == Magico) return PositionGetDouble(POSITION_SL);
+   return 0;
+}
+
 void Seguir()
 {
-   if (TrailingR <= 0) return;
+   if (!HayPosicion()) { lado = 0; return; }
    int digitos = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
+   if (lado == 0)
+   {
+      // el EA se ha reiniciado con posiciones abiertas: se toma como primera la más antigua
+      datetime t0 = 0;
+      for (int i = PositionsTotal() - 1; i >= 0; i--)
+      {
+         if (PositionGetSymbol(i) != _Symbol || PositionGetInteger(POSITION_MAGIC) != Magico) continue;
+         datetime t = (datetime)PositionGetInteger(POSITION_TIME);
+         if (t0 == 0 || t < t0)
+         {
+            t0 = t; e1 = PositionGetDouble(POSITION_PRICE_OPEN); lot1 = PositionGetDouble(POSITION_VOLUME);
+            lado = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? 1 : -1;
+         }
+      }
+      dist1 = Distancia(e1); mejor = e1; refRecompra = e1; recomprasHechas = Recompras; armado = false;   // tras reiniciar no se recompra
+   }
+   double p = lado > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   if ((p - mejor) * lado > 0) mejor = p;
+   if (TrailingR <= 0 || (mejor - e1) * lado < TrailingR * dist1) return;
+   double nuevo = NormalizeDouble(mejor - lado * TrailingR * dist1, digitos);
    for (int i = PositionsTotal() - 1; i >= 0; i--)
    {
       if (PositionGetSymbol(i) != _Symbol || PositionGetInteger(POSITION_MAGIC) != Magico) continue;
-      bool compra = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY;
-      double e = PositionGetDouble(POSITION_PRICE_OPEN), sl = PositionGetDouble(POSITION_SL), tp = PositionGetDouble(POSITION_TP);
-      double dist = Distancia(e), p = compra ? SymbolInfoDouble(_Symbol, SYMBOL_BID) : SymbolInfoDouble(_Symbol, SYMBOL_ASK);
-      double fav = compra ? p - e : e - p;
-      if (fav < TrailingR * dist) continue;
-      double nuevo = NormalizeDouble(compra ? p - TrailingR * dist : p + TrailingR * dist, digitos);
-      if ((compra && nuevo > sl + SymbolInfoDouble(_Symbol, SYMBOL_POINT)) || (!compra && (sl == 0 || nuevo < sl - SymbolInfoDouble(_Symbol, SYMBOL_POINT))))
+      double sl = PositionGetDouble(POSITION_SL), tp = PositionGetDouble(POSITION_TP);
+      if ((lado > 0 && nuevo > sl + SymbolInfoDouble(_Symbol, SYMBOL_POINT)) || (lado < 0 && (sl == 0 || nuevo < sl - SymbolInfoDouble(_Symbol, SYMBOL_POINT))))
          trade.PositionModify(PositionGetInteger(POSITION_TICKET), nuevo, tp);
    }
+}
+
+void Recomprar()
+{
+   if (Recompras <= 0 || lado == 0 || recomprasHechas >= Recompras || !HayPosicion()) return;
+   int digitos = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
+   if ((mejor - refRecompra) * lado >= RecompraTrasR * dist1) armado = true;
+   if (!armado) return;
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if (SpreadMaxPuntos > 0 && ask - bid > SpreadMaxPuntos * Punto()) return;
+   double precio = lado > 0 ? ask : bid, nivel = mejor - lado * RecompraRetrocesoR * dist1;
+   if ((precio - nivel) * lado > 0) return;                       // aún no ha retrocedido lo suficiente
+   double sl = StopActual();
+   if (sl == 0 || (precio - sl) * lado <= 0) return;               // el stop común tiene que quedar por debajo (compras) o por encima (ventas)
+   double tp = NormalizeDouble(e1 + lado * Objetivo * dist1, digitos);
+   bool ok = lado > 0 ? trade.Buy(lot1, _Symbol, 0, sl, tp, "Recompra") : trade.Sell(lot1, _Symbol, 0, sl, tp, "Recompra");
+   if (ok)
+   {
+      recomprasHechas++; refRecompra = precio; armado = false;
+      PrintFormat("Recompra %d de %d: %.2f lotes a %.2f (stop común %.2f)", recomprasHechas, Recompras, lot1, precio, sl);
+   }
+   else PrintFormat("Recompra rechazada: %u %s", trade.ResultRetcode(), trade.ResultRetcodeDescription());
 }
 
 // estado del día: rango medido y si ya se ha entrado
@@ -158,6 +212,7 @@ void Gestionar()
       return;
    }
    Seguir();
+   Recomprar();
    if (m < Minutos(FinRango)) return;
 
    // 1) al acabar el rango, medirlo una vez
@@ -196,5 +251,9 @@ void Gestionar()
    bool ok = compra ? trade.Buy(lot, _Symbol, 0, NormalizeDouble(ask - dist, digitos), NormalizeDouble(ask + Objetivo * dist, digitos), "Rango NY")
                     : trade.Sell(lot, _Symbol, 0, NormalizeDouble(bid + dist, digitos), NormalizeDouble(bid - Objetivo * dist, digitos), "Rango NY");
    if (!ok) { PrintFormat("Orden rechazada: %u %s", trade.ResultRetcode(), trade.ResultRetcodeDescription()); diaEntrada = -1; }
-   else PrintFormat("Entrada %s %.2f lotes a %.2f (rango %.2f - %.2f)", compra ? "compra" : "venta", lot, precio, rangoMin, rangoMax);
+   else
+   {
+      e1 = precio; dist1 = dist; lot1 = lot; lado = compra ? 1 : -1; mejor = precio; refRecompra = precio; recomprasHechas = 0; armado = false;
+      PrintFormat("Entrada %s %.2f lotes a %.2f (rango %.2f - %.2f)", compra ? "compra" : "venta", lot, precio, rangoMin, rangoMax);
+   }
 }
