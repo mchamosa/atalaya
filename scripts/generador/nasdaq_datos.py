@@ -24,7 +24,7 @@ CLAVE = sys.argv[2] if len(sys.argv) > 2 else "nasdaq"
 M1 = len(sys.argv) > 3 and sys.argv[3] == "m1"
 # franja UTC que se guarda: Nueva York de 12 a 22 UTC; el DAX de 6 a 17 UTC (8:00 a 17:30 de Fráncfort)
 # si la franja pasa por medianoche UTC (Asia, Australia) se guarda de a a 24 y de 0 a b, y se bajan también los domingos
-FRANJA = {"dax": (6, 17), "ftse": (5, 17), "nikkei": (23, 7), "hangseng": (0, 9), "asx": (21, 7),
+FRANJA = {"dax": (6, 17), "ibex": (6, 17), "ftse": (5, 17), "nikkei": (23, 7), "hangseng": (0, 9), "asx": (21, 7),
           "oro": (10, 19), "wti": (11, 20)}.get(CLAVE, (12, 22))
 if M1:
     FRANJA = {"ftse": (6, 9), "dax": (6, 9)}.get(CLAVE, (13, 16))

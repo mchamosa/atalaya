@@ -28,6 +28,7 @@ INDICES = {
     "sp500": {"nombre": "S&P 500", "dir": "idx/sp500", "tz": "America/New_York", "apertura": 570, "cierre": 960, "coste": 0.7},
     "dow": {"nombre": "Dow Jones", "dir": "idx/dow", "tz": "America/New_York", "apertura": 570, "cierre": 960, "coste": 3.0},
     "dax": {"nombre": "DAX 40", "dir": "idx/dax", "tz": "Europe/Berlin", "apertura": 540, "cierre": 1050, "coste": 2.0},
+    "ibex": {"nombre": "IBEX 35", "dir": "idx/ibex", "tz": "Europe/Madrid", "apertura": 540, "cierre": 1050, "coste": 5.0},
     "ftse": {"nombre": "FTSE 100", "dir": "idx/ftse", "tz": "Europe/London", "apertura": 480, "cierre": 990, "coste": 1.5},
     "nikkei": {"nombre": "Nikkei 225", "dir": "idx/nikkei", "tz": "Asia/Tokyo", "apertura": 540, "cierre": 900, "coste": 10.0},
     "hangseng": {"nombre": "Hang Seng", "dir": "idx/hangseng", "tz": "Asia/Hong_Kong", "apertura": 570, "cierre": 960, "coste": 8.0, "antes": 15},   # el CFD abre a las 9:15
