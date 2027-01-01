@@ -1,0 +1,6 @@
+{"nombre": "Falsa ruptura de niveles visibles en 4 horas",
+ "porque": "Detrás de los máximos y mínimos que todos ven se acumulan stops. Cuando el precio los salta y vuelve a cerrar dentro, quienes entraron en la ruptura quedan atrapados y al salir empujan en contra. No es un oscilador en extremo: la señal depende de un nivel concreto que falla.",
+ "marco": "H4",
+ "disparos": ["falsa20", "falsa55", "falsa100", "falsa_ayer", "falsa_semana"],
+ "filtros": ["ninguno", "ema200", "contra_ema200", "adx_bajo", "adx_alto", "chop_alto", "vol_alta", "vol_baja"],
+ "salidas": ["corta", "media", "larga", "tiempo"]}

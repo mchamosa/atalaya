@@ -463,3 +463,55 @@ FILTROS.update({
     "pivote": ("A favor del pivote del día", lambda v: lado(v.c, _pivote(v)[0])),
     "heikin": ("Heikin Ashi a favor", lambda v: lado(heikin(v.o, v.h, v.l, v.c), 0)),
 })
+
+
+# ------------------------------------------------------------ falsas rupturas y sesiones
+def _falsa(v, alto, bajo):
+    """Pasa un nivel ya conocido y cierra otra vez dentro, en la misma vela o en la siguiente."""
+    pa, pb, pc = prev(alto), prev(bajo), prev(v.c)
+    compra = ((v.l < bajo) & (v.c > bajo) & (pc >= bajo)) | ((pc < pb) & (v.c > pb))
+    venta = ((v.h > alto) & (v.c < alto) & (pc <= alto)) | ((pc > pa) & (v.c < pa))
+    return compra & ~venta, venta & ~compra
+
+
+def _semana(v):
+    """Máximo y mínimo de la semana anterior (de lunes a domingo)."""
+    s = (v.t // 86400 + 3) // 7; _, f = np.unique(s, return_index=True); p = np.searchsorted(s[f], s); q = np.maximum(p - 1, 0)
+    return tuple(np.where(p > 0, x[q], np.nan) for x in (np.maximum.reduceat(v.h, f), np.minimum.reduceat(v.l, f)))
+
+
+def _hora(v):
+    return (v.t % 86400) // 3600
+
+
+def _asia(v):
+    """Rango de las velas que abren de 00 a 06 UTC, conocido solo cuando ese tramo ha terminado."""
+    d, h = v.t // 86400, _hora(v); _, f = np.unique(d, return_index=True); p = np.searchsorted(d[f], d)
+    a, b = np.maximum.reduceat(np.where(h < 7, v.h, -np.inf), f), np.minimum.reduceat(np.where(h < 7, v.l, np.inf), f)
+    a, b = np.where(np.isfinite(a), a, np.nan), np.where(np.isfinite(b), b, np.nan)
+    return tuple(np.where(h >= 7, x[p], np.nan) for x in (a, b))
+
+
+def _asia_ruptura(v):
+    """Primer cierre fuera del rango asiático (la vela anterior cerraba dentro o era de la sesión asiática)."""
+    a, b = _asia(v); pa, pb, pc = prev(a), prev(b), prev(v.c)
+    return (v.c > a) & ~(pc > pa), (v.c < b) & ~(pc < pb)
+
+
+def _asia_estrecha(v):
+    a, b = _asia(v); return (a - b < 3 * v.a,) * 2
+
+
+for n in (20, 55, 100):
+    D[f"falsa{n}"] = (f"Falsa ruptura del extremo de {n} velas", lambda v, n=n: _falsa(v, prev(hh(v.h, n)), prev(ll(v.l, n))))
+D.update({
+    "falsa_ayer": ("Falsa ruptura del máximo o mínimo de ayer", lambda v: _falsa(v, *_ayer(v)[:2])),
+    "falsa_semana": ("Falsa ruptura del máximo o mínimo de la semana pasada", lambda v: _falsa(v, *_semana(v))),
+    "semana": ("Rompe el máximo o mínimo de la semana pasada", lambda v: (cruza(v.c, _semana(v)[0])[0], cruza(v.c, _semana(v)[1])[1])),
+    "asia": ("Primer cierre fuera del rango asiático", _asia_ruptura),
+})
+FILTROS.update({
+    "londres": ("Mañana europea (velas de 07 a 11 UTC)", lambda v: ((_hora(v) >= 7) & (_hora(v) < 12),) * 2),
+    "nueva_york": ("Tarde europea (velas de 12 a 16 UTC)", lambda v: ((_hora(v) >= 12) & (_hora(v) < 17),) * 2),
+    "asia_estrecha": ("Rango asiático menor de 3 ATR", _asia_estrecha),
+})

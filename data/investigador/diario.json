@@ -661,9 +661,655 @@
     }
    },
    "estado": "descartada"
+  },
+  {
+   "id": "004_retroceso_d1",
+   "sello": "e92a2dc315c0f750",
+   "alta": "2027-01-01T03:42+00:00",
+   "numero": 12,
+   "nombre": "Retroceso dentro de la tendencia en velas diarias",
+   "porque": "La tendencia de varios meses suele persistir, pero a corto plazo hay recogida de beneficios y ventas forzadas que la interrumpen unos días. Comprar el retroceso a favor del fondo junta los dos efectos, a diferencia de entrar en la ruptura, y en diario el coste pesa poco.",
+   "marco": "D1",
+   "disparos": [
+    "rsi2",
+    "rsi3",
+    "rsi7",
+    "boll_vuelta_10_1.5",
+    "boll_vuelta",
+    "estocastico",
+    "stoch_rsi",
+    "williams",
+    "cci_vuelta",
+    "demarker"
+   ],
+   "filtros": [
+    "ema200",
+    "ema_50_200",
+    "momento120",
+    "momento60",
+    "sma100",
+    "reg100"
+   ],
+   "salidas": [
+    "corta",
+    "media",
+    "tiempo",
+    "dinamica_ancha"
+   ],
+   "resultado": {
+    "ops": 923,
+    "r": -48.9,
+    "r_op": -0.053,
+    "pf": 0.88,
+    "dd": 70.4
+   },
+   "sin_costes_r": -37.8,
+   "doble_costes_r": -60.0,
+   "azar_r_op": -0.013,
+   "por_ano": {
+    "2016": 12.5,
+    "2017": -14.5,
+    "2018": -20.1,
+    "2019": -6.7,
+    "2020": -4.9,
+    "2021": -1.5,
+    "2022": 1.7,
+    "2023": -18.5,
+    "2024": -1.1,
+    "2025": 4.2,
+    "2026": -5.6
+   },
+   "activos": {
+    "oro": {
+     "nombre": "Oro",
+     "ops": 70,
+     "r": -4.1,
+     "r_op": -0.058,
+     "pf": 0.87,
+     "dd": 14.4,
+     "r_2026": 4.2,
+     "elegida": "RSI estocástico vuelve del extremo · A favor de la media simple de 100 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "plata": {
+     "nombre": "Plata",
+     "ops": 65,
+     "r": -3.3,
+     "r_op": -0.051,
+     "pf": 0.89,
+     "dd": 11.5,
+     "r_2026": 2.5,
+     "elegida": "DeMarker (14) vuelve del extremo · Regresión de 100 velas a favor · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "cobre": {
+     "nombre": "Cobre",
+     "ops": 81,
+     "r": -4.4,
+     "r_op": -0.054,
+     "pf": 0.88,
+     "dd": 10.0,
+     "r_2026": -1.1,
+     "elegida": "RSI estocástico vuelve del extremo · Momento de 120 velas a favor · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "brent": {
+     "nombre": "Brent",
+     "ops": 57,
+     "r": -3.3,
+     "r_op": -0.057,
+     "pf": 0.87,
+     "dd": 7.4,
+     "r_2026": -2.9,
+     "elegida": "Vuelve dentro de la banda de Bollinger (10; 1,5) · A favor de la exponencial de 200 · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "wti": {
+     "nombre": "WTI",
+     "ops": 48,
+     "r": 0.0,
+     "r_op": 0.0,
+     "pf": 1.0,
+     "dd": 8.4,
+     "r_2026": 1.1,
+     "elegida": "RSI estocástico vuelve del extremo · A favor de la exponencial de 200 · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "gas": {
+     "nombre": "Gas natural",
+     "ops": 106,
+     "r": -8.9,
+     "r_op": -0.084,
+     "pf": 0.82,
+     "dd": 14.1,
+     "r_2026": 0.0,
+     "elegida": "RSI (3) vuelve de 15 o 85 · Exponencial 50 a favor respecto a la 200 · stop 3 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR"
+    },
+    "soja": {
+     "nombre": "Soja",
+     "ops": 30,
+     "r": -4.9,
+     "r_op": -0.163,
+     "pf": 0.7,
+     "dd": 7.0,
+     "r_2026": 0.0,
+     "elegida": "RSI estocástico vuelve del extremo · Regresión de 100 velas a favor · stop 3 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR"
+    },
+    "eurusd": {
+     "nombre": "EUR/USD",
+     "ops": 92,
+     "r": 2.5,
+     "r_op": 0.027,
+     "pf": 1.07,
+     "dd": 10.6,
+     "r_2026": -1.1,
+     "elegida": "RSI (3) vuelve de 15 o 85 · Momento de 120 velas a favor · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "gbpusd": {
+     "nombre": "GBP/USD",
+     "ops": 98,
+     "r": 2.3,
+     "r_op": 0.024,
+     "pf": 1.06,
+     "dd": 8.2,
+     "r_2026": -3.7,
+     "elegida": "Vuelve dentro de la banda de Bollinger (10; 1,5) · A favor de la media simple de 100 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "usdjpy": {
+     "nombre": "USD/JPY",
+     "ops": 94,
+     "r": -8.7,
+     "r_op": -0.092,
+     "pf": 0.81,
+     "dd": 12.4,
+     "r_2026": -1.4,
+     "elegida": "RSI (2) bajo 10 o sobre 90 · Momento de 60 velas a favor · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "usdchf": {
+     "nombre": "USD/CHF",
+     "ops": 63,
+     "r": -12.9,
+     "r_op": -0.206,
+     "pf": 0.65,
+     "dd": 21.4,
+     "r_2026": 3.0,
+     "elegida": "RSI estocástico vuelve del extremo · Momento de 60 velas a favor · stop 3 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR"
+    },
+    "audusd": {
+     "nombre": "AUD/USD",
+     "ops": 79,
+     "r": -1.1,
+     "r_op": -0.014,
+     "pf": 0.97,
+     "dd": 10.0,
+     "r_2026": 0.7,
+     "elegida": "RSI (2) bajo 10 o sobre 90 · Momento de 120 velas a favor · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "nzdusd": {
+     "nombre": "NZD/USD",
+     "ops": 40,
+     "r": -2.2,
+     "r_op": -0.055,
+     "pf": 0.88,
+     "dd": 5.8,
+     "r_2026": -7.1,
+     "elegida": "RSI (2) bajo 10 o sobre 90 · Momento de 120 velas a favor · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    }
+   },
+   "combinaciones": 240,
+   "pruebas": {
+    "Operaciones suficientes": {
+     "ok": true,
+     "valor": "923"
+    },
+    "Gana con costes": {
+     "ok": false,
+     "valor": "-48.9 R"
+    },
+    "Gana con el doble de costes": {
+     "ok": false,
+     "valor": "-60.0 R"
+    },
+    "Gana en la mayoría de activos": {
+     "ok": false,
+     "valor": "15%"
+    },
+    "Gana en la mayoría de años": {
+     "ok": false,
+     "valor": "30%"
+    },
+    "Mejor que el azar": {
+     "ok": false,
+     "valor": "probabilidad de ser suerte 0.8306, hace falta menos de 0.0042"
+    }
+   },
+   "estado": "descartada"
+  },
+  {
+   "id": "005_falsa_ruptura_h4",
+   "sello": "e77c0734860ff583",
+   "alta": "2027-01-01T03:42+00:00",
+   "numero": 13,
+   "nombre": "Falsa ruptura de niveles visibles en 4 horas",
+   "porque": "Detrás de los máximos y mínimos que todos ven se acumulan stops. Cuando el precio los salta y vuelve a cerrar dentro, quienes entraron en la ruptura quedan atrapados y al salir empujan en contra. No es un oscilador en extremo: la señal depende de un nivel concreto que falla.",
+   "marco": "H4",
+   "disparos": [
+    "falsa20",
+    "falsa55",
+    "falsa100",
+    "falsa_ayer",
+    "falsa_semana"
+   ],
+   "filtros": [
+    "ninguno",
+    "ema200",
+    "contra_ema200",
+    "adx_bajo",
+    "adx_alto",
+    "chop_alto",
+    "vol_alta",
+    "vol_baja"
+   ],
+   "salidas": [
+    "corta",
+    "media",
+    "larga",
+    "tiempo"
+   ],
+   "resultado": {
+    "ops": 3062,
+    "r": -134.6,
+    "r_op": -0.044,
+    "pf": 0.92,
+    "dd": 146.1
+   },
+   "sin_costes_r": -40.2,
+   "doble_costes_r": -229.0,
+   "azar_r_op": -0.031,
+   "por_ano": {
+    "2016": -7.8,
+    "2017": -6.7,
+    "2018": -24.1,
+    "2019": 1.8,
+    "2020": -14.0,
+    "2021": -10.8,
+    "2022": -2.7,
+    "2023": -13.2,
+    "2024": -19.1,
+    "2025": -38.2,
+    "2026": -48.9
+   },
+   "activos": {
+    "oro": {
+     "nombre": "Oro",
+     "ops": 301,
+     "r": -16.6,
+     "r_op": -0.055,
+     "pf": 0.89,
+     "dd": 24.3,
+     "r_2026": -2.9,
+     "elegida": "Falsa ruptura del máximo o mínimo de ayer · ADX (14) sobre 25: hay tendencia · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "plata": {
+     "nombre": "Plata",
+     "ops": 100,
+     "r": -9.9,
+     "r_op": -0.099,
+     "pf": 0.83,
+     "dd": 13.1,
+     "r_2026": -1.7,
+     "elegida": "Falsa ruptura del extremo de 55 velas · Choppiness sobre 55: mercado revuelto · stop 3 ATR, sin objetivo, máx. 24 velas"
+    },
+    "cobre": {
+     "nombre": "Cobre",
+     "ops": 329,
+     "r": -12.6,
+     "r_op": -0.038,
+     "pf": 0.93,
+     "dd": 30.6,
+     "r_2026": -2.4,
+     "elegida": "Falsa ruptura del extremo de 55 velas · ADX (14) bajo 20: mercado lateral · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "brent": {
+     "nombre": "Brent",
+     "ops": 358,
+     "r": -4.5,
+     "r_op": -0.013,
+     "pf": 0.98,
+     "dd": 18.8,
+     "r_2026": 3.6,
+     "elegida": "Falsa ruptura del máximo o mínimo de la semana pasada · En contra de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "wti": {
+     "nombre": "WTI",
+     "ops": 274,
+     "r": 4.4,
+     "r_op": 0.016,
+     "pf": 1.03,
+     "dd": 15.9,
+     "r_2026": 0.4,
+     "elegida": "Falsa ruptura del máximo o mínimo de la semana pasada · Choppiness sobre 55: mercado revuelto · stop 3 ATR, sin objetivo, máx. 24 velas"
+    },
+    "gas": {
+     "nombre": "Gas natural",
+     "ops": 245,
+     "r": -32.8,
+     "r_op": -0.134,
+     "pf": 0.77,
+     "dd": 38.5,
+     "r_2026": 0.0,
+     "elegida": "Falsa ruptura del máximo o mínimo de la semana pasada · A favor de la exponencial de 200 · stop 3 ATR, sin objetivo, máx. 24 velas"
+    },
+    "soja": {
+     "nombre": "Soja",
+     "ops": 195,
+     "r": -20.0,
+     "r_op": -0.103,
+     "pf": 0.84,
+     "dd": 30.8,
+     "r_2026": -13.5,
+     "elegida": "Falsa ruptura del máximo o mínimo de la semana pasada · Choppiness sobre 55: mercado revuelto · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "eurusd": {
+     "nombre": "EUR/USD",
+     "ops": 206,
+     "r": -27.1,
+     "r_op": -0.132,
+     "pf": 0.75,
+     "dd": 30.2,
+     "r_2026": -13.7,
+     "elegida": "Falsa ruptura del extremo de 55 velas · En contra de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "gbpusd": {
+     "nombre": "GBP/USD",
+     "ops": 212,
+     "r": 8.8,
+     "r_op": 0.042,
+     "pf": 1.09,
+     "dd": 14.4,
+     "r_2026": -3.8,
+     "elegida": "Falsa ruptura del extremo de 55 velas · ADX (14) bajo 20: mercado lateral · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "usdjpy": {
+     "nombre": "USD/JPY",
+     "ops": 223,
+     "r": -1.4,
+     "r_op": -0.006,
+     "pf": 0.99,
+     "dd": 18.7,
+     "r_2026": -4.6,
+     "elegida": "Falsa ruptura del máximo o mínimo de ayer · A favor de la exponencial de 200 · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "usdchf": {
+     "nombre": "USD/CHF",
+     "ops": 158,
+     "r": 2.7,
+     "r_op": 0.017,
+     "pf": 1.04,
+     "dd": 13.9,
+     "r_2026": -6.6,
+     "elegida": "Falsa ruptura del máximo o mínimo de la semana pasada · Volatilidad sobre su media · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "audusd": {
+     "nombre": "AUD/USD",
+     "ops": 163,
+     "r": -18.8,
+     "r_op": -0.116,
+     "pf": 0.79,
+     "dd": 30.1,
+     "r_2026": -4.6,
+     "elegida": "Falsa ruptura del extremo de 55 velas · ADX (14) bajo 20: mercado lateral · stop 3 ATR, sin objetivo, máx. 24 velas"
+    },
+    "nzdusd": {
+     "nombre": "NZD/USD",
+     "ops": 298,
+     "r": -6.7,
+     "r_op": -0.023,
+     "pf": 0.96,
+     "dd": 19.3,
+     "r_2026": 1.1,
+     "elegida": "Falsa ruptura del máximo o mínimo de la semana pasada · ADX (14) sobre 25: hay tendencia · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    }
+   },
+   "combinaciones": 160,
+   "pruebas": {
+    "Operaciones suficientes": {
+     "ok": true,
+     "valor": "3062"
+    },
+    "Gana con costes": {
+     "ok": false,
+     "valor": "-134.6 R"
+    },
+    "Gana con el doble de costes": {
+     "ok": false,
+     "valor": "-229.0 R"
+    },
+    "Gana en la mayoría de activos": {
+     "ok": false,
+     "valor": "23%"
+    },
+    "Gana en la mayoría de años": {
+     "ok": false,
+     "valor": "10%"
+    },
+    "Mejor que el azar": {
+     "ok": false,
+     "valor": "probabilidad de ser suerte 0.7279, hace falta menos de 0.0038"
+    }
+   },
+   "estado": "descartada"
+  },
+  {
+   "id": "006_sesion_h1",
+   "sello": "429a16be8c3b4c14",
+   "alta": "2027-01-01T03:42+00:00",
+   "numero": 14,
+   "nombre": "Ruptura de niveles con la apertura europea y americana en 1 hora",
+   "porque": "El volumen y la información llegan con las aperturas de Londres y Nueva York. La noche asiática deja un rango con poca liquidez y el primer cierre fuera de él, o de los niveles de ayer o de la semana, puede marcar la dirección del día. El riesgo es el coste, que en una hora pesa más.",
+   "marco": "H1",
+   "disparos": [
+    "asia",
+    "ayer",
+    "semana",
+    "pivote_r1"
+   ],
+   "filtros": [
+    "ninguno",
+    "londres",
+    "nueva_york",
+    "asia_estrecha",
+    "ema200",
+    "momento120",
+    "vol_baja"
+   ],
+   "salidas": [
+    "corta",
+    "media",
+    "larga",
+    "dinamica"
+   ],
+   "resultado": {
+    "ops": 6604,
+    "r": -65.9,
+    "r_op": -0.01,
+    "pf": 0.98,
+    "dd": 172.5
+   },
+   "sin_costes_r": 295.6,
+   "doble_costes_r": -427.3,
+   "azar_r_op": -0.044,
+   "por_ano": {
+    "2016": 67.7,
+    "2017": -27.1,
+    "2018": -29.8,
+    "2019": -56.9,
+    "2020": 36.3,
+    "2021": -47.9,
+    "2022": 44.9,
+    "2023": -22.0,
+    "2024": -7.7,
+    "2025": -23.4,
+    "2026": 34.2
+   },
+   "activos": {
+    "oro": {
+     "nombre": "Oro",
+     "ops": 604,
+     "r": -5.7,
+     "r_op": -0.009,
+     "pf": 0.98,
+     "dd": 38.5,
+     "r_2026": 16.3,
+     "elegida": "Primer cierre fuera del rango asiático · Volatilidad bajo su media · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "plata": {
+     "nombre": "Plata",
+     "ops": 0,
+     "r": 0,
+     "r_op": 0,
+     "pf": 0,
+     "dd": 0,
+     "r_2026": 0.0,
+     "elegida": null
+    },
+    "cobre": {
+     "nombre": "Cobre",
+     "ops": 38,
+     "r": -1.5,
+     "r_op": -0.04,
+     "pf": 0.92,
+     "dd": 6.1,
+     "r_2026": -1.6,
+     "elegida": "Rompe el máximo o mínimo de la semana pasada · Mañana europea (velas de 07 a 11 UTC) · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "brent": {
+     "nombre": "Brent",
+     "ops": 548,
+     "r": -23.4,
+     "r_op": -0.043,
+     "pf": 0.93,
+     "dd": 57.2,
+     "r_2026": -2.5,
+     "elegida": "Rompe el máximo o mínimo de la semana pasada · Volatilidad bajo su media · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "wti": {
+     "nombre": "WTI",
+     "ops": 859,
+     "r": 46.5,
+     "r_op": 0.054,
+     "pf": 1.08,
+     "dd": 45.1,
+     "r_2026": 13.8,
+     "elegida": "Rompe R1 o S1 del día · Mañana europea (velas de 07 a 11 UTC) · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "gas": {
+     "nombre": "Gas natural",
+     "ops": 433,
+     "r": -6.3,
+     "r_op": -0.015,
+     "pf": 0.98,
+     "dd": 46.2,
+     "r_2026": -16.4,
+     "elegida": "Rompe el máximo o mínimo de la semana pasada · Tarde europea (velas de 12 a 16 UTC) · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "soja": {
+     "nombre": "Soja",
+     "ops": 225,
+     "r": -48.5,
+     "r_op": -0.215,
+     "pf": 0.74,
+     "dd": 54.3,
+     "r_2026": 0.0,
+     "elegida": "Primer cierre fuera del rango asiático · Volatilidad bajo su media · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "eurusd": {
+     "nombre": "EUR/USD",
+     "ops": 857,
+     "r": -9.6,
+     "r_op": -0.011,
+     "pf": 0.98,
+     "dd": 43.8,
+     "r_2026": 12.4,
+     "elegida": "Primer cierre fuera del rango asiático · Volatilidad bajo su media · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "gbpusd": {
+     "nombre": "GBP/USD",
+     "ops": 944,
+     "r": -25.2,
+     "r_op": -0.027,
+     "pf": 0.95,
+     "dd": 45.3,
+     "r_2026": 19.7,
+     "elegida": "Primer cierre fuera del rango asiático · Volatilidad bajo su media · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "usdjpy": {
+     "nombre": "USD/JPY",
+     "ops": 1364,
+     "r": 77.8,
+     "r_op": 0.057,
+     "pf": 1.11,
+     "dd": 47.2,
+     "r_2026": -6.8,
+     "elegida": "Primer cierre fuera del rango asiático · Volatilidad bajo su media · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "usdchf": {
+     "nombre": "USD/CHF",
+     "ops": 133,
+     "r": -20.9,
+     "r_op": -0.157,
+     "pf": 0.73,
+     "dd": 28.7,
+     "r_2026": -0.9,
+     "elegida": "Rompe el máximo o mínimo de la semana pasada · Volatilidad bajo su media · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR"
+    },
+    "audusd": {
+     "nombre": "AUD/USD",
+     "ops": 253,
+     "r": -29.8,
+     "r_op": -0.118,
+     "pf": 0.82,
+     "dd": 35.0,
+     "r_2026": 0.1,
+     "elegida": "Rompe el máximo o mínimo de la semana pasada · Volatilidad bajo su media · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "nzdusd": {
+     "nombre": "NZD/USD",
+     "ops": 346,
+     "r": -19.2,
+     "r_op": -0.056,
+     "pf": 0.92,
+     "dd": 44.6,
+     "r_2026": 0.0,
+     "elegida": "Primer cierre fuera del rango asiático · Volatilidad bajo su media · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    }
+   },
+   "combinaciones": 112,
+   "pruebas": {
+    "Operaciones suficientes": {
+     "ok": true,
+     "valor": "6604"
+    },
+    "Gana con costes": {
+     "ok": false,
+     "valor": "-65.9 R"
+    },
+    "Gana con el doble de costes": {
+     "ok": false,
+     "valor": "-427.3 R"
+    },
+    "Gana en la mayoría de activos": {
+     "ok": false,
+     "valor": "17%"
+    },
+    "Gana en la mayoría de años": {
+     "ok": false,
+     "valor": "30%"
+    },
+    "Mejor que el azar": {
+     "ok": false,
+     "valor": "probabilidad de ser suerte 0.0450, hace falta menos de 0.0036"
+    }
+   },
+   "estado": "descartada"
   }
  ],
- "actualizado": "2027-01-01T02:44Z",
+ "actualizado": "2027-01-01T03:42Z",
  "previas": 8,
  "reglas": {
   "min_ops": 200,
@@ -766,6 +1412,13 @@
   "Martillo o estrella fugaz",
   "Rompe tras la vela más estrecha de 7",
   "Vuelve dentro del canal de regresión de 50",
+  "Falsa ruptura del extremo de 20 velas",
+  "Falsa ruptura del extremo de 55 velas",
+  "Falsa ruptura del extremo de 100 velas",
+  "Falsa ruptura del máximo o mínimo de ayer",
+  "Falsa ruptura del máximo o mínimo de la semana pasada",
+  "Rompe el máximo o mínimo de la semana pasada",
+  "Primer cierre fuera del rango asiático",
   "A favor de la exponencial de 200",
   "En contra de la exponencial de 200",
   "Exponencial 50 a favor respecto a la 200",
@@ -792,6 +1445,9 @@
   "ADX (14) subiendo",
   "Bandas de Bollinger estrechas",
   "A favor del pivote del día",
-  "Heikin Ashi a favor"
+  "Heikin Ashi a favor",
+  "Mañana europea (velas de 07 a 11 UTC)",
+  "Tarde europea (velas de 12 a 16 UTC)",
+  "Rango asiático menor de 3 ATR"
  ]
 }
