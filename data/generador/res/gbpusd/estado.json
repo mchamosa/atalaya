@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 2828057648,
-  "construir": 4573521,
-  "aprobadas": 10324,
-  "horas": 52.7,
-  "ruido_intentos": 921924995,
-  "ruido_aprobadas": 2339,
-  "vueltas": 30,
-  "azar_intentos": 1414183710,
-  "azar_aprobadas": 22,
-  "ruido_azar_intentos": 467658980,
+  "intentos": 2918633648,
+  "construir": 4723907,
+  "aprobadas": 10697,
+  "horas": 54.7,
+  "ruido_intentos": 951029495,
+  "ruido_aprobadas": 2356,
+  "vueltas": 31,
+  "azar_intentos": 1459473167,
+  "azar_aprobadas": 24,
+  "ruido_azar_intentos": 482450558,
   "ruido_azar_aprobadas": 21
  },
  "vueltas": [
+  {
+   "fecha": "2027-01-01T04:39Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 2.0,
+   "real": {
+    "intentos": 90576000,
+    "geneticos": 45286543,
+    "construir": 150386,
+    "aprobadas_azar": 2,
+    "fuera_de_muestra": 488,
+    "costes_x2": 488,
+    "vecinos": 488,
+    "anos": 488,
+    "sin_tendencia": 488,
+    "monte_carlo": 488,
+    "plata": 373,
+    "aprobadas": 373,
+    "intentos_azar": 45289457
+   },
+   "ruido": {
+    "intentos": 29104500,
+    "geneticos": 14312922,
+    "construir": 9301,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 35,
+    "costes_x2": 35,
+    "vecinos": 35,
+    "anos": 35,
+    "sin_tendencia": 35,
+    "monte_carlo": 35,
+    "plata": 17,
+    "aprobadas": 17,
+    "intentos_azar": 14791578
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2027-01-01T02:11Z",
    "tandas": 3,
@@ -1161,7 +1199,7 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2027-01-01T02:11Z",
+ "actualizado": "2027-01-01T04:39Z",
  "pool": 9,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -1172,13 +1210,12 @@
   "marco": "H1",
   "fuente": "Dukascopy (GBPUSD, BID)",
   "desde": "2012-01-01",
-  "hasta": "2026-12-29 23:00",
-  "velas": 93465,
+  "hasta": "2026-12-31 21:00",
+  "velas": 93511,
   "huecos": [
-   "2026-12",
    "2027-01"
   ],
-  "actualizado": "2027-01-01T00:15:48Z"
+  "actualizado": "2027-01-01T02:23:25Z"
  },
  "activo": "gbpusd",
  "nombre": "GBP/USD",
