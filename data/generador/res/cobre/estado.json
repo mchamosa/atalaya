@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 2793809314,
-  "construir": 996898,
-  "aprobadas": 663,
-  "horas": 48.2,
-  "ruido_intentos": 923716827,
+  "intentos": 2884296314,
+  "construir": 1027506,
+  "aprobadas": 675,
+  "horas": 50.2,
+  "ruido_intentos": 953063827,
   "ruido_aprobadas": 284,
-  "vueltas": 29,
-  "azar_intentos": 1398676300,
+  "vueltas": 30,
+  "azar_intentos": 1443927045,
   "azar_aprobadas": 1,
-  "ruido_azar_intentos": 482849646,
+  "ruido_azar_intentos": 498293058,
   "ruido_azar_aprobadas": 1
  },
  "vueltas": [
+  {
+   "fecha": "2027-01-01T02:11Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 2.0,
+   "real": {
+    "intentos": 90487000,
+    "geneticos": 45236255,
+    "construir": 30608,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 1022,
+    "costes_x2": 1022,
+    "vecinos": 1022,
+    "anos": 1022,
+    "sin_tendencia": 1022,
+    "monte_carlo": 1022,
+    "plata": 12,
+    "aprobadas": 12,
+    "intentos_azar": 45250745
+   },
+   "ruido": {
+    "intentos": 29347000,
+    "geneticos": 13903588,
+    "construir": 1560,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 6,
+    "costes_x2": 6,
+    "vecinos": 6,
+    "anos": 6,
+    "sin_tendencia": 6,
+    "monte_carlo": 6,
+    "plata": 0,
+    "aprobadas": 0,
+    "intentos_azar": 15443412
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-31T05:30Z",
    "tandas": 3,
@@ -1123,7 +1161,7 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2026-12-31T05:30Z",
+ "actualizado": "2027-01-01T02:11Z",
  "pool": 2,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -1137,9 +1175,11 @@
   "hasta": "2026-12-29 23:00",
   "velas": 87789,
   "huecos": [
-   "2026-12"
+   "2026-11",
+   "2026-12",
+   "2027-01"
   ],
-  "actualizado": "2026-12-31T01:24:23Z"
+  "actualizado": "2027-01-01T00:07:17Z"
  },
  "activo": "cobre",
  "nombre": "Cobre",

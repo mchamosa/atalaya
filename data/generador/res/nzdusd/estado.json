@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 2702786649,
-  "construir": 3724953,
-  "aprobadas": 1943084,
-  "horas": 51.65,
-  "ruido_intentos": 925974326,
-  "ruido_aprobadas": 5221,
-  "vueltas": 29,
-  "azar_intentos": 1351475025,
+  "intentos": 2795131482,
+  "construir": 3785987,
+  "aprobadas": 1943528,
+  "horas": 53.52,
+  "ruido_intentos": 959307659,
+  "ruido_aprobadas": 5233,
+  "vueltas": 30,
+  "azar_intentos": 1397639966,
   "azar_aprobadas": 13953,
-  "ruido_azar_intentos": 472180711,
+  "ruido_azar_intentos": 489049141,
   "ruido_azar_aprobadas": 47
  },
  "vueltas": [
+  {
+   "fecha": "2027-01-01T02:11Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.87,
+   "real": {
+    "intentos": 92344833,
+    "geneticos": 46179892,
+    "construir": 61034,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 472,
+    "costes_x2": 472,
+    "vecinos": 472,
+    "anos": 472,
+    "sin_tendencia": 472,
+    "monte_carlo": 472,
+    "plata": 444,
+    "aprobadas": 444,
+    "intentos_azar": 46164941
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 16464903,
+    "construir": 11778,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 50,
+    "costes_x2": 50,
+    "vecinos": 50,
+    "anos": 50,
+    "sin_tendencia": 50,
+    "monte_carlo": 50,
+    "plata": 12,
+    "aprobadas": 12,
+    "intentos_azar": 16868430
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2026-12-31T05:30Z",
    "tandas": 3,
@@ -1123,7 +1161,7 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2026-12-31T05:30Z",
+ "actualizado": "2027-01-01T02:11Z",
  "pool": 13,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -1134,13 +1172,14 @@
   "marco": "H1",
   "fuente": "Dukascopy (NZDUSD, BID)",
   "desde": "2012-01-01",
-  "hasta": "2026-12-28 23:00",
-  "velas": 93422,
+  "hasta": "2026-12-30 23:00",
+  "velas": 93470,
   "huecos": [
    "2026-11",
-   "2026-12"
+   "2026-12",
+   "2027-01"
   ],
-  "actualizado": "2026-12-31T01:46:03Z"
+  "actualizado": "2027-01-01T00:24:34Z"
  },
  "activo": "nzdusd",
  "nombre": "NZD/USD",

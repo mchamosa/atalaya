@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-12",
  "totales": {
-  "intentos": 3521448315,
-  "construir": 5020636,
-  "aprobadas": 127962,
-  "horas": 65.2,
-  "ruido_intentos": 1035791827,
-  "ruido_aprobadas": 7769,
-  "vueltas": 37,
-  "azar_intentos": 1411708397,
-  "azar_aprobadas": 1524,
-  "ruido_azar_intentos": 471223504,
+  "intentos": 3621448314,
+  "construir": 5197591,
+  "aprobadas": 129740,
+  "horas": 66.72,
+  "ruido_intentos": 1069125160,
+  "ruido_aprobadas": 7770,
+  "vueltas": 38,
+  "azar_intentos": 1461706794,
+  "azar_aprobadas": 1543,
+  "ruido_azar_intentos": 487892924,
   "ruido_azar_aprobadas": 91
  },
  "vueltas": [
+  {
+   "fecha": "2027-01-01T02:11Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.52,
+   "real": {
+    "intentos": 99999999,
+    "geneticos": 50001602,
+    "construir": 176955,
+    "aprobadas_azar": 19,
+    "fuera_de_muestra": 2024,
+    "costes_x2": 2024,
+    "vecinos": 2024,
+    "anos": 1937,
+    "sin_tendencia": 1937,
+    "monte_carlo": 1937,
+    "plata": 1778,
+    "aprobadas": 1778,
+    "intentos_azar": 49998397
+   },
+   "ruido": {
+    "intentos": 33333333,
+    "geneticos": 16663913,
+    "construir": 22198,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 31,
+    "costes_x2": 31,
+    "vecinos": 31,
+    "anos": 31,
+    "sin_tendencia": 31,
+    "monte_carlo": 31,
+    "plata": 1,
+    "aprobadas": 1,
+    "intentos_azar": 16669420
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 25.1
+  },
   {
    "fecha": "2026-12-31T05:30Z",
    "tandas": 3,
@@ -1370,7 +1408,7 @@
    "minutos_max": 15.5
   }
  ],
- "actualizado": "2026-12-31T05:30Z",
+ "actualizado": "2027-01-01T02:11Z",
  "pool": 68,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -1383,8 +1421,12 @@
   "desde": "2012-01-01",
   "hasta": "2026-12-30 23:00",
   "velas": 89363,
-  "huecos": [],
-  "actualizado": "2026-12-31T01:33:22Z"
+  "huecos": [
+   "2026-11",
+   "2026-12",
+   "2027-01"
+  ],
+  "actualizado": "2027-01-01T00:02:54Z"
  },
  "coste_usd_onza": 0.35,
  "filtros": {
