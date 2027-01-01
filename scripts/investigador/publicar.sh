@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 RUTAS=(scripts/investigador data/investigador investigador.html)
-TMP=$(mktemp -d); tar --exclude=__pycache__ -cf "$TMP/inv.tar" "${RUTAS[@]}"
+TMP=$(mktemp -d); tar --exclude=__pycache__ --exclude=data/investigador/continuo.json --exclude=data/investigador/nasdaq.json -cf "$TMP/inv.tar" "${RUTAS[@]}"
 W=$(mktemp -d); trap 'git worktree remove --force "$W/w" 2>/dev/null || true' EXIT
 for i in 1 2 3 4; do
   git fetch -q origin main

@@ -125,6 +125,8 @@ footer a{color:var(--mut)}
 <main>
   <div class="panel"><h2>Investigador <span class="count" id="n"></span></h2>
     <p class="sub" id="res">Cargando…</p></div>
+  <div class="panel"><h2>Búsqueda continua <span class="count" id="cn"></span></h2><p class="sub" id="cs">Cargando…</p><div id="ct"></div></div>
+  <div class="panel"><h2>Nasdaq, rango de 9:00 a 9:30 <span class="count">En observación</span></h2><p class="sub" id="ns">Cargando…</p><div id="nt"></div></div>
   <div id="lista"></div>
   <div class="panel"><h2>Cómo decide</h2>
     <p class="sub">Cada plantilla combina indicadores y salidas en todos los activos. Cada año elige la mejor combinación con los cuatro anteriores y solo cuenta lo que hace el año siguiente. Después se compara con las mismas señales movidas al azar en el tiempo. Cuantas más plantillas se prueban, más exigente es el listón. Lo que pasa todas las pruebas sigue en simulado desde ese día, sin dinero real. 1 R es lo que se arriesga en cada operación.</p>
@@ -149,6 +151,18 @@ fetch('data/investigador/diario.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;r
    <details><summary>Por año y por activo</summary><div class="wrap" style="margin-top:8px"><table><thead><tr><th>Año</th><th class="num">R</th></tr></thead><tbody>${Object.entries(x.por_ano).map(([k,v])=>`<tr><td>${k}</td><td class="num">${R(v)}</td></tr>`).join('')}</tbody></table></div>
    <div class="wrap" style="margin-top:8px"><table><thead><tr><th>Activo</th><th class="num">Ops.</th><th class="num">R</th><th>Última combinación elegida</th></tr></thead><tbody>${Object.values(x.activos).map(a=>`<tr><td>${esc(a.nombre)}</td><td class="num">${a.ops}</td><td class="num">${R(a.r)}</td><td class="wrapcell">${esc(a.elegida||'Ninguna')}</td></tr>`).join('')}</tbody></table></div></details></div>`).join('');
 }).catch(()=>{$('#res').textContent='No se ha podido cargar el diario.'});
+const JS=f=>fetch(f+'?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
+JS('data/investigador/continuo.json').then(d=>{
+  $('#cn').textContent=nf(d.combinaciones/1e6,1)+' millones de combinaciones';
+  $('#cs').textContent=`${nf(d.horas)} horas de cálculo. Ahora: ${d.ahora}. Actualizado el ${new Date(d.actualizado).toLocaleString('es-ES')}. Cada año se eligen las 20 mejores reglas con los 4 años anteriores. El resultado es la media por regla de 2016 a 2025, comparada con la misma búsqueda sobre señales barajadas.`;
+  $('#ct').innerHTML='<div class="wrap"><table><thead><tr><th>Búsqueda</th><th class="num">Real</th><th class="num">Al azar</th><th>Veredicto</th></tr></thead><tbody>'+Object.entries(d.resultados).map(([k,x])=>{const [f,m]=k.split('|'),j=x.juicio,r=x.mundos['0'];return `<tr><td>${esc(m)}, hasta ${esc(f)} filtros</td><td class="num">${r?R(r.r):''}</td><td class="num">${j?R(j.azar):''}</td><td>${x.alta?'<span class="pass">En simulado</span>':j?'<span class="block">No supera el azar o los costes</span>':'Comparando: '+(Object.keys(x.mundos).length-1)+' de 20'}</td></tr>`}).join('')+'</tbody></table></div>'+
+  Object.entries(d.resultados).filter(([k,x])=>x.cartera_txt).map(([k,x])=>`<details><summary>Reglas elegidas para este año en ${esc(k.split('|')[1])}, hasta ${esc(k.split('|')[0])} filtros${x.seguimiento?`: ${nf(x.seguimiento.r)} R en ${x.seguimiento.ops} operaciones desde el alta`:''}</summary><ul style="columns:1">${x.cartera_txt.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`).join('');
+}).catch(()=>{$('#cs').textContent='Sin datos todavía.'});
+JS('data/investigador/nasdaq.json').then(d=>{
+  $('#ns').textContent=`La prueba original se saltaba los días en que la misma vela rompe los dos lados del rango. Las filas corregidas los cuentan. Simulado desde el ${d.simulado.alta.split('-').reverse().join('/')}: ${nf(d.simulado.r)} R en ${d.simulado.ops} operaciones.`;
+  const P=['2012-2021','2022-2025','2026'];
+  $('#nt').innerHTML='<div class="wrap"><table><thead><tr><th>Caso</th>'+P.map(p=>`<th class="num">${p}</th>`).join('')+'</tr></thead><tbody>'+d.casos.map(c=>`<tr><td class="wrapcell">${esc(c.nombre)}</td>${P.map(p=>`<td class="num">${R(c[p].r)}</td>`).join('')}</tr>`).join('')+'</tbody></table></div>';
+}).catch(()=>{$('#ns').textContent='Sin datos todavía.'});
 </script>
 <script data-goatcounter="https://atalaya-mchamosa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

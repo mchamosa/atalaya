@@ -1,0 +1,78 @@
+name: Investigador · búsqueda continua
+
+# Hasta 20 horas al día combinando indicadores (scripts/investigador/continuo.py).
+# Cada ejecución trabaja unas 4 o 5 horas, guarda cada hora y lanza la siguiente. El horario es solo un respaldo.
+on:
+  schedule:
+    - cron: "9 0,6,12,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: investigador-continuo
+  cancel-in-progress: false
+
+env:
+  HORAS_DIA: "20"
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts
+            data/generador
+            data/investigador
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy numba
+      - name: Buscar y guardar
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          queda() { python3 -c "
+          import json,datetime as d
+          try: h=json.load(open('data/investigador/continuo.json'))['dias'].get(d.datetime.now(d.timezone.utc).strftime('%Y-%m-%d'),0)
+          except Exception: h=0
+          print(1 if h<$HORAS_DIA else 0)"; }
+          cp data/investigador/aviso.json /tmp/aviso.json 2>/dev/null || true
+          while [ $SECONDS -lt 13800 ] && [ "$(queda)" = "1" ]; do
+            python3 -u scripts/investigador/continuo.py --minutos 55
+            python3 scripts/investigador/nasdaq_estres.py > /dev/null || echo "fallo en la prueba del Nasdaq"
+            if [ -f data/investigador/aviso.json ] && ! cmp -s data/investigador/aviso.json /tmp/aviso.json; then
+              cp data/investigador/aviso.json /tmp/aviso.json
+              python3 - <<'PY' || echo "fallo en el aviso"
+          import json, os, urllib.request
+          t = os.environ.get("NTFY_TOPIC", "").strip(); a = json.load(open("data/investigador/aviso.json"))
+          if t:
+              b = json.dumps({"topic": t, "title": a["titulo"], "message": a["mensaje"], "tags": ["microscope"], "click": "https://mchamosa.github.io/atalaya/investigador.html"}).encode()
+              urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=b, method="POST", headers={"Content-Type": "application/json"}), timeout=20).read()
+          PY
+            fi
+            mkdir -p /tmp/inv && cp data/investigador/continuo.json data/investigador/nasdaq.json /tmp/inv/
+            for i in 1 2 3 4; do
+              git fetch -q --depth 1 origin main && git reset -q --hard origin/main
+              cp /tmp/inv/*.json data/investigador/
+              git add data/investigador/continuo.json data/investigador/nasdaq.json
+              git diff --cached --quiet && break
+              git commit -qm "Investigador: búsqueda continua $(date -u +'%Y-%m-%d %H:%M') UTC"
+              git push -q && break
+              sleep 10
+            done
+          done
+          echo "SEGUIR=$(queda)" >> $GITHUB_ENV
+      - name: Encadenar
+        if: success() && env.SEGUIR == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run investigador-continuo.yml -R ${{ github.repository }} --ref main

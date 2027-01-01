@@ -9,3 +9,4 @@ Busca estrategias solo, cada noche, al estilo StrategyQuant: bloques de indicado
 5. Todo queda en `data/investigador/diario.json`, también lo que falla.
 6. Solo se publican ficheros con `publicar.sh`: `scripts/investigador`, `data/investigador` e `investigador.html`. No se toca el escáner, el robot ni el generador, ni se ejecutan órdenes.
 7. Bloques nuevos en `indicadores.py`, siempre causales (`probar.py --causal`). Los que ya usa una plantilla no se modifican.
+8. La búsqueda continua (`continuo.py`, flujo `investigador-continuo.yml`) va aparte, hasta 20 horas al día, y es la única que escribe `continuo.json` y `nasdaq.json`. La tarea nocturna no los toca ni modifica `continuo.py`. Las claves de los bloques que ya existen no se cambian ni se borran: la búsqueda las usa.
