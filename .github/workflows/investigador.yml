@@ -1,0 +1,33 @@
+name: Investigador · aviso
+
+# Envía por ntfy el último aviso del investigador (una idea pasa a simulado o algo ha fallado).
+on:
+  push:
+    branches: [main]
+    paths: ["data/investigador/aviso.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  aviso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: data/investigador
+      - name: Enviar
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          t = os.environ.get("NTFY_TOPIC", "").strip()
+          a = json.load(open("data/investigador/aviso.json"))
+          if t:
+              b = json.dumps({"topic": t, "title": a["titulo"], "message": a["mensaje"], "tags": ["microscope"],
+                              "click": "https://mchamosa.github.io/atalaya/investigador.html"}).encode()
+              urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=b, method="POST",
+                                     headers={"Content-Type": "application/json"}), timeout=20).read()
+          PY

@@ -1,0 +1,797 @@
+{
+ "plantillas": [
+  {
+   "id": "001_tendencia_h4",
+   "sello": "1011f1259c0acd37",
+   "alta": "2027-01-01T02:44+00:00",
+   "numero": 9,
+   "nombre": "Cambios de tendencia en 4 horas",
+   "porque": "Las tendencias de varios días persisten porque fondos y coberturas ajustan posiciones poco a poco. Se entra cuando un indicador de tendencia gira y el movimiento de fondo acompaña, con stop dinámico para dejar correr.",
+   "marco": "H4",
+   "disparos": [
+    "sar",
+    "sar_lento",
+    "supertrend",
+    "supertrend_20",
+    "di",
+    "vortex",
+    "aroon",
+    "ichi_tk",
+    "ichi_nube",
+    "hull",
+    "kama",
+    "macd",
+    "ema_20_50",
+    "donchian20",
+    "donchian55"
+   ],
+   "filtros": [
+    "ninguno",
+    "ema200",
+    "momento120",
+    "adx_alto",
+    "eficiencia",
+    "nube",
+    "reg100"
+   ],
+   "salidas": [
+    "larga",
+    "dinamica",
+    "dinamica_ancha"
+   ],
+   "resultado": {
+    "ops": 2618,
+    "r": -38.9,
+    "r_op": -0.015,
+    "pf": 0.97,
+    "dd": 149.2
+   },
+   "sin_costes_r": 43.9,
+   "doble_costes_r": -121.6,
+   "azar_r_op": -0.021,
+   "por_ano": {
+    "2016": -38.8,
+    "2017": -4.1,
+    "2018": -72.0,
+    "2019": -16.4,
+    "2020": 29.6,
+    "2021": 20.5,
+    "2022": 21.3,
+    "2023": -8.8,
+    "2024": 33.5,
+    "2025": -3.7,
+    "2026": -16.7
+   },
+   "activos": {
+    "oro": {
+     "nombre": "Oro",
+     "ops": 258,
+     "r": 55.5,
+     "r_op": 0.215,
+     "pf": 1.49,
+     "dd": 8.4,
+     "r_2026": -5.5,
+     "elegida": "Vortex (14) cruza · Ichimoku: precio fuera de la nube, a favor · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "plata": {
+     "nombre": "Plata",
+     "ops": 191,
+     "r": 6.8,
+     "r_op": 0.035,
+     "pf": 1.06,
+     "dd": 14.5,
+     "r_2026": -1.2,
+     "elegida": "Ichimoku: el precio sale de la nube · Eficiencia de Kaufman (20) sobre 0,35 · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "cobre": {
+     "nombre": "Cobre",
+     "ops": 178,
+     "r": -32.1,
+     "r_op": -0.18,
+     "pf": 0.72,
+     "dd": 39.8,
+     "r_2026": -6.2,
+     "elegida": "Ichimoku: el precio sale de la nube · Eficiencia de Kaufman (20) sobre 0,35 · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "brent": {
+     "nombre": "Brent",
+     "ops": 249,
+     "r": -20.8,
+     "r_op": -0.084,
+     "pf": 0.87,
+     "dd": 30.2,
+     "r_2026": 0.0,
+     "elegida": "Media de Hull (55) gira · Regresión de 100 velas a favor · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR"
+    },
+    "wti": {
+     "nombre": "WTI",
+     "ops": 252,
+     "r": 40.9,
+     "r_op": 0.162,
+     "pf": 1.26,
+     "dd": 19.3,
+     "r_2026": -1.6,
+     "elegida": "Ichimoku: Tenkan cruza Kijun · Momento de 120 velas a favor · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "gas": {
+     "nombre": "Gas natural",
+     "ops": 122,
+     "r": 9.0,
+     "r_op": 0.074,
+     "pf": 1.11,
+     "dd": 19.4,
+     "r_2026": -2.9,
+     "elegida": "Aroon (25) cruza · ADX (14) sobre 25: hay tendencia · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "soja": {
+     "nombre": "Soja",
+     "ops": 203,
+     "r": -13.0,
+     "r_op": -0.064,
+     "pf": 0.87,
+     "dd": 22.1,
+     "r_2026": 5.5,
+     "elegida": "DI+ cruza DI- · Ichimoku: precio fuera de la nube, a favor · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "eurusd": {
+     "nombre": "EUR/USD",
+     "ops": 210,
+     "r": -15.7,
+     "r_op": -0.075,
+     "pf": 0.89,
+     "dd": 38.2,
+     "r_2026": 5.7,
+     "elegida": "Media de Hull (55) gira · Regresión de 100 velas a favor · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "gbpusd": {
+     "nombre": "GBP/USD",
+     "ops": 211,
+     "r": -22.0,
+     "r_op": -0.104,
+     "pf": 0.84,
+     "dd": 23.2,
+     "r_2026": -0.7,
+     "elegida": "Supertrend (10, 3) cambia de lado · ADX (14) sobre 25: hay tendencia · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "usdjpy": {
+     "nombre": "USD/JPY",
+     "ops": 211,
+     "r": -8.3,
+     "r_op": -0.039,
+     "pf": 0.93,
+     "dd": 19.4,
+     "r_2026": -3.3,
+     "elegida": "Aroon (25) cruza · Regresión de 100 velas a favor · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR"
+    },
+    "usdchf": {
+     "nombre": "USD/CHF",
+     "ops": 166,
+     "r": -15.4,
+     "r_op": -0.093,
+     "pf": 0.82,
+     "dd": 24.5,
+     "r_2026": -1.4,
+     "elegida": "Ruptura del canal Donchian de 55 velas · ADX (14) sobre 25: hay tendencia · stop 3 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR"
+    },
+    "audusd": {
+     "nombre": "AUD/USD",
+     "ops": 188,
+     "r": -9.9,
+     "r_op": -0.053,
+     "pf": 0.91,
+     "dd": 18.5,
+     "r_2026": -7.1,
+     "elegida": "Ichimoku: Tenkan cruza Kijun · ADX (14) sobre 25: hay tendencia · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "nzdusd": {
+     "nombre": "NZD/USD",
+     "ops": 179,
+     "r": -13.8,
+     "r_op": -0.077,
+     "pf": 0.84,
+     "dd": 20.5,
+     "r_2026": 2.1,
+     "elegida": "Supertrend (10, 3) cambia de lado · ADX (14) sobre 25: hay tendencia · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    }
+   },
+   "combinaciones": 315,
+   "pruebas": {
+    "Operaciones suficientes": {
+     "ok": true,
+     "valor": "2618"
+    },
+    "Gana con costes": {
+     "ok": false,
+     "valor": "-38.9 R"
+    },
+    "Gana con el doble de costes": {
+     "ok": false,
+     "valor": "-121.6 R"
+    },
+    "Gana en la mayoría de activos": {
+     "ok": false,
+     "valor": "31%"
+    },
+    "Gana en la mayoría de años": {
+     "ok": false,
+     "valor": "40%"
+    },
+    "Mejor que el azar": {
+     "ok": false,
+     "valor": "probabilidad de ser suerte 0.4104, hace falta menos de 0.0056"
+    }
+   },
+   "estado": "descartada"
+  },
+  {
+   "id": "002_vuelta_h4",
+   "sello": "e2984e21c66f02c0",
+   "alta": "2027-01-01T02:44+00:00",
+   "numero": 10,
+   "nombre": "Vuelta a la media tras un exceso en 4 horas",
+   "porque": "Los movimientos bruscos suelen pasarse por órdenes forzadas y falta de liquidez. Sin tendencia fuerte, el precio tiende a volver a su media. Se entra cuando ya ha empezado a volver y se sale pronto.",
+   "marco": "H4",
+   "disparos": [
+    "boll_vuelta",
+    "boll_vuelta_20_2.5",
+    "boll_vuelta_50_2.0",
+    "kelt_vuelta_20_2.5",
+    "rsi2",
+    "rsi3",
+    "rsi14",
+    "cci_vuelta",
+    "williams",
+    "estocastico",
+    "stoch_rsi",
+    "demarker",
+    "z_vuelta",
+    "canal_reg"
+   ],
+   "filtros": [
+    "ninguno",
+    "ema200",
+    "contra_ema200",
+    "adx_bajo",
+    "chop_alto",
+    "vol_alta",
+    "vol_baja"
+   ],
+   "salidas": [
+    "corta",
+    "media",
+    "tiempo"
+   ],
+   "resultado": {
+    "ops": 3165,
+    "r": -28.7,
+    "r_op": -0.009,
+    "pf": 0.98,
+    "dd": 79.4
+   },
+   "sin_costes_r": 69.8,
+   "doble_costes_r": -127.2,
+   "azar_r_op": -0.029,
+   "por_ano": {
+    "2016": -21.3,
+    "2017": -9.5,
+    "2018": -33.1,
+    "2019": 0.1,
+    "2020": 18.2,
+    "2021": 24.5,
+    "2022": -13.5,
+    "2023": 23.8,
+    "2024": -17.8,
+    "2025": -0.1,
+    "2026": -10.1
+   },
+   "activos": {
+    "oro": {
+     "nombre": "Oro",
+     "ops": 244,
+     "r": 13.2,
+     "r_op": 0.054,
+     "pf": 1.12,
+     "dd": 11.0,
+     "r_2026": 13.3,
+     "elegida": "RSI (2) bajo 10 o sobre 90 · A favor de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "plata": {
+     "nombre": "Plata",
+     "ops": 180,
+     "r": -1.0,
+     "r_op": -0.005,
+     "pf": 0.99,
+     "dd": 17.2,
+     "r_2026": 5.3,
+     "elegida": "DeMarker (14) vuelve del extremo · ADX (14) bajo 20: mercado lateral · stop 3 ATR, sin objetivo, máx. 24 velas"
+    },
+    "cobre": {
+     "nombre": "Cobre",
+     "ops": 250,
+     "r": 13.7,
+     "r_op": 0.055,
+     "pf": 1.12,
+     "dd": 10.1,
+     "r_2026": -3.3,
+     "elegida": "Vuelve dentro de la banda de Bollinger (50; 2,0) · ADX (14) bajo 20: mercado lateral · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "brent": {
+     "nombre": "Brent",
+     "ops": 298,
+     "r": -9.7,
+     "r_op": -0.033,
+     "pf": 0.94,
+     "dd": 26.1,
+     "r_2026": 1.4,
+     "elegida": "Vuelve dentro de la banda de Bollinger (50; 2,0) · Volatilidad bajo su media · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "wti": {
+     "nombre": "WTI",
+     "ops": 142,
+     "r": 10.4,
+     "r_op": 0.073,
+     "pf": 1.18,
+     "dd": 7.7,
+     "r_2026": -0.2,
+     "elegida": "RSI estocástico vuelve del extremo · Volatilidad bajo su media · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "gas": {
+     "nombre": "Gas natural",
+     "ops": 426,
+     "r": -13.9,
+     "r_op": -0.033,
+     "pf": 0.94,
+     "dd": 29.3,
+     "r_2026": -3.8,
+     "elegida": "Williams %R (14) vuelve del extremo · Volatilidad sobre su media · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "soja": {
+     "nombre": "Soja",
+     "ops": 194,
+     "r": -6.4,
+     "r_op": -0.033,
+     "pf": 0.94,
+     "dd": 15.2,
+     "r_2026": -3.4,
+     "elegida": "Estocástico (14, 3) vuelve del extremo · Volatilidad sobre su media · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "eurusd": {
+     "nombre": "EUR/USD",
+     "ops": 221,
+     "r": -11.9,
+     "r_op": -0.054,
+     "pf": 0.89,
+     "dd": 25.9,
+     "r_2026": -4.4,
+     "elegida": "Estocástico (14, 3) vuelve del extremo · Volatilidad sobre su media · stop 3 ATR, sin objetivo, máx. 24 velas"
+    },
+    "gbpusd": {
+     "nombre": "GBP/USD",
+     "ops": 253,
+     "r": 0.9,
+     "r_op": 0.004,
+     "pf": 1.01,
+     "dd": 22.1,
+     "r_2026": -0.8,
+     "elegida": "Vuelve dentro de la banda de Bollinger (20; 2,5) · ADX (14) bajo 20: mercado lateral · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "usdjpy": {
+     "nombre": "USD/JPY",
+     "ops": 262,
+     "r": 4.3,
+     "r_op": 0.017,
+     "pf": 1.03,
+     "dd": 13.0,
+     "r_2026": -1.5,
+     "elegida": "Estocástico (14, 3) vuelve del extremo · A favor de la exponencial de 200 · stop 3 ATR, sin objetivo, máx. 24 velas"
+    },
+    "usdchf": {
+     "nombre": "USD/CHF",
+     "ops": 290,
+     "r": -4.1,
+     "r_op": -0.014,
+     "pf": 0.97,
+     "dd": 16.6,
+     "r_2026": -5.9,
+     "elegida": "Vuelve dentro del canal de Keltner (20; 2,5) · Volatilidad sobre su media · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "audusd": {
+     "nombre": "AUD/USD",
+     "ops": 184,
+     "r": -10.9,
+     "r_op": -0.059,
+     "pf": 0.86,
+     "dd": 13.2,
+     "r_2026": -4.3,
+     "elegida": "Vuelve dentro de la banda de Bollinger (20, 2) · En contra de la exponencial de 200 · stop 2 ATR, objetivo 2 ATR, máx. 12 velas"
+    },
+    "nzdusd": {
+     "nombre": "NZD/USD",
+     "ops": 221,
+     "r": -13.4,
+     "r_op": -0.061,
+     "pf": 0.88,
+     "dd": 15.8,
+     "r_2026": -2.3,
+     "elegida": "Vuelve dentro del canal de regresión de 50 · En contra de la exponencial de 200 · stop 3 ATR, sin objetivo, máx. 24 velas"
+    }
+   },
+   "combinaciones": 294,
+   "pruebas": {
+    "Operaciones suficientes": {
+     "ok": true,
+     "valor": "3165"
+    },
+    "Gana con costes": {
+     "ok": false,
+     "valor": "-28.7 R"
+    },
+    "Gana con el doble de costes": {
+     "ok": false,
+     "valor": "-127.2 R"
+    },
+    "Gana en la mayoría de activos": {
+     "ok": false,
+     "valor": "38%"
+    },
+    "Gana en la mayoría de años": {
+     "ok": false,
+     "valor": "40%"
+    },
+    "Mejor que el azar": {
+     "ok": false,
+     "valor": "probabilidad de ser suerte 0.1368, hace falta menos de 0.0050"
+    }
+   },
+   "estado": "descartada"
+  },
+  {
+   "id": "003_compresion_d1",
+   "sello": "ea84d23c51c83f84",
+   "alta": "2027-01-01T02:44+00:00",
+   "numero": 11,
+   "nombre": "Ruptura tras compresión en velas diarias",
+   "porque": "La volatilidad va por ciclos: a los periodos tranquilos les siguen movimientos amplios. En diario el coste pesa poco, así que se entra en la ruptura cuando el mercado viene comprimido.",
+   "marco": "D1",
+   "disparos": [
+    "squeeze",
+    "nr7",
+    "boll_ruptura",
+    "boll_ruptura_50_2.0",
+    "kelt_ruptura",
+    "donchian10",
+    "donchian20",
+    "donchian55",
+    "fractal"
+   ],
+   "filtros": [
+    "ninguno",
+    "vol_baja",
+    "boll_estrecha",
+    "adx_bajo",
+    "chop_alto",
+    "ema200"
+   ],
+   "salidas": [
+    "media",
+    "larga",
+    "dinamica",
+    "dinamica_ancha"
+   ],
+   "resultado": {
+    "ops": 729,
+    "r": 9.1,
+    "r_op": 0.012,
+    "pf": 1.02,
+    "dd": 22.9
+   },
+   "sin_costes_r": 16.7,
+   "doble_costes_r": 1.5,
+   "azar_r_op": -0.016,
+   "por_ano": {
+    "2016": 3.0,
+    "2017": 2.4,
+    "2018": 8.8,
+    "2019": -4.4,
+    "2020": 1.4,
+    "2021": -1.5,
+    "2022": 3.8,
+    "2023": -4.3,
+    "2024": 7.3,
+    "2025": -7.3,
+    "2026": 13.0
+   },
+   "activos": {
+    "oro": {
+     "nombre": "Oro",
+     "ops": 57,
+     "r": -0.5,
+     "r_op": -0.009,
+     "pf": 0.99,
+     "dd": 12.9,
+     "r_2026": 5.6,
+     "elegida": "Rompe el canal de Keltner (20, 1,5) · A favor de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "plata": {
+     "nombre": "Plata",
+     "ops": 0,
+     "r": 0,
+     "r_op": 0,
+     "pf": 0,
+     "dd": 0,
+     "r_2026": 5.4,
+     "elegida": "Ruptura del canal Donchian de 20 velas · A favor de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "cobre": {
+     "nombre": "Cobre",
+     "ops": 57,
+     "r": -0.3,
+     "r_op": -0.006,
+     "pf": 0.99,
+     "dd": 7.3,
+     "r_2026": 0.4,
+     "elegida": "Rompe el último fractal de Williams · Bandas de Bollinger estrechas · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "brent": {
+     "nombre": "Brent",
+     "ops": 95,
+     "r": 22.2,
+     "r_op": 0.234,
+     "pf": 1.56,
+     "dd": 5.6,
+     "r_2026": 0.8,
+     "elegida": "Rompe el último fractal de Williams · A favor de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "wti": {
+     "nombre": "WTI",
+     "ops": 103,
+     "r": 3.0,
+     "r_op": 0.029,
+     "pf": 1.06,
+     "dd": 9.6,
+     "r_2026": 0.0,
+     "elegida": "Ruptura del canal Donchian de 20 velas · A favor de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "gas": {
+     "nombre": "Gas natural",
+     "ops": 54,
+     "r": -3.3,
+     "r_op": -0.061,
+     "pf": 0.89,
+     "dd": 12.0,
+     "r_2026": -0.4,
+     "elegida": "Rompe el último fractal de Williams · Sin filtro · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "soja": {
+     "nombre": "Soja",
+     "ops": 37,
+     "r": -0.7,
+     "r_op": -0.019,
+     "pf": 0.97,
+     "dd": 7.2,
+     "r_2026": 0.0,
+     "elegida": "Rompe el canal de Keltner (20, 1,5) · A favor de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "eurusd": {
+     "nombre": "EUR/USD",
+     "ops": 34,
+     "r": -6.9,
+     "r_op": -0.203,
+     "pf": 0.66,
+     "dd": 10.2,
+     "r_2026": 0.0,
+     "elegida": "Rompe el último fractal de Williams · A favor de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "gbpusd": {
+     "nombre": "GBP/USD",
+     "ops": 61,
+     "r": 10.8,
+     "r_op": 0.177,
+     "pf": 1.37,
+     "dd": 4.2,
+     "r_2026": -3.0,
+     "elegida": "Rompe la banda de Bollinger (20, 2) · Sin filtro · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    },
+    "usdjpy": {
+     "nombre": "USD/JPY",
+     "ops": 68,
+     "r": 6.5,
+     "r_op": 0.095,
+     "pf": 1.19,
+     "dd": 7.9,
+     "r_2026": -0.5,
+     "elegida": "Rompe el último fractal de Williams · A favor de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "usdchf": {
+     "nombre": "USD/CHF",
+     "ops": 26,
+     "r": -2.8,
+     "r_op": -0.108,
+     "pf": 0.81,
+     "dd": 4.8,
+     "r_2026": 0.0,
+     "elegida": "Ruptura del canal Donchian de 10 velas · Bandas de Bollinger estrechas · stop 2 ATR, objetivo 3 ATR, máx. 24 velas"
+    },
+    "audusd": {
+     "nombre": "AUD/USD",
+     "ops": 73,
+     "r": -8.9,
+     "r_op": -0.122,
+     "pf": 0.79,
+     "dd": 14.9,
+     "r_2026": 0.0,
+     "elegida": "Rompe el último fractal de Williams · A favor de la exponencial de 200 · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR"
+    },
+    "nzdusd": {
+     "nombre": "NZD/USD",
+     "ops": 64,
+     "r": -9.9,
+     "r_op": -0.154,
+     "pf": 0.76,
+     "dd": 11.1,
+     "r_2026": 4.7,
+     "elegida": "Rompe tras la vela más estrecha de 7 · Sin filtro · stop 2 ATR, objetivo 6 ATR, máx. 48 velas"
+    }
+   },
+   "combinaciones": 216,
+   "pruebas": {
+    "Operaciones suficientes": {
+     "ok": true,
+     "valor": "729"
+    },
+    "Gana con costes": {
+     "ok": true,
+     "valor": "9.1 R"
+    },
+    "Gana con el doble de costes": {
+     "ok": true,
+     "valor": "1.5 R"
+    },
+    "Gana en la mayoría de activos": {
+     "ok": false,
+     "valor": "36%"
+    },
+    "Gana en la mayoría de años": {
+     "ok": true,
+     "valor": "60%"
+    },
+    "Mejor que el azar": {
+     "ok": false,
+     "valor": "probabilidad de ser suerte 0.2406, hace falta menos de 0.0045"
+    }
+   },
+   "estado": "descartada"
+  }
+ ],
+ "actualizado": "2027-01-01T02:44Z",
+ "previas": 8,
+ "reglas": {
+  "min_ops": 200,
+  "min_activos": 0.6,
+  "min_anos": 0.6,
+  "alfa": 0.05
+ },
+ "indicadores": [
+  "SAR parabólico cambia de lado",
+  "SAR parabólico lento (0,01 y 0,1) cambia de lado",
+  "Supertrend (10, 3) cambia de lado",
+  "Supertrend (7, 2) cambia de lado",
+  "Rompe la banda de Bollinger (20, 2)",
+  "Vuelve dentro de la banda de Bollinger (20, 2)",
+  "Rompe el canal de Keltner (20, 1,5)",
+  "Fin de la compresión Bollinger dentro de Keltner",
+  "Ruptura del canal Donchian de 20 velas",
+  "Ruptura del canal Donchian de 55 velas",
+  "Ichimoku: Tenkan cruza Kijun",
+  "Ichimoku: el precio sale de la nube",
+  "DI+ cruza DI-",
+  "Vortex (14) cruza",
+  "Aroon (25) cruza",
+  "MACD cruza su señal",
+  "MACD cruza cero",
+  "TRIX (15) cruza cero",
+  "Awesome Oscillator cruza cero",
+  "Media de Hull (55) gira",
+  "Precio cruza la media adaptativa KAMA (10)",
+  "Exponencial 20 cruza la 50",
+  "Heikin Ashi cambia de color",
+  "CCI (20) supera 100 o pierde -100",
+  "CCI (20) vuelve del extremo",
+  "Williams %R (14) vuelve del extremo",
+  "Estocástico (14, 3) vuelve del extremo",
+  "RSI estocástico vuelve del extremo",
+  "RSI (14) vuelve de 30 o 70",
+  "RSI (2) bajo 10 o sobre 90",
+  "Distancia a la media de 50 vuelve de 2 desviaciones",
+  "Momento de 20 velas cambia de signo",
+  "Ruptura del canal Donchian de 10 velas",
+  "Ruptura del canal Donchian de 100 velas",
+  "Ruptura del canal Donchian de 200 velas",
+  "Rompe la banda de Bollinger (10; 1,5)",
+  "Vuelve dentro de la banda de Bollinger (10; 1,5)",
+  "Rompe la banda de Bollinger (20; 2,5)",
+  "Vuelve dentro de la banda de Bollinger (20; 2,5)",
+  "Rompe la banda de Bollinger (50; 2,0)",
+  "Vuelve dentro de la banda de Bollinger (50; 2,0)",
+  "Rompe la banda de Bollinger (100; 2,0)",
+  "Vuelve dentro de la banda de Bollinger (100; 2,0)",
+  "Rompe el canal de Keltner (20; 2,5)",
+  "Vuelve dentro del canal de Keltner (20; 2,5)",
+  "Rompe el canal de Keltner (50; 2,0)",
+  "Vuelve dentro del canal de Keltner (50; 2,0)",
+  "RSI (3) vuelve de 15 o 85",
+  "RSI (7) vuelve de 25 o 75",
+  "RSI (21) vuelve de 35 o 65",
+  "RSI (7) cruza 50",
+  "RSI (14) cruza 50",
+  "RSI (21) cruza 50",
+  "CCI (14) cruza cero",
+  "CCI (50) cruza cero",
+  "Supertrend (14, 3) cambia de lado",
+  "Supertrend (20, 4) cambia de lado",
+  "Exponencial 9 cruza la 21",
+  "Media simple 9 cruza la 21",
+  "Exponencial 10 cruza la 30",
+  "Media simple 10 cruza la 30",
+  "Exponencial 50 cruza la 200",
+  "Media simple 50 cruza la 200",
+  "Precio cruza la exponencial de 20",
+  "Precio cruza la exponencial de 50",
+  "Precio cruza la exponencial de 200",
+  "Momento de 10 velas cambia de signo",
+  "Momento de 60 velas cambia de signo",
+  "Momento de 120 velas cambia de signo",
+  "Media de Hull (21) gira",
+  "Media de Hull (100) gira",
+  "Pendiente de la regresión de 20 velas cambia de signo",
+  "Pendiente de la regresión de 100 velas cambia de signo",
+  "Distancia a la media de 20 vuelve de 2 desviaciones",
+  "Distancia a la media de 100 vuelve de 2 desviaciones",
+  "SAR parabólico rápido (0,04 y 0,4) cambia de lado",
+  "MACD (24, 52, 18) cruza su señal",
+  "MACD (5, 35, 5) cruza su señal",
+  "Estocástico (14, 3, 3): K cruza D",
+  "Estocástico (50, 3) vuelve del extremo",
+  "DeMarker (14) vuelve del extremo",
+  "Transformada de Fisher (10) cruza cero",
+  "Schaff Trend Cycle sale del extremo",
+  "Curva de Coppock cruza cero",
+  "DEMA 20 cruza la 50",
+  "TEMA 20 cruza la 50",
+  "Rompe el último fractal de Williams",
+  "Rompe el máximo o mínimo del día anterior",
+  "Cruza el punto pivote del día",
+  "Rompe R1 o S1 del día",
+  "Vela envolvente",
+  "Martillo o estrella fugaz",
+  "Rompe tras la vela más estrecha de 7",
+  "Vuelve dentro del canal de regresión de 50",
+  "A favor de la exponencial de 200",
+  "En contra de la exponencial de 200",
+  "Exponencial 50 a favor respecto a la 200",
+  "Momento de 120 velas a favor",
+  "Supertrend (10, 3) a favor",
+  "SAR parabólico a favor",
+  "Ichimoku: precio fuera de la nube, a favor",
+  "MACD del lado de la operación",
+  "ADX (14) sobre 25: hay tendencia",
+  "ADX (14) bajo 20: mercado lateral",
+  "Choppiness bajo 45: movimiento limpio",
+  "Choppiness sobre 55: mercado revuelto",
+  "Eficiencia de Kaufman (20) sobre 0,35",
+  "Volatilidad sobre su media",
+  "Volatilidad bajo su media",
+  "A favor de la exponencial de 50",
+  "A favor de la media simple de 100",
+  "Momento de 60 velas a favor",
+  "Media de Hull (55) a favor",
+  "Regresión de 100 velas a favor",
+  "RSI (14) del lado de la operación",
+  "DI+ y DI- a favor",
+  "Aroon (25) a favor",
+  "ADX (14) subiendo",
+  "Bandas de Bollinger estrechas",
+  "A favor del pivote del día",
+  "Heikin Ashi a favor"
+ ]
+}
