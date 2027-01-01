@@ -18,6 +18,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent / "generador"))
 import nasdaq as N  # noqa: E402
 
+MIN, CUENTA = None, [0, 0]
 OUT = AQUI.parents[1] / "data" / "investigador" / "nasdaq.json"
 ALTA = "2027-01-01"
 BASE = dict(stop=.0045, r0=540, r1=570, e1=960, coste=.0001, retraso=0, dobles=False, ratio=5)
@@ -46,6 +47,22 @@ def simular(D, stop, r0, r1, e1, coste, retraso, dobles, ratio, azar=None):
         if iu == idn:                          # rompió los dos lados en la misma vela: no se sabe cuál fue antes
             if dobles == "pierde":
                 res.append((int(t[j]), -1 - coste / (stop if stop < 1 else stop / o[j]), -1.0))
+            elif dobles == "m1":               # las velas de 1 minuto dicen qué lado rompió antes
+                i = int(np.searchsorted(MIN[0], t[j])); f = int(np.searchsorted(MIN[0], t[j] + 300)); ld = 0
+                for z in range(i, f):
+                    u, w = MIN[1][z] > rh, MIN[2][z] < rl
+                    if u or w:
+                        ld = 0 if u and w else 1 if u else -1
+                        break
+                CUENTA[0 if ld else 1] += 1
+                if not ld:                     # ni así se distingue: pérdida completa
+                    res.append((int(t[j]), -1 - coste / (stop if stop < 1 else stop / o[j]), -1.0)); continue
+                e = max(rh, o[j]) if ld > 0 else min(rl, o[j]); jj = min(j + retraso, s[-1])
+                if retraso:
+                    e = o[jj]
+                dist = stop if stop > 1 else e * stop
+                px, _, _ = N.salida(jj, s[-1] + 1, ld, e, e - ld * dist, e + ld * ratio * dist, h, l, c, None)
+                b = ld * (px - e) / dist; res.append((int(t[j]), b - coste * e / dist, b))
             elif dobles == "media":            # media de los dos órdenes posibles; quien entra de verdad se come una de las dos
                 b = []; k_ = []
                 for ld, e in ((1, max(rh, o[j])), (-1, min(rl, o[j]))):
@@ -82,36 +99,36 @@ def resumen(res):
             "por_ano": {int(y): round(float(r[a == y].sum()), 1) for y in np.unique(a)}}
 
 
+def minutos():
+    a = np.vstack([np.loadtxt(f, delimiter=",", skiprows=1, ndmin=2) for f in sorted((N.ROOT / "data" / "generador" / "m1" / "nasdaq").glob("*.csv")) if f.stat().st_size > 20])
+    a = a[np.argsort(a[:, 0])]; return a[:, 0].astype(np.int64), a[:, 2], a[:, 3]
+
+
 def main():
+    global MIN
+    MIN = minutos()
     t, o, h, l, c = N.cargar(); D = dias(t, o, h, l, c)
-    casos = [("Base: stop 0,45 %, coste 0,01 %", {}), ("Stop fijo de 90 puntos", {"stop": 90.0}),
-             ("Coste 0,03 % (unos 8 puntos hoy)", {"coste": .0003}), ("Coste 0,05 % (unos 14 puntos hoy)", {"coste": .0005}),
-             ("Entrada una vela más tarde (5 min)", {"retraso": 1}), ("Entrada dos velas más tarde", {"retraso": 2}),
-             ("CORREGIDA: también cuentan las velas que rompen los dos lados", {"dobles": "media"}),
-             ("Corregida, coste 0,03 %", {"dobles": "media", "coste": .0003}),
-             ("Corregida, rango de 9:15 a 9:30", {"dobles": "media", "r0": 555}),
-             ("Corregida, una vela más tarde", {"dobles": "media", "retraso": 1}),
-             ("Corregida, stop 0,30 %", {"dobles": "media", "stop": .003}), ("Corregida, stop 0,60 %", {"dobles": "media", "stop": .006}),
-             ("Corregida, stop fijo de 90 puntos", {"dobles": "media", "stop": 90.0}),
-             ("Caso peor: esas velas son siempre pérdida completa", {"dobles": "pierde"}),
-             ("Rango de 8:45 a 9:30", {"r0": 525}), ("Rango de 9:10 a 9:30", {"r0": 550}), ("Rango de 9:15 a 9:30", {"r0": 555}),
-             ("Rango de 8:30 a 9:00", {"r0": 510, "r1": 540}), ("Rango de 9:30 a 10:00", {"r0": 570, "r1": 600}),
-             ("Solo rupturas antes de las 11:00", {"e1": 660}),
-             ("Stop 0,30 %", {"stop": .003}), ("Stop 0,60 %", {"stop": .006}), ("Objetivo 1:3", {"ratio": 3})]
+    R = {"dobles": "m1"}
+    casos = [("Original: se salta los días en que una vela rompe los dos lados", {}),
+             ("Real, con velas de 1 minuto: stop 0,45 %, coste 0,01 %", R), ("Real, coste 0,03 % (unos 8 puntos hoy)", {**R, "coste": .0003}),
+             ("Real, stop fijo de 90 puntos", {**R, "stop": 90.0}), ("Real, entrada una vela más tarde", {**R, "retraso": 1}),
+             ("Real, rango de 9:10 a 9:30", {**R, "r0": 550}), ("Real, rango de 9:15 a 9:30", {**R, "r0": 555}), ("Real, rango de 8:45 a 9:30", {**R, "r0": 525}),
+             ("Real, rango de 9:30 a 10:00", {**R, "r0": 570, "r1": 600}),
+             ("Real, stop 0,30 %", {**R, "stop": .003}), ("Real, stop 0,60 %", {**R, "stop": .006}), ("Real, objetivo 1:3", {**R, "ratio": 3})]
     filas = []
     for n, k in casos:
         x = resumen(simular(D, **{**BASE, **k})); filas.append({"nombre": n, **x})
         print(f"{n:64}", *[(x[p]["ops"], x[p]["r"], x[p]["pf"]) for p in ("2012-2021", "2022-2025", "2026")], flush=True)
-    base = simular(D, **{**BASE, "dobles": "media"}); r = np.array([x[1] for x in base]); real = r.mean()
-    az = np.array([np.mean([x[1] for x in simular(D, **{**BASE, "dobles": "media"}, azar=np.random.default_rng(i))]) for i in range(200)])
+    CUENTA[:] = [0, 0]; base = simular(D, **{**BASE, "dobles": "m1"}); RES = list(CUENTA); r = np.array([x[1] for x in base]); real = r.mean()
+    az = np.array([np.mean([x[1] for x in simular(D, **{**BASE, "dobles": "m1"}, azar=np.random.default_rng(i))]) for i in range(200)])
     s = np.sort(r)[::-1]; sin = {"sin las 10 mejores": round(float(s[10:].sum()), 1), "sin el 5 % mejor": round(float(s[len(s) // 20:].sum()), 1)}
     alta = datetime.fromisoformat(ALTA).replace(tzinfo=timezone.utc).timestamp()
-    nuevas = [x for x in simular(D, **{**BASE, "coste": .0003, "dobles": "media"}) if x[0] >= alta]
+    nuevas = [x for x in simular(D, **{**BASE, "coste": .0003, "dobles": "m1"}) if x[0] >= alta]
     sim = {"alta": ALTA, "ops": len(nuevas), "r": round(sum(x[1] for x in nuevas), 1), "regla": "stop 0,45 %, objetivo 1:5, coste 0,03 %"}
     d = {"actualizado": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "casos": filas, "total_r": round(float(r.sum()), 1), **{"extremos": sin},
          "azar": {"real_r_op": round(float(real), 3), "media": round(float(az.mean()), 3), "max": round(float(az.max()), 3),
-                  "z": round(float((real - az.mean()) / az.std(ddof=1)), 2)}, "simulado": sim}
-    print(d["azar"], sin, d["total_r"], filas[0]["por_ano"], filas[-1]["por_ano"], sim)
+                  "z": round(float((real - az.mean()) / az.std(ddof=1)), 2)}, "simulado": sim, "dudosas": {"resueltas": RES[0], "sin_resolver": RES[1]}}
+    print(d['dudosas'], d["azar"], sin, d["total_r"], filas[0]["por_ano"], filas[-1]["por_ano"], sim)
     OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

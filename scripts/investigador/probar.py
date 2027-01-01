@@ -32,7 +32,7 @@ DIARIO, AVISO = OUT / "diario.json", OUT / "aviso.json"
 SEG = {"H1": 3600, "H4": 14400, "D1": 86400}
 ENTRENO, PRIMER_ANO, FIN_PRUEBA, BARAJAS, MAX_COMBIS = 4, 2016, 2025, 100, 400
 PREVIAS = 8          # ideas ya probadas en la página Ideas: también cuentan como intentos
-REGLAS = {"min_ops": 200, "min_activos": .6, "min_anos": .6, "alfa": .05}
+REGLAS = {"min_ops": 200, "min_ops_activo": 60, "min_anos": .6, "alfa": .05}
 
 
 def cargar(activo, marco):
@@ -146,19 +146,26 @@ def probar(pl, acts, pool, n_prueba):
     az = np.array([[x[0] for x in f[5]] for f in filas]).sum(0); na = np.array([[x[1] for x in f[5]] for f in filas]).sum(0)
     az = az / np.maximum(na, 1); z = float((res["r_op"] - az.mean()) / max(az.std(ddof=1), 1e-9))
     p = .5 * math.erfc(z / math.sqrt(2)); umbral = REGLAS["alfa"] / n_prueba
+    solos = []                                  # cada activo por su cuenta, con listón propio
+    for f in filas:
+        q = np.array([x[0] / max(x[1], 1) for x in f[5]]); x = activos[f[0]]; d = ano_de(f[1]) <= FIN_PRUEBA
+        pa = .5 * math.erfc((x["r_op"] - q.mean()) / max(q.std(ddof=1), 1e-9) / math.sqrt(2)); xx = float((2 * f[2] - f[3])[d].sum()); ya = ano_de(f[1])
+        bien = [f[2][ya == y].sum() > 0 for y in range(PRIMER_ANO, FIN_PRUEBA + 1)]; x["p"] = round(pa, 4)
+        if x["ops"] >= REGLAS["min_ops_activo"] and x["r"] > 0 and xx > 0 and np.mean(bien) >= REGLAS["min_anos"] and pa < umbral / 2 / len(filas):
+            solos.append(f[0])
     con = [x for x in activos.values() if x["ops"] >= 30]; anos = [v for y, v in por_ano.items() if y <= FIN_PRUEBA]
     fa, fy = sum(x["r"] > 0 for x in con) / max(len(con), 1), sum(v > 0 for v in anos) / max(len(anos), 1)
     pruebas = {
         "Operaciones suficientes": [res["ops"] >= REGLAS["min_ops"], f"{res['ops']}"],
         "Gana con costes": [res["r"] > 0, f"{res['r']} R"],
         "Gana con el doble de costes": [x2 > 0, f"{x2:.1f} R"],
-        "Gana en la mayoría de activos": [fa >= REGLAS["min_activos"], f"{fa:.0%}"],
         "Gana en la mayoría de años": [fy >= REGLAS["min_anos"], f"{fy:.0%}"],
-        "Mejor que el azar": [p < umbral, f"probabilidad de ser suerte {p:.4f}, hace falta menos de {umbral:.4f}"]}
+        "Mejor que el azar": [p < umbral / 2, f"probabilidad de ser suerte {p:.4f}, hace falta menos de {umbral / 2:.4f}"]}
+    todo = all(v[0] for v in pruebas.values())
     return {"resultado": res, "sin_costes_r": round(float(G[dentro].sum()), 1), "doble_costes_r": round(x2, 1),
             "azar_r_op": round(float(az.mean()), 3), "por_ano": por_ano, "activos": activos, "combinaciones": len(cs),
             "pruebas": {k: {"ok": bool(v[0]), "valor": v[1]} for k, v in pruebas.items()},
-            "estado": "simulado" if all(v[0] for v in pruebas.values()) else "descartada"}
+            "activos_bien": f"{fa:.0%}", "activos_ok": list(acts) if todo else solos, "estado": "simulado" if todo or solos else "descartada"}
 
 
 def causal():
@@ -196,6 +203,10 @@ def main():
     assert len(acts) >= 8, "faltan datos recientes de demasiados activos"
     hoy = datetime.now(timezone.utc); avisos = []
     with Pool() as pool:
+        if "--reevaluar" in sys.argv:          # solo cuando cambia la forma de juzgar, nunca para rescatar una plantilla
+            for d in diario["plantillas"]:
+                pl = json.loads((AQUI / "plantillas" / f"{d['id']}.json").read_text(encoding="utf-8")); d.update(probar(pl, acts, pool, d["numero"]))
+                print(d["id"], d["estado"], d["activos_ok"], {a: (x["ops"], x["r"], x["p"]) for a, x in d["activos"].items()}, flush=True)
         for f in sorted((AQUI / "plantillas").glob("*.json")):
             txt = f.read_text(encoding="utf-8"); pl = json.loads(txt); sello = hashlib.sha256(txt.encode()).hexdigest()[:16]
             d = hechas.get(f.stem)
@@ -203,7 +214,7 @@ def main():
                 if d["sello"] != sello:
                     print("AVISO: plantilla cambiada después de probarla, se ignora:", f.stem); continue
                 if d["estado"] == "simulado":       # solo cuentan las operaciones posteriores al alta
-                    alta = datetime.fromisoformat(d["alta"]).timestamp(); filas = evaluar(pl, acts, 0, pool)
+                    alta = datetime.fromisoformat(d["alta"]).timestamp(); filas = evaluar(pl, {k: v for k, v in acts.items() if k in d["activos_ok"]}, 0, pool)
                     t, r = (np.concatenate([x[i] for x in filas]) for i in (1, 2)); z = t >= alta
                     d["simulado"] = {**resumen(t[z], r[z]), "hasta": hoy.strftime("%Y-%m-%d")}
                 continue
