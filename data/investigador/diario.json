@@ -1373,9 +1373,467 @@
    "estado": "descartada",
    "activos_bien": "17%",
    "activos_ok": []
+  },
+  {
+   "id": "007_impulso_h4",
+   "sello": "798db36eba53bc9a",
+   "alta": "2027-01-02T03:41+00:00",
+   "numero": 15,
+   "nombre": "Continuación tras un impulso brusco en 4 horas",
+   "porque": "Cuando llega información importante, el precio reacciona de golpe, pero los participantes grandes tardan horas o días en ajustar posiciones y el movimiento puede seguir. La señal es la velocidad y el cierre en el extremo, no la ruptura de un nivel ni el giro de un indicador. Es la hipótesis contraria a la vuelta a la media de la plantilla 002. El riesgo es entrar tarde, cuando el impulso ya está agotado.",
+   "marco": "H4",
+   "disparos": [
+    "impulso",
+    "impulso_fuerte",
+    "impulso_pausa",
+    "tres_velas"
+   ],
+   "filtros": [
+    "ninguno",
+    "ema200",
+    "contra_ema200",
+    "momento120",
+    "vol_baja",
+    "vol_alta",
+    "adx_bajo",
+    "londres",
+    "nueva_york"
+   ],
+   "salidas": [
+    "media",
+    "larga",
+    "tiempo",
+    "dinamica"
+   ],
+   "resultado": {
+    "ops": 1633,
+    "r": 39.2,
+    "r_op": 0.024,
+    "pf": 1.05,
+    "dd": 56.0
+   },
+   "sin_costes_r": 91.1,
+   "doble_costes_r": -12.7,
+   "azar_r_op": -0.028,
+   "por_ano": {
+    "2016": 21.0,
+    "2017": 18.5,
+    "2018": -3.5,
+    "2019": 15.0,
+    "2020": -9.7,
+    "2021": 21.4,
+    "2022": 10.6,
+    "2023": -27.6,
+    "2024": 2.5,
+    "2025": -9.0,
+    "2026": 0.0
+   },
+   "activos": {
+    "oro": {
+     "nombre": "Oro",
+     "ops": 131,
+     "r": 23.7,
+     "r_op": 0.181,
+     "pf": 1.35,
+     "dd": 6.8,
+     "r_2026": 3.5,
+     "elegida": "Vela de impulso fuerte (cuerpo de más de 2,5 ATR) · Momento de 120 velas a favor · stop 2 ATR, objetivo 3 ATR, máx. 24 velas",
+     "p": 0.0376
+    },
+    "plata": {
+     "nombre": "Plata",
+     "ops": 126,
+     "r": -18.6,
+     "r_op": -0.148,
+     "pf": 0.75,
+     "dd": 20.7,
+     "r_2026": 3.2,
+     "elegida": "Vela de impulso (cuerpo de más de 1,5 ATR) · Volatilidad sobre su media · stop 2 ATR, objetivo 6 ATR, máx. 48 velas",
+     "p": 0.6778
+    },
+    "cobre": {
+     "nombre": "Cobre",
+     "ops": 83,
+     "r": 9.2,
+     "r_op": 0.111,
+     "pf": 1.26,
+     "dd": 5.9,
+     "r_2026": 2.1,
+     "elegida": "Tres velas seguidas a favor con más de 2 ATR · Tarde europea (velas de 12 a 16 UTC) · stop 2 ATR, objetivo 3 ATR, máx. 24 velas",
+     "p": 0.1016
+    },
+    "brent": {
+     "nombre": "Brent",
+     "ops": 144,
+     "r": 0.3,
+     "r_op": 0.002,
+     "pf": 1.0,
+     "dd": 24.5,
+     "r_2026": 4.2,
+     "elegida": "Vela de impulso (cuerpo de más de 1,5 ATR) · Volatilidad sobre su media · stop 3 ATR, sin objetivo, máx. 24 velas",
+     "p": 0.3439
+    },
+    "wti": {
+     "nombre": "WTI",
+     "ops": 99,
+     "r": 5.1,
+     "r_op": 0.051,
+     "pf": 1.11,
+     "dd": 14.4,
+     "r_2026": -1.7,
+     "elegida": "Vela de impulso (cuerpo de más de 1,5 ATR) · En contra de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas",
+     "p": 0.1855
+    },
+    "gas": {
+     "nombre": "Gas natural",
+     "ops": 137,
+     "r": -17.7,
+     "r_op": -0.129,
+     "pf": 0.79,
+     "dd": 24.6,
+     "r_2026": -1.0,
+     "elegida": "Vela de impulso (cuerpo de más de 1,5 ATR) · En contra de la exponencial de 200 · stop 3 ATR, sin objetivo, máx. 24 velas",
+     "p": 0.7297
+    },
+    "soja": {
+     "nombre": "Soja",
+     "ops": 169,
+     "r": -22.7,
+     "r_op": -0.134,
+     "pf": 0.79,
+     "dd": 31.0,
+     "r_2026": -0.8,
+     "elegida": "Tres velas seguidas a favor con más de 2 ATR · En contra de la exponencial de 200 · stop 3 ATR, sin objetivo, máx. 24 velas",
+     "p": 0.663
+    },
+    "eurusd": {
+     "nombre": "EUR/USD",
+     "ops": 127,
+     "r": 12.9,
+     "r_op": 0.102,
+     "pf": 1.21,
+     "dd": 10.4,
+     "r_2026": -6.2,
+     "elegida": "Tres velas seguidas a favor con más de 2 ATR · En contra de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas",
+     "p": 0.1317
+    },
+    "gbpusd": {
+     "nombre": "GBP/USD",
+     "ops": 151,
+     "r": -8.1,
+     "r_op": -0.054,
+     "pf": 0.9,
+     "dd": 13.6,
+     "r_2026": 2.6,
+     "elegida": "Vela de impulso (cuerpo de más de 1,5 ATR) · Volatilidad sobre su media · stop 2 ATR, objetivo 6 ATR, máx. 48 velas",
+     "p": 0.6154
+    },
+    "usdjpy": {
+     "nombre": "USD/JPY",
+     "ops": 123,
+     "r": 36.5,
+     "r_op": 0.297,
+     "pf": 1.69,
+     "dd": 7.8,
+     "r_2026": -0.7,
+     "elegida": "Tres velas seguidas a favor con más de 2 ATR · A favor de la exponencial de 200 · stop 2 ATR, objetivo 3 ATR, máx. 24 velas",
+     "p": 0.0061
+    },
+    "usdchf": {
+     "nombre": "USD/CHF",
+     "ops": 155,
+     "r": -5.4,
+     "r_op": -0.035,
+     "pf": 0.93,
+     "dd": 11.4,
+     "r_2026": -1.0,
+     "elegida": "Vela de impulso fuerte (cuerpo de más de 2,5 ATR) · Momento de 120 velas a favor · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR",
+     "p": 0.5144
+    },
+    "audusd": {
+     "nombre": "AUD/USD",
+     "ops": 128,
+     "r": 30.3,
+     "r_op": 0.236,
+     "pf": 1.69,
+     "dd": 8.6,
+     "r_2026": -3.2,
+     "elegida": "Tres velas seguidas a favor con más de 2 ATR · Mañana europea (velas de 07 a 11 UTC) · stop 2 ATR, objetivo 3 ATR, máx. 24 velas",
+     "p": 0.0042
+    },
+    "nzdusd": {
+     "nombre": "NZD/USD",
+     "ops": 60,
+     "r": -6.2,
+     "r_op": -0.104,
+     "pf": 0.83,
+     "dd": 15.4,
+     "r_2026": -1.0,
+     "elegida": "Tres velas seguidas a favor con más de 2 ATR · Volatilidad sobre su media · stop 2 ATR, objetivo 6 ATR, máx. 48 velas",
+     "p": 0.7787
+    }
+   },
+   "combinaciones": 144,
+   "pruebas": {
+    "Operaciones suficientes": {
+     "ok": true,
+     "valor": "1633"
+    },
+    "Gana con costes": {
+     "ok": true,
+     "valor": "39.2 R"
+    },
+    "Gana con el doble de costes": {
+     "ok": false,
+     "valor": "-12.7 R"
+    },
+    "Gana en la mayoría de años": {
+     "ok": true,
+     "valor": "60%"
+    },
+    "Mejor que el azar": {
+     "ok": false,
+     "valor": "probabilidad de ser suerte 0.0484, hace falta menos de 0.0017"
+    }
+   },
+   "activos_bien": "54%",
+   "activos_ok": [],
+   "estado": "descartada"
+  },
+  {
+   "id": "008_momento_lento_d1",
+   "sello": "3c5771f0f7925e8f",
+   "alta": "2027-01-02T03:41+00:00",
+   "numero": 16,
+   "nombre": "Momento de varios meses en velas diarias",
+   "porque": "El momento de uno a seis meses está documentado en futuros de materias primas y divisas: los ciclos de oferta, los tipos de interés y los flujos de fondos duran meses. La plantilla 001 buscaba giros de días en 4 horas, donde el coste y el ruido pesan más; aquí se sigue el cambio de signo del movimiento de meses, con pocas operaciones y stop ancho. No exige compresión ni retroceso. El riesgo es que haya pocas operaciones y rachas largas de pérdidas en mercados laterales.",
+   "marco": "D1",
+   "disparos": [
+    "roc",
+    "roc60",
+    "roc120",
+    "reg20",
+    "reg100",
+    "precio_ema50",
+    "precio_ema200",
+    "sma_10_30",
+    "ema_20_50",
+    "macd_cero",
+    "trix",
+    "coppock"
+   ],
+   "filtros": [
+    "ninguno",
+    "ema200",
+    "momento120",
+    "adx_sube",
+    "chop_bajo",
+    "vol_baja",
+    "vol_alta"
+   ],
+   "salidas": [
+    "larga",
+    "dinamica",
+    "dinamica_ancha",
+    "tiempo"
+   ],
+   "resultado": {
+    "ops": 510,
+    "r": -27.5,
+    "r_op": -0.054,
+    "pf": 0.9,
+    "dd": 35.7
+   },
+   "sin_costes_r": -22.8,
+   "doble_costes_r": -32.1,
+   "azar_r_op": -0.009,
+   "por_ano": {
+    "2016": -12.2,
+    "2017": 2.0,
+    "2018": -3.4,
+    "2019": 2.8,
+    "2020": 0.0,
+    "2021": 4.1,
+    "2022": -1.3,
+    "2023": -16.5,
+    "2024": -1.3,
+    "2025": -1.7,
+    "2026": 13.6
+   },
+   "activos": {
+    "oro": {
+     "nombre": "Oro",
+     "ops": 49,
+     "r": 7.5,
+     "r_op": 0.153,
+     "pf": 1.25,
+     "dd": 6.1,
+     "r_2026": 3.5,
+     "elegida": "Momento de 20 velas cambia de signo · Sin filtro · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR",
+     "p": 0.3707
+    },
+    "plata": {
+     "nombre": "Plata",
+     "ops": 31,
+     "r": -5.5,
+     "r_op": -0.178,
+     "pf": 0.6,
+     "dd": 5.5,
+     "r_2026": 0.0,
+     "elegida": "Momento de 60 velas cambia de signo · Sin filtro · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR",
+     "p": 0.6771
+    },
+    "cobre": {
+     "nombre": "Cobre",
+     "ops": 21,
+     "r": -4.5,
+     "r_op": -0.216,
+     "pf": 0.57,
+     "dd": 4.8,
+     "r_2026": 0.0,
+     "elegida": "Pendiente de la regresión de 20 velas cambia de signo · Sin filtro · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR",
+     "p": 0.7955
+    },
+    "brent": {
+     "nombre": "Brent",
+     "ops": 40,
+     "r": 7.3,
+     "r_op": 0.183,
+     "pf": 1.5,
+     "dd": 4.6,
+     "r_2026": 0.0,
+     "elegida": "MACD cruza cero · Sin filtro · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR",
+     "p": 0.0918
+    },
+    "wti": {
+     "nombre": "WTI",
+     "ops": 61,
+     "r": 0.3,
+     "r_op": 0.005,
+     "pf": 1.01,
+     "dd": 10.6,
+     "r_2026": 0.0,
+     "elegida": "Pendiente de la regresión de 20 velas cambia de signo · Sin filtro · stop 3 ATR, sin objetivo, máx. 24 velas",
+     "p": 0.482
+    },
+    "gas": {
+     "nombre": "Gas natural",
+     "ops": 32,
+     "r": -6.7,
+     "r_op": -0.209,
+     "pf": 0.58,
+     "dd": 8.5,
+     "r_2026": 0.7,
+     "elegida": "Curva de Coppock cruza cero · Sin filtro · stop 3 ATR, sin objetivo, máx. 24 velas",
+     "p": 0.7004
+    },
+    "soja": {
+     "nombre": "Soja",
+     "ops": 17,
+     "r": 0.4,
+     "r_op": 0.022,
+     "pf": 1.05,
+     "dd": 5.4,
+     "r_2026": 0.0,
+     "elegida": "Pendiente de la regresión de 20 velas cambia de signo · Sin filtro · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR",
+     "p": 0.4089
+    },
+    "eurusd": {
+     "nombre": "EUR/USD",
+     "ops": 37,
+     "r": -1.9,
+     "r_op": -0.05,
+     "pf": 0.92,
+     "dd": 9.8,
+     "r_2026": 0.4,
+     "elegida": "Precio cruza la exponencial de 50 · Sin filtro · stop 2 ATR, objetivo 6 ATR, máx. 48 velas",
+     "p": 0.5051
+    },
+    "gbpusd": {
+     "nombre": "GBP/USD",
+     "ops": 48,
+     "r": 0.3,
+     "r_op": 0.006,
+     "pf": 1.01,
+     "dd": 8.8,
+     "r_2026": 1.5,
+     "elegida": "Precio cruza la exponencial de 50 · Sin filtro · stop 2 ATR, objetivo 6 ATR, máx. 48 velas",
+     "p": 0.4531
+    },
+    "usdjpy": {
+     "nombre": "USD/JPY",
+     "ops": 41,
+     "r": -1.0,
+     "r_op": -0.025,
+     "pf": 0.94,
+     "dd": 7.3,
+     "r_2026": -1.9,
+     "elegida": "Pendiente de la regresión de 20 velas cambia de signo · Sin filtro · stop 2 ATR, sin objetivo, máx. 96 velas, stop dinámico 3 ATR",
+     "p": 0.4618
+    },
+    "usdchf": {
+     "nombre": "USD/CHF",
+     "ops": 17,
+     "r": -8.1,
+     "r_op": -0.477,
+     "pf": 0.34,
+     "dd": 8.2,
+     "r_2026": 4.5,
+     "elegida": "Pendiente de la regresión de 20 velas cambia de signo · Sin filtro · stop 2 ATR, objetivo 6 ATR, máx. 48 velas",
+     "p": 0.9684
+    },
+    "audusd": {
+     "nombre": "AUD/USD",
+     "ops": 52,
+     "r": -12.8,
+     "r_op": -0.246,
+     "pf": 0.56,
+     "dd": 14.8,
+     "r_2026": 2.1,
+     "elegida": "MACD cruza cero · Sin filtro · stop 3 ATR, sin objetivo, máx. 24 velas",
+     "p": 0.7724
+    },
+    "nzdusd": {
+     "nombre": "NZD/USD",
+     "ops": 64,
+     "r": -2.7,
+     "r_op": -0.043,
+     "pf": 0.93,
+     "dd": 8.7,
+     "r_2026": 2.7,
+     "elegida": "Momento de 20 velas cambia de signo · Sin filtro · stop 3 ATR, sin objetivo, máx. 24 velas",
+     "p": 0.4457
+    }
+   },
+   "combinaciones": 336,
+   "pruebas": {
+    "Operaciones suficientes": {
+     "ok": true,
+     "valor": "510"
+    },
+    "Gana con costes": {
+     "ok": false,
+     "valor": "-27.5 R"
+    },
+    "Gana con el doble de costes": {
+     "ok": false,
+     "valor": "-32.1 R"
+    },
+    "Gana en la mayoría de años": {
+     "ok": false,
+     "valor": "30%"
+    },
+    "Mejor que el azar": {
+     "ok": false,
+     "valor": "probabilidad de ser suerte 0.8332, hace falta menos de 0.0016"
+    }
+   },
+   "activos_bien": "40%",
+   "activos_ok": [],
+   "estado": "descartada"
   }
  ],
- "actualizado": "2027-01-01T11:07Z",
+ "actualizado": "2027-01-02T03:41Z",
  "previas": 8,
  "reglas": {
   "min_ops": 200,
@@ -1485,6 +1943,10 @@
   "Falsa ruptura del máximo o mínimo de la semana pasada",
   "Rompe el máximo o mínimo de la semana pasada",
   "Primer cierre fuera del rango asiático",
+  "Vela de impulso (cuerpo de más de 1,5 ATR)",
+  "Vela de impulso fuerte (cuerpo de más de 2,5 ATR)",
+  "Impulso, pausa y continuación",
+  "Tres velas seguidas a favor con más de 2 ATR",
   "A favor de la exponencial de 200",
   "En contra de la exponencial de 200",
   "Exponencial 50 a favor respecto a la 200",

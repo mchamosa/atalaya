@@ -515,3 +515,33 @@ FILTROS.update({
     "nueva_york": ("Tarde europea (velas de 12 a 16 UTC)", lambda v: ((_hora(v) >= 12) & (_hora(v) < 17),) * 2),
     "asia_estrecha": ("Rango asiático menor de 3 ATR", _asia_estrecha),
 })
+
+
+# ------------------------------------------------------------ impulsos: la velocidad del movimiento, no un nivel
+def _impulso(v, k=1.5):
+    """Vela con cuerpo de más de k ATR (medido antes de ella) que cierra en el cuarto extremo de su rango."""
+    r = np.maximum(v.h - v.l, 1e-12); q = (v.c - v.l) / r; b = (v.c - v.o) / np.maximum(prev(v.a), 1e-12)
+    return (b > k) & (q > .75), (b < -k) & (q < .25)
+
+
+def _impulso_pausa(v, k=1.5):
+    """Impulso, una vela de pausa que conserva al menos la mitad del avance y cierre más allá del extremo de las dos."""
+    s, b = _impulso(v, k); medio = (v.o + v.c) / 2; ph, pl = prev(v.h), prev(v.l); dentro = (v.h - v.l) < .6 * (ph - pl)
+    alza = (prev(s) == 1) & dentro & (v.l > prev(medio)); baja = (prev(b) == 1) & dentro & (v.h < prev(medio))
+    return (prev(alza) == 1) & (v.c > np.fmax(ph, prev(v.h, 2))), (prev(baja) == 1) & (v.c < np.fmin(pl, prev(v.l, 2)))
+
+
+def _tres(v):
+    """Tres velas seguidas del mismo color, cada cierre más lejos, que suman más de 2 ATR (medido antes de ellas)."""
+    s = np.sign(v.c - v.o); d = v.c - prev(v.o, 2); a = 2 * prev(v.a, 3); p1, p2 = prev(v.c), prev(v.c, 2)
+    alza = (s > 0) & (prev(s) > 0) & (prev(s, 2) > 0) & (v.c > p1) & (p1 > p2) & (d > a)
+    baja = (s < 0) & (prev(s) < 0) & (prev(s, 2) < 0) & (v.c < p1) & (p1 < p2) & (d < -a)
+    return alza & (prev(alza) != 1), baja & (prev(baja) != 1)
+
+
+D.update({
+    "impulso": ("Vela de impulso (cuerpo de más de 1,5 ATR)", _impulso),
+    "impulso_fuerte": ("Vela de impulso fuerte (cuerpo de más de 2,5 ATR)", lambda v: _impulso(v, 2.5)),
+    "impulso_pausa": ("Impulso, pausa y continuación", _impulso_pausa),
+    "tres_velas": ("Tres velas seguidas a favor con más de 2 ATR", _tres),
+})

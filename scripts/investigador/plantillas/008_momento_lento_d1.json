@@ -1,0 +1,6 @@
+{"nombre": "Momento de varios meses en velas diarias",
+ "porque": "El momento de uno a seis meses está documentado en futuros de materias primas y divisas: los ciclos de oferta, los tipos de interés y los flujos de fondos duran meses. La plantilla 001 buscaba giros de días en 4 horas, donde el coste y el ruido pesan más; aquí se sigue el cambio de signo del movimiento de meses, con pocas operaciones y stop ancho. No exige compresión ni retroceso. El riesgo es que haya pocas operaciones y rachas largas de pérdidas en mercados laterales.",
+ "marco": "D1",
+ "disparos": ["roc", "roc60", "roc120", "reg20", "reg100", "precio_ema50", "precio_ema200", "sma_10_30", "ema_20_50", "macd_cero", "trix", "coppock"],
+ "filtros": ["ninguno", "ema200", "momento120", "adx_sube", "chop_bajo", "vol_baja", "vol_alta"],
+ "salidas": ["larga", "dinamica", "dinamica_ancha", "tiempo"]}
