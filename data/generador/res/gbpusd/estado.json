@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-15",
  "totales": {
-  "intentos": 3014136814,
-  "construir": 4877814,
-  "aprobadas": 11056,
-  "horas": 56.42,
-  "ruido_intentos": 979611495,
-  "ruido_aprobadas": 2356,
-  "vueltas": 32,
-  "azar_intentos": 1507213404,
+  "intentos": 3100051314,
+  "construir": 5028910,
+  "aprobadas": 11423,
+  "horas": 58.42,
+  "ruido_intentos": 1007821995,
+  "ruido_aprobadas": 2407,
+  "vueltas": 33,
+  "azar_intentos": 1550167211,
   "azar_aprobadas": 24,
-  "ruido_azar_intentos": 497057620,
+  "ruido_azar_intentos": 511326395,
   "ruido_azar_aprobadas": 21
  },
  "vueltas": [
+  {
+   "fecha": "2027-01-02T04:42Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 2.0,
+   "real": {
+    "intentos": 85914500,
+    "geneticos": 42960693,
+    "construir": 151096,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 496,
+    "costes_x2": 496,
+    "vecinos": 496,
+    "anos": 496,
+    "sin_tendencia": 496,
+    "monte_carlo": 496,
+    "plata": 367,
+    "aprobadas": 367,
+    "intentos_azar": 42953807
+   },
+   "ruido": {
+    "intentos": 28210500,
+    "geneticos": 13941725,
+    "construir": 19331,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 83,
+    "costes_x2": 83,
+    "vecinos": 83,
+    "anos": 83,
+    "sin_tendencia": 83,
+    "monte_carlo": 83,
+    "plata": 51,
+    "aprobadas": 51,
+    "intentos_azar": 14268775
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2027-01-02T02:08Z",
    "tandas": 3,
@@ -1237,7 +1275,7 @@
   }
  ],
  "semillas_barajado": [],
- "actualizado": "2027-01-02T02:08Z",
+ "actualizado": "2027-01-02T04:42Z",
  "pool": 9,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -1251,10 +1289,9 @@
   "hasta": "2026-12-31 21:00",
   "velas": 93511,
   "huecos": [
-   "2026-12",
    "2027-01"
   ],
-  "actualizado": "2027-01-02T00:13:17Z"
+  "actualizado": "2027-01-02T02:36:09Z"
  },
  "activo": "gbpusd",
  "nombre": "GBP/USD",

@@ -6,19 +6,57 @@
  },
  "inicio": "2026-12-12",
  "totales": {
-  "intentos": 3803273980,
-  "construir": 5526434,
-  "aprobadas": 133382,
-  "horas": 70.57,
-  "ruido_intentos": 1129186660,
-  "ruido_aprobadas": 7779,
-  "vueltas": 40,
-  "azar_intentos": 1552617549,
-  "azar_aprobadas": 1581,
-  "ruido_azar_intentos": 517929118,
+  "intentos": 3898794146,
+  "construir": 5693238,
+  "aprobadas": 135177,
+  "horas": 72.42,
+  "ruido_intentos": 1158126160,
+  "ruido_aprobadas": 7815,
+  "vueltas": 41,
+  "azar_intentos": 1600382330,
+  "azar_aprobadas": 1599,
+  "ruido_azar_intentos": 532398682,
   "ruido_azar_aprobadas": 91
  },
  "vueltas": [
+  {
+   "fecha": "2027-01-02T04:42Z",
+   "tandas": 3,
+   "tandas_ruido": 1,
+   "horas": 1.85,
+   "real": {
+    "intentos": 95520166,
+    "geneticos": 47755385,
+    "construir": 166804,
+    "aprobadas_azar": 18,
+    "fuera_de_muestra": 2024,
+    "costes_x2": 2024,
+    "vecinos": 2024,
+    "anos": 1907,
+    "sin_tendencia": 1907,
+    "monte_carlo": 1907,
+    "plata": 1795,
+    "aprobadas": 1795,
+    "intentos_azar": 47764781
+   },
+   "ruido": {
+    "intentos": 28939500,
+    "geneticos": 14469936,
+    "construir": 25769,
+    "aprobadas_azar": 0,
+    "fuera_de_muestra": 48,
+    "costes_x2": 48,
+    "vecinos": 48,
+    "anos": 48,
+    "sin_tendencia": 48,
+    "monte_carlo": 48,
+    "plata": 36,
+    "aprobadas": 36,
+    "intentos_azar": 14469564
+   },
+   "nuevas_en_pool": 0,
+   "minutos_max": 30.0
+  },
   {
    "fecha": "2027-01-02T02:08Z",
    "tandas": 3,
@@ -1484,7 +1522,7 @@
    "minutos_max": 15.5
   }
  ],
- "actualizado": "2027-01-02T02:08Z",
+ "actualizado": "2027-01-02T04:42Z",
  "pool": 69,
  "objetivo_pool": 500,
  "max_horas": 1000,
@@ -1498,9 +1536,10 @@
   "hasta": "2026-12-31 21:00",
   "velas": 89385,
   "huecos": [
+   "2026-12",
    "2027-01"
   ],
-  "actualizado": "2027-01-02T00:17:13Z"
+  "actualizado": "2027-01-02T02:18:52Z"
  },
  "coste_usd_onza": 0.35,
  "filtros": {
