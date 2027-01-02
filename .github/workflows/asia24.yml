@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        clave: [wti24, oro24, eurusd24]
+        clave: [wti24, oro24, eurusd24, gbpusd24]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,7 +66,7 @@ jobs:
         run: |
           if python -c "
           import json,sys
-          ok=all(json.load(open(f'data/generador/idx/{k}/meta.json')).get('completo') for k in ('wti24','oro24','eurusd24'))
+          ok=all(json.load(open(f'data/generador/idx/{k}/meta.json')).get('completo') for k in ('wti24','oro24','eurusd24','gbpusd24'))
           sys.exit(0 if ok else 1)"; then
             echo "completo"
           else
