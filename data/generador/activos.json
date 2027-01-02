@@ -324,5 +324,44 @@
   "coste_rel": 0,
   "confirma": null,
   "activo": false
+ },
+ "wti24": {
+  "nombre": "WTI (24 h, 5 min)",
+  "grupo": "Energía",
+  "sym": "LIGHTCMDUSD",
+  "rango": [
+   5,
+   250
+  ],
+  "coste_abs": 0,
+  "coste_rel": 0.0005,
+  "confirma": null,
+  "activo": false
+ },
+ "oro24": {
+  "nombre": "Oro (24 h, 5 min)",
+  "grupo": "Metales",
+  "sym": "XAUUSD",
+  "rango": [
+   250,
+   9000
+  ],
+  "coste_abs": 0.35,
+  "coste_rel": 0,
+  "confirma": null,
+  "activo": false
+ },
+ "eurusd24": {
+  "nombre": "EUR/USD (24 h, 5 min)",
+  "grupo": "Divisas",
+  "sym": "EURUSD",
+  "rango": [
+   0.6,
+   2.5
+  ],
+  "coste_abs": 0,
+  "coste_rel": 0.0001,
+  "confirma": null,
+  "activo": false
  }
 }

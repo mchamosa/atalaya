@@ -1,0 +1,74 @@
+name: Ideas · Sesión de Asia en 5 minutos (24 h)
+
+# Velas de 5 minutos de todo el día (con la sesión de Asia) de WTI, oro y EUR/USD para la estrategia del barrido de Asia con FVG.
+
+# Se relanza sola mientras falten días.
+on:
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos de descarga"
+        default: "45"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: asia24
+  cancel-in-progress: false
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        clave: [wti24, oro24, eurusd24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests numpy
+      - name: Descargar
+        run: python -u scripts/generador/nasdaq_datos.py ${{ inputs.minutos || 45 }} ${{ matrix.clave }}
+      - name: Guardar
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          k=${{ matrix.clave }}
+          rm -rf /tmp/idx && mkdir -p /tmp/idx && cp -r data/generador/idx/$k /tmp/idx/
+          for i in 1 2 3 4 5; do
+            git fetch origin main && git reset --hard origin/main
+            mkdir -p data/generador/idx && rm -rf data/generador/idx/$k && cp -r /tmp/idx/$k data/generador/idx/$k
+            git add data/generador/idx/$k
+            git diff --cached --quiet && break
+            git commit -m "Asia 24 h: datos de $k $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push && break
+            sleep $((RANDOM % 20 + 5))
+          done
+
+  seguir:
+    needs: bajar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Encadenar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python -c "
+          import json,sys
+          ok=all(json.load(open(f'data/generador/idx/{k}/meta.json')).get('completo') for k in ('wti24','oro24','eurusd24'))
+          sys.exit(0 if ok else 1)"; then
+            echo "completo"
+          else
+            gh workflow run asia24.yml -R ${{ github.repository }} --ref main
+          fi
